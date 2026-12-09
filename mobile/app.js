@@ -664,6 +664,7 @@
         if (cur) {
           const ed = document.createElement('div');
           ed.className = 'm-glass-card m-playground-card';
+          ed.style.cssText = 'flex:1;min-height:0;';
           ed.innerHTML = `
             <input type="text" class="m-note-title-inp" id="nt-title" value="${cur.title.replace(/"/g, '&quot;')}" placeholder="Title">
             <textarea class="m-note-editor" id="nt-body" placeholder="Start typing…">${cur.body}</textarea>

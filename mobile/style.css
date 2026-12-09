@@ -648,17 +648,18 @@ html, body {
 
 /* In-App Polished UI (Calculator, Camera, Clock, Notes) */
 .m-calc-expr {
-  text-align: right; font-size: 18px; opacity: 0.55; min-height: 24px;
+  margin-top: auto;
+  text-align: right; font-size: 20px; opacity: 0.55; min-height: 26px;
   padding: 12px 14px 0; font-variant-numeric: tabular-nums;
 }
 .m-calc-screen {
-  text-align: right; font-size: clamp(44px, 13vw, 56px); font-weight: 300; letter-spacing: -0.02em;
-  padding: 2px 14px 10px; font-variant-numeric: tabular-nums;
+  text-align: right; font-size: clamp(50px, 14.5vw, 64px); font-weight: 300; letter-spacing: -0.02em;
+  padding: 2px 14px 14px; font-variant-numeric: tabular-nums;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
 }
-.m-calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(8px, 2.4vw, 11px); justify-items: center; }
+.m-calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 2.8vw, 13px); justify-items: center; padding-bottom: 8px; }
 .m-calc-btn {
-  width: clamp(56px, 16.5vw, 68px); height: clamp(56px, 16.5vw, 68px); border-radius: 50%; border: 1px solid var(--glass-border);
+  width: clamp(64px, 18.5vw, 76px); height: clamp(64px, 18.5vw, 76px); border-radius: 50%; border: 1px solid var(--glass-border);
   background: var(--glass-bg);
   color: var(--fg); font-size: clamp(20px, 5.8vw, 24px); font-weight: 500; font-family: inherit;
   cursor: pointer; transition: transform 0.3s var(--spring), background 0.14s ease;
@@ -746,9 +747,9 @@ html, body {
 .m-track-row:active { transform: scale(0.97); }
 
 .m-note-editor {
-  width: 100%; min-height: 150px; border-radius: 16px; padding: 12px;
+  flex: 1; width: 100%; min-height: 220px; border-radius: 16px; padding: 12px;
   border: 1px solid var(--glass-border); background: rgba(255,255,255,0.06);
-  color: var(--fg); font: inherit; font-size: 13.5px; line-height: 1.45; resize: none; outline: none;
+  color: var(--fg); font: inherit; font-size: 14.5px; line-height: 1.5; resize: none; outline: none;
 }
 [data-theme="light"] .m-note-editor { background: rgba(255,255,255,0.65); }
 .m-cam-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; transition: opacity 0.18s ease; }
