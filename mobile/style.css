@@ -61,7 +61,7 @@ html, body {
   background: #0d101b;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
   .stage { padding: 0; }
   .phone-frame {
     width: 100vw; height: 100dvh;

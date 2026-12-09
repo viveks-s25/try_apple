@@ -119,7 +119,12 @@
 
   /* ---------- Lock Screen ---------- */
   const lock = $('#m-lockscreen');
-  function unlock() { if (lock) lock.classList.add('unlocked'); }
+  function unlock() {
+    if (lock) lock.classList.add('unlocked');
+    if (window.innerWidth <= 768 && document.documentElement.requestFullscreen && !document.fullscreenElement) {
+      try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
+    }
+  }
   if ($('#btn-unlock')) $('#btn-unlock').addEventListener('click', unlock);
   if ($('#lock-flashlight')) $('#lock-flashlight').addEventListener('click', () => showToast('Flashlight On'));
   if ($('#lock-camera')) $('#lock-camera').addEventListener('click', () => { unlock(); openApp('camera'); });

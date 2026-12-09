@@ -1,0 +1,16 @@
+{
+  "name": "VOS Mobile — Liquid Glass OS",
+  "short_name": "VOS Mobile",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d101b",
+  "theme_color": "#0d101b",
+  "icons": [
+    {
+      "src": "../favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
