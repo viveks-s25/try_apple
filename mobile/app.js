@@ -491,6 +491,8 @@
     $('#m-app-title').textContent = app.name;
     const body = $('#m-app-body');
     const tabSlot = $('#m-app-tabbar-slot');
+    const sheet = $('#m-app-sheet');
+    if (sheet) sheet.classList.toggle('app-oled', id === 'calc' || id === 'clock' || id === 'camera');
     body.innerHTML = '';
     tabSlot.innerHTML = '';
     tabSlot.classList.add('hidden');
@@ -663,15 +665,30 @@
           const ed = document.createElement('div');
           ed.className = 'm-glass-card m-playground-card';
           ed.innerHTML = `
-            <input type="text" class="m-drawer-search" id="nt-title" value="${cur.title.replace(/"/g, '&quot;')}" placeholder="Note title">
+            <input type="text" class="m-note-title-inp" id="nt-title" value="${cur.title.replace(/"/g, '&quot;')}" placeholder="Title">
             <textarea class="m-note-editor" id="nt-body" placeholder="Start typing…">${cur.body}</textarea>
-            <div class="mp-btn-row">
-              <button type="button" class="m-btn m-btn-danger" id="nt-del">Delete…</button>
+            <div class="m-note-bar">
+              <button type="button" id="nt-fmt-aa" title="Bold Heading">Aa</button>
+              <button type="button" id="nt-fmt-chk" title="Add Checklist">☑</button>
+              <button type="button" id="nt-fmt-bul" title="Add Bullet">•</button>
+              <button type="button" id="nt-del" style="color:#ff453a;" title="Delete">🗑</button>
             </div>
           `;
           body.appendChild(ed);
+          const bodyInp = ed.querySelector('#nt-body');
           ed.querySelector('#nt-title').addEventListener('input', (e) => { cur.title = e.target.value; });
-          ed.querySelector('#nt-body').addEventListener('input', (e) => { cur.body = e.target.value; });
+          bodyInp.addEventListener('input', (e) => { cur.body = e.target.value; });
+          ed.querySelector('#nt-fmt-chk').addEventListener('click', () => {
+            bodyInp.value += (bodyInp.value ? '\n' : '') + '☐ ';
+            cur.body = bodyInp.value;
+          });
+          ed.querySelector('#nt-fmt-bul').addEventListener('click', () => {
+            bodyInp.value += (bodyInp.value ? '\n' : '') + '• ';
+            cur.body = bodyInp.value;
+          });
+          ed.querySelector('#nt-fmt-aa').addEventListener('click', () => {
+            bodyInp.style.fontWeight = bodyInp.style.fontWeight === '700' ? '400' : '700';
+          });
           ed.querySelector('#nt-del').addEventListener('click', () => {
             showGlassAlert({
               title: `Delete “${cur.title || 'Note'}”?`,
@@ -857,54 +874,64 @@
       });
       body.appendChild(grid);
     } else if (id === 'camera') {
-      let flashOn = false, gridOn = false, frontCam = false;
-      const view = document.createElement('div');
-      view.className = 'm-cam-view';
-      view.innerHTML = `
-        <div class="m-cam-flash"></div>
-        <div class="m-cam-grid-lines"></div>
+      let flashOn = false, gridOn = true, frontCam = false;
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;flex:1;';
+      wrap.innerHTML = `
         <div class="m-cam-top">
-          <button type="button" class="m-btn" id="cam-flash" style="padding:5px 11px;font-size:11.5px;">⚡ Off</button>
-          <button type="button" class="m-btn" id="cam-grid-btn" style="padding:5px 11px;font-size:11.5px;">Grid</button>
-        </div>
-        <div class="m-cam-bottom">
-          <div id="cam-mode-seg"></div>
-          <div id="cam-seg"></div>
-          <div class="m-cam-controls">
-            <div class="m-cam-thumb" id="cam-thumb"></div>
-            <button type="button" class="m-shutter" aria-label="Shutter"><span></span></button>
-            <button type="button" class="m-btn" id="cam-flip" style="padding:8px 12px;">↻</button>
+          <span class="m-cam-heif">HEIF</span>
+          <div class="m-pill-group">
+            <button type="button" class="m-icon-pill" id="cam-flash" title="Flash">⚡</button>
+            <button type="button" class="m-icon-pill active" id="cam-grid-btn" title="Grid">⊞</button>
           </div>
         </div>
+        <div class="m-cam-view" style="justify-content:flex-end;">
+          <div class="m-cam-flash"></div>
+          <div class="m-cam-grid-lines on"></div>
+          <div class="m-cam-zoom-row" style="z-index:2;">
+            <button type="button" class="m-cam-z" data-z="0.5">.5</button>
+            <button type="button" class="m-cam-z active" data-z="1">1×</button>
+            <button type="button" class="m-cam-z" data-z="2">2</button>
+          </div>
+        </div>
+        <div class="m-cam-bottom">
+          <div class="m-cam-controls">
+            <div class="m-cam-thumb" id="cam-thumb" style="border-radius:50%;"></div>
+            <button type="button" class="m-shutter" aria-label="Shutter"><span></span></button>
+            <button type="button" class="m-btn" id="cam-flip" style="width:42px;height:42px;padding:0;display:grid;place-items:center;">↻</button>
+          </div>
+          <div id="cam-mode-seg" style="width:180px;"></div>
+        </div>
       `;
-      body.appendChild(view);
-      view.querySelector('#cam-flash').addEventListener('click', (e) => {
-        flashOn = !flashOn; e.target.textContent = flashOn ? '⚡ On' : '⚡ Off';
+      body.appendChild(wrap);
+      const view = wrap.querySelector('.m-cam-view');
+      wrap.querySelector('#cam-flash').addEventListener('click', (e) => {
+        flashOn = !flashOn; e.currentTarget.classList.toggle('active', flashOn);
       });
-      view.querySelector('#cam-grid-btn').addEventListener('click', () => {
-        gridOn = !gridOn; view.querySelector('.m-cam-grid-lines').classList.toggle('on', gridOn);
+      wrap.querySelector('#cam-grid-btn').addEventListener('click', (e) => {
+        gridOn = !gridOn;
+        e.currentTarget.classList.toggle('active', gridOn);
+        view.querySelector('.m-cam-grid-lines').classList.toggle('on', gridOn);
       });
-      view.querySelector('#cam-flip').addEventListener('click', () => {
+      wrap.querySelectorAll('.m-cam-z').forEach(z => z.addEventListener('click', () => {
+        wrap.querySelectorAll('.m-cam-z').forEach(x => x.classList.toggle('active', x === z));
+        view.style.transform = `scale(${z.dataset.z === '2' ? 1.06 : z.dataset.z === '0.5' ? 0.96 : 1})`;
+      }));
+      wrap.querySelector('#cam-flip').addEventListener('click', () => {
         frontCam = !frontCam;
         view.style.background = frontCam
           ? 'radial-gradient(circle at 60% 30%, rgba(110,190,255,0.5), rgba(24,28,48,0.88))'
           : 'radial-gradient(circle at 40% 35%, rgba(255,190,120,0.45), rgba(30,40,70,0.85))';
       });
-      attachSegmented(view.querySelector('#cam-mode-seg'), [
-        { value: 'video', label: 'Video' },
-        { value: 'photo', label: 'Photo' },
-        { value: 'portrait', label: 'Portrait' }
+      attachSegmented(wrap.querySelector('#cam-mode-seg'), [
+        { value: 'video', label: 'VIDEO' },
+        { value: 'photo', label: 'PHOTO' }
       ], 'photo');
-      attachSegmented(view.querySelector('#cam-seg'), [
-        { value: '0.5', label: '0.5×' },
-        { value: '1', label: '1×' },
-        { value: '2', label: '2×' }
-      ], '1');
-      view.querySelector('.m-shutter').addEventListener('click', () => {
+      wrap.querySelector('.m-shutter').addEventListener('click', () => {
         const fl = view.querySelector('.m-cam-flash');
         fl.classList.add('on');
         setTimeout(() => fl.classList.remove('on'), 140);
-        view.querySelector('#cam-thumb').style.background = view.style.background || 'linear-gradient(135deg,#ff9f0a,#0a84ff)';
+        wrap.querySelector('#cam-thumb').style.background = view.style.background || 'linear-gradient(135deg,#ff9f0a,#0a84ff)';
         showToast('Saved to Photos', 'Camera', '📷');
       });
     } else if (id === 'clock') {

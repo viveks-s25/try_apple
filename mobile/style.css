@@ -677,6 +677,32 @@ html, body {
 .m-world-time { font-size: 34px; font-weight: 300; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .m-world-time small { display: inline; font-size: 14px; font-weight: 500; opacity: 0.75; margin-left: 2px; }
 
+.m-app-sheet.app-oled {
+  background: #000000;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #ffffff;
+}
+.m-app-sheet.app-oled .m-calc-btn { background: #2c2c2e; border-color: transparent; color: #ffffff; }
+.m-app-sheet.app-oled .m-calc-btn.fn { background: #5c5c5f; color: #ffffff; }
+.m-app-sheet.app-oled .m-calc-btn.op { background: #ff9f0a; color: #ffffff; }
+.m-app-sheet.app-oled .m-tabbar-item.active { color: #ff9f0a; }
+
+.m-cam-heif {
+  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  background: rgba(255, 255, 255, 0.16); border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+.m-cam-zoom-row {
+  display: inline-flex; gap: 6px; padding: 3px 6px; border-radius: 999px;
+  background: rgba(0, 0, 0, 0.42); border: 1px solid rgba(255,255,255,0.14);
+}
+.m-cam-z {
+  width: 28px; height: 28px; border-radius: 50%; border: none;
+  background: transparent; color: rgba(255,255,255,0.78); font-size: 11px; font-weight: 700; cursor: pointer;
+}
+.m-cam-z.active { background: rgba(255,255,255,0.22); color: #ffd60a; }
+
 .m-note-bar {
   display: flex; align-items: center; justify-content: space-between;
   padding: 8px 12px; border-radius: 999px;
@@ -684,6 +710,10 @@ html, body {
 }
 .m-note-bar button {
   background: transparent; border: none; color: var(--fg); font-size: 15px; cursor: pointer; padding: 4px 8px;
+}
+.m-note-title-inp {
+  width: 100%; border: none; background: transparent; color: var(--fg);
+  font: inherit; font-size: 22px; font-weight: 700; outline: none; padding: 4px 0;
 }
 
 .m-cam-view {
