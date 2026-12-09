@@ -740,36 +740,51 @@
         { value: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>' }
       ], 'home', (v) => showToast('Music: ' + v, 'Music', '🎵'));
     } else if (id === 'phone') {
-      const segWrap = document.createElement('div');
-      body.appendChild(segWrap);
       const disp = document.createElement('div');
       disp.className = 'm-dial-display';
       body.appendChild(disp);
+      const addLbl = document.createElement('div');
+      addLbl.className = 'm-dial-add';
+      body.appendChild(addLbl);
+
       const pad = document.createElement('div');
       pad.className = 'm-keypad';
-      ['1','2','3','4','5','6','7','8','9','*','0','#'].forEach(k => {
+      const KEYS = [
+        ['1',''], ['2','ABC'], ['3','DEF'],
+        ['4','GHI'], ['5','JKL'], ['6','MNO'],
+        ['7','PQRS'], ['8','TUV'], ['9','WXYZ'],
+        ['*',''], ['0','+'], ['#','']
+      ];
+      KEYS.forEach(([k, sub]) => {
         const b = document.createElement('button');
-        b.type = 'button'; b.className = 'm-key'; b.textContent = k;
-        b.addEventListener('click', () => { disp.textContent += k; });
+        b.type = 'button'; b.className = 'm-key';
+        b.innerHTML = `<strong>${k}</strong>${sub ? `<span>${sub}</span>` : ''}`;
+        b.addEventListener('click', () => {
+          disp.textContent += k;
+          addLbl.textContent = disp.textContent ? 'Add Number' : '';
+        });
         pad.appendChild(b);
       });
       body.appendChild(pad);
       const actRow = document.createElement('div');
-      actRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:22px;margin-top:4px;';
+      actRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:26px;margin-top:6px;';
       actRow.innerHTML = `
         <span style="width:44px"></span>
         <button type="button" class="m-call-btn" aria-label="Call">
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>
         </button>
-        <button type="button" class="m-btn" style="padding:8px 12px;" id="ph-bk">⌫</button>
+        <button type="button" class="m-btn" style="padding:9px 13px;" id="ph-bk">⌫</button>
       `;
       actRow.querySelector('.m-call-btn').addEventListener('click', () => showToast(disp.textContent ? 'Calling ' + disp.textContent : 'Enter a number', 'Phone', '📞'));
-      actRow.querySelector('#ph-bk').addEventListener('click', () => { disp.textContent = disp.textContent.slice(0, -1); });
+      actRow.querySelector('#ph-bk').addEventListener('click', () => {
+        disp.textContent = disp.textContent.slice(0, -1);
+        addLbl.textContent = disp.textContent ? 'Add Number' : '';
+      });
       body.appendChild(actRow);
-      attachSegmented(segWrap, [
-        { value: 'recents', label: 'Recents' },
-        { value: 'contacts', label: 'Contacts' },
-        { value: 'keypad', label: 'Keypad' }
+      attachTabBar(tabSlot, [
+        { value: 'recents', label: 'Recents', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' },
+        { value: 'contacts', label: 'Contacts', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>' },
+        { value: 'keypad', label: 'Keypad', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="7" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="17" cy="6" r="1.5"/><circle cx="7" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="17" cy="12" r="1.5"/><circle cx="7" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="17" cy="18" r="1.5"/></svg>' }
       ], 'keypad');
     } else if (id === 'messages') {
       const wrap = document.createElement('div');
@@ -793,6 +808,9 @@
       });
       body.appendChild(row);
     } else if (id === 'calc') {
+      const exprEl = document.createElement('div');
+      exprEl.className = 'm-calc-expr';
+      body.appendChild(exprEl);
       const scr = document.createElement('div');
       scr.className = 'm-calc-screen';
       scr.textContent = '0';
@@ -802,11 +820,11 @@
       const grid = document.createElement('div');
       grid.className = 'm-calc-grid';
       const keys = [
-        ['AC','fn'], ['±','fn'], ['%','fn'], ['÷','op'],
+        ['⌫','fn'], ['AC','fn'], ['%','fn'], ['÷','op'],
         ['7',''], ['8',''], ['9',''], ['×','op'],
         ['4',''], ['5',''], ['6',''], ['−','op'],
         ['1',''], ['2',''], ['3',''], ['+','op'],
-        ['0','zero'], ['.',''], ['=','op']
+        ['+/−',''], ['0',''], ['.',''], ['=','op']
       ];
       const evalOp = (a, b, o) => o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : o === '÷' ? (b === 0 ? 0 : a / b) : b;
       keys.forEach(([k, cls]) => {
@@ -815,14 +833,20 @@
         b.className = 'm-calc-btn ' + cls;
         b.textContent = k;
         b.addEventListener('click', () => {
-          if (k === 'AC') { cur = '0'; prev = null; op = null; fresh = true; }
-          else if (k === '±') { cur = String(-parseFloat(cur)); }
+          if (k === 'AC') { cur = '0'; prev = null; op = null; fresh = true; exprEl.textContent = ''; }
+          else if (k === '⌫') { cur = cur.length > 1 ? cur.slice(0, -1) : '0'; }
+          else if (k === '+/−') { cur = String(-parseFloat(cur)); }
           else if (k === '%') { cur = String(parseFloat(cur) / 100); }
           else if (['+','−','×','÷'].includes(k)) {
             if (op && !fresh) { cur = String(evalOp(prev, parseFloat(cur), op)); }
             prev = parseFloat(cur); op = k; fresh = true;
+            exprEl.textContent = prev + ' ' + op;
           } else if (k === '=') {
-            if (op !== null) { cur = String(Number(evalOp(prev, parseFloat(cur), op).toFixed(6))); prev = null; op = null; fresh = true; }
+            if (op !== null) {
+              exprEl.textContent = prev + ' ' + op + ' ' + cur;
+              cur = String(Number(evalOp(prev, parseFloat(cur), op).toFixed(6)));
+              prev = null; op = null; fresh = true;
+            }
           } else {
             if (fresh) { cur = k === '.' ? '0.' : k; fresh = false; }
             else if (!(k === '.' && cur.includes('.'))) { cur += k; }
@@ -884,31 +908,48 @@
         showToast('Saved to Photos', 'Camera', '📷');
       });
     } else if (id === 'clock') {
-      const card = document.createElement('div');
-      card.className = 'm-glass-card m-playground-card';
-      card.innerHTML = `
-        <div class="mp-label">World Clock</div>
-        <div class="mp-row"><span>Cupertino</span><strong id="clk-local">--:--</strong></div>
-        <div class="mp-row"><span>London</span><span>UTC+0</span></div>
-        <div class="mp-row"><span>Tokyo</span><span>UTC+9</span></div>
-      `;
-      body.appendChild(card);
-      card.querySelector('#clk-local').textContent = $('#m-status-time') ? $('#m-status-time').textContent : '15:30';
+      const worldWrap = document.createElement('div');
+      const swWrap = document.createElement('div');
+      swWrap.className = 'hidden';
 
-      const swCard = document.createElement('div');
-      swCard.className = 'm-glass-card m-playground-card';
-      swCard.innerHTML = `
-        <div class="mp-label">Stopwatch</div>
-        <div style="font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;" id="sw-disp">00:00.0</div>
-        <div class="mp-btn-row">
-          <button type="button" class="m-btn m-btn-filled" id="sw-start">Start</button>
-          <button type="button" class="m-btn" id="sw-reset">Reset</button>
+      const cities = [
+        { name: 'Cupertino', offset: -13.5, label: 'Today, -13.5HRS' },
+        { name: 'Mumbai', offset: 0, label: 'Today, +0HRS' },
+        { name: 'London', offset: -5.5, label: 'Today, -5.5HRS' },
+        { name: 'Paris', offset: -4.5, label: 'Today, -4.5HRS' },
+        { name: 'Tokyo', offset: 3.5, label: 'Tomorrow, +3.5HRS' }
+      ];
+      function renderWorld() {
+        worldWrap.innerHTML = '<div style="font-size:24px;font-weight:700;margin-bottom:6px;">World Clock</div>';
+        const now = Date.now();
+        cities.forEach(c => {
+          const d = new Date(now + c.offset * 3600000);
+          let h = d.getHours();
+          const ap = h >= 12 ? 'PM' : 'AM';
+          h = h % 12 || 12;
+          const tStr = `${h}:${String(d.getMinutes()).padStart(2,'0')}`;
+          const row = document.createElement('div');
+          row.className = 'm-world-row';
+          row.innerHTML = `<div><small>${c.label}</small><strong>${c.name}</strong></div><div class="m-world-time">${tStr}<small>${ap}</small></div>`;
+          worldWrap.appendChild(row);
+        });
+      }
+      renderWorld();
+      body.appendChild(worldWrap);
+
+      swWrap.innerHTML = `
+        <div class="m-glass-card m-playground-card" style="align-items:center;padding:28px 16px;">
+          <div style="font-size:48px;font-weight:300;font-variant-numeric:tabular-nums;" id="sw-disp">00:00.0</div>
+          <div class="mp-btn-row">
+            <button type="button" class="m-btn m-btn-filled" id="sw-start">Start</button>
+            <button type="button" class="m-btn" id="sw-reset">Reset</button>
+          </div>
         </div>
       `;
-      body.appendChild(swCard);
+      body.appendChild(swWrap);
       let swMs = 0, swInt = 0;
-      const disp = swCard.querySelector('#sw-disp');
-      swCard.querySelector('#sw-start').addEventListener('click', (e) => {
+      const disp = swWrap.querySelector('#sw-disp');
+      swWrap.querySelector('#sw-start').addEventListener('click', (e) => {
         if (swInt) { clearInterval(swInt); swInt = 0; e.target.textContent = 'Start'; }
         else {
           e.target.textContent = 'Stop';
@@ -919,10 +960,18 @@
           }, 100);
         }
       });
-      swCard.querySelector('#sw-reset').addEventListener('click', () => {
+      swWrap.querySelector('#sw-reset').addEventListener('click', () => {
         clearInterval(swInt); swInt = 0; swMs = 0;
         disp.textContent = '00:00.0';
-        swCard.querySelector('#sw-start').textContent = 'Start';
+        swWrap.querySelector('#sw-start').textContent = 'Start';
+      });
+
+      attachTabBar(tabSlot, [
+        { value: 'world', label: 'World Clock', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>' },
+        { value: 'stopwatch', label: 'Stopwatch', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/></svg>' }
+      ], 'world', (v) => {
+        worldWrap.classList.toggle('hidden', v !== 'world');
+        swWrap.classList.toggle('hidden', v !== 'stopwatch');
       });
     } else if (id === 'maps') {
       const segWrap = document.createElement('div');
