@@ -712,9 +712,40 @@ html, body {
 .m-note-bar button {
   background: transparent; border: none; color: var(--fg); font-size: 15px; cursor: pointer; padding: 4px 8px;
 }
+.m-bottom-docked {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+}
+
+.m-app-sheet.app-notes-paper {
+  background: #f9f9fb;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  color: #1c1c1e;
+}
+.m-app-sheet.app-notes-paper .m-app-header .m-btn {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.08);
+  color: #d49b00;
+  box-shadow: none;
+}
+.m-app-sheet.app-notes-paper .m-note-title-inp,
+.m-app-sheet.app-notes-paper .m-note-editor {
+  color: #1c1c1e;
+  background: transparent;
+  border-color: transparent;
+}
+.m-app-sheet.app-notes-paper .m-note-bar {
+  background: rgba(0, 0, 0, 0.05);
+  border-color: rgba(0, 0, 0, 0.08);
+}
+.m-app-sheet.app-notes-paper .m-note-bar button { color: #1c1c1e; }
+
 .m-note-title-inp {
   width: 100%; border: none; background: transparent; color: var(--fg);
-  font: inherit; font-size: 22px; font-weight: 700; outline: none; padding: 4px 0;
+  font: inherit; font-size: 24px; font-weight: 700; outline: none; padding: 4px 0;
 }
 
 .m-cam-view {

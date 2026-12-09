@@ -492,7 +492,10 @@
     const body = $('#m-app-body');
     const tabSlot = $('#m-app-tabbar-slot');
     const sheet = $('#m-app-sheet');
-    if (sheet) sheet.classList.toggle('app-oled', id === 'calc' || id === 'clock' || id === 'camera');
+    if (sheet) {
+      sheet.classList.toggle('app-oled', id === 'calc' || id === 'clock' || id === 'camera');
+      sheet.classList.toggle('app-notes-paper', id === 'notes');
+    }
     body.innerHTML = '';
     tabSlot.innerHTML = '';
     tabSlot.classList.add('hidden');
@@ -594,7 +597,6 @@
       body.appendChild(toolbar);
 
       const segWrap = document.createElement('div');
-      body.appendChild(segWrap);
       const grid = document.createElement('div');
       grid.className = 'm-photo-grid';
       const grads = [
@@ -617,7 +619,9 @@
         });
       }
       fillPhotos(9, false);
+      grid.style.flex = '1';
       body.appendChild(grid);
+      body.appendChild(segWrap);
 
       let listMode = false;
       toolbar.querySelectorAll('#ph-view-pills .m-icon-pill').forEach(b => b.addEventListener('click', () => {
@@ -758,13 +762,19 @@
         { value: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>' }
       ], 'home', (v) => showToast('Music: ' + v, 'Music', '🎵'));
     } else if (id === 'phone') {
+      const topDisp = document.createElement('div');
+      topDisp.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;';
       const disp = document.createElement('div');
       disp.className = 'm-dial-display';
-      body.appendChild(disp);
+      disp.style.fontSize = '34px';
+      topDisp.appendChild(disp);
       const addLbl = document.createElement('div');
       addLbl.className = 'm-dial-add';
-      body.appendChild(addLbl);
+      topDisp.appendChild(addLbl);
+      body.appendChild(topDisp);
 
+      const dock = document.createElement('div');
+      dock.className = 'm-bottom-docked';
       const pad = document.createElement('div');
       pad.className = 'm-keypad';
       const KEYS = [
@@ -783,9 +793,9 @@
         });
         pad.appendChild(b);
       });
-      body.appendChild(pad);
+      dock.appendChild(pad);
       const actRow = document.createElement('div');
-      actRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:26px;margin-top:6px;';
+      actRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:26px;margin-top:8px;';
       actRow.innerHTML = `
         <span style="width:44px"></span>
         <button type="button" class="m-call-btn" aria-label="Call">
@@ -798,7 +808,8 @@
         disp.textContent = disp.textContent.slice(0, -1);
         addLbl.textContent = disp.textContent ? 'Add Number' : '';
       });
-      body.appendChild(actRow);
+      dock.appendChild(actRow);
+      body.appendChild(dock);
       attachTabBar(tabSlot, [
         { value: 'recents', label: 'Recents', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' },
         { value: 'contacts', label: 'Contacts', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>' },
@@ -826,13 +837,15 @@
       });
       body.appendChild(row);
     } else if (id === 'calc') {
+      const dock = document.createElement('div');
+      dock.className = 'm-bottom-docked';
       const exprEl = document.createElement('div');
       exprEl.className = 'm-calc-expr';
-      body.appendChild(exprEl);
+      dock.appendChild(exprEl);
       const scr = document.createElement('div');
       scr.className = 'm-calc-screen';
       scr.textContent = '0';
-      body.appendChild(scr);
+      dock.appendChild(scr);
 
       let cur = '0', prev = null, op = null, fresh = true;
       const grid = document.createElement('div');
@@ -873,7 +886,8 @@
         });
         grid.appendChild(b);
       });
-      body.appendChild(grid);
+      dock.appendChild(grid);
+      body.appendChild(dock);
     } else if (id === 'camera') {
       let flashOn = false, gridOn = true, frontCam = false;
       const wrap = document.createElement('div');
