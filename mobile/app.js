@@ -1167,54 +1167,80 @@
   }
   if ($('#nav-recents')) $('#nav-recents').addEventListener('click', openRecents);
 
-  /* ---------- Global Touch Gestures (Top Swipe Down -> Notifs/CC, Home Swipe Up -> Drawer) ---------- */
+  /* ---------- Global Touch & Mouse Gestures ---------- */
   const frame = $('#phone-frame');
   if (frame) {
-    let gSx = 0, gSy = 0, gActive = false, gZone = '';
-    frame.addEventListener('pointerdown', (e) => {
+    let gSx = 0, gSy = 0, gRelX = 0, gWidth = 390, gActive = false, gZone = '', gLastTouch = 0;
+
+    function startGesture(clientX, clientY, target) {
       if (lock && !lock.classList.contains('unlocked')) return;
-      if (e.target.closest('.cc-vslider, .m-slider, .di-scrub, input, button')) return;
+      if (target && target.closest && target.closest('.cc-vslider, .m-slider, .di-scrub, input, textarea')) return;
       const r = frame.getBoundingClientRect();
-      const relX = e.clientX - r.left;
-      const relY = e.clientY - r.top;
-      gSx = e.clientX; gSy = e.clientY; gActive = true;
-      if (relY < 96) {
-        gZone = relX < r.width / 2 ? 'top-left' : 'top-right';
-      } else if (!$('#m-cc').classList.contains('hidden')) {
+      gRelX = clientX - r.left;
+      const relY = clientY - r.top;
+      gWidth = r.width || 390;
+      gSx = clientX; gSy = clientY; gActive = true;
+
+      if (!$('#m-cc').classList.contains('hidden')) {
         gZone = 'cc-open';
       } else if (!$('#m-notifs').classList.contains('hidden')) {
         gZone = 'notifs-open';
       } else if (!$('#m-drawer').classList.contains('hidden')) {
-        gZone = 'drawer-open';
+        const grid = $('#m-drawer-grid');
+        gZone = (!grid || grid.scrollTop <= 2) ? 'drawer-open' : '';
+      } else if (relY < 96) {
+        gZone = gRelX < gWidth / 2 ? 'top-left' : 'top-right';
       } else if ($('#m-app-sheet').classList.contains('hidden')) {
         gZone = 'home';
       } else {
         gZone = '';
       }
-    }, { passive: true });
+    }
 
-    frame.addEventListener('pointerup', (e) => {
+    function endGesture(clientX, clientY) {
       if (!gActive || !gZone) { gActive = false; return; }
       gActive = false;
-      const dy = e.clientY - gSy;
-      const dx = e.clientX - gSx;
+      const dy = clientY - gSy;
+      const dx = clientX - gSx;
       if (Math.abs(dy) < 42 || Math.abs(dy) < Math.abs(dx)) return;
 
-      if (gZone === 'top-left' && dy > 45) {
+      if ((gZone === 'top-left' || (gZone === 'home' && gRelX < gWidth / 2)) && dy > 45) {
         renderNotifs();
         $('#m-notifs').classList.remove('hidden');
-      } else if (gZone === 'top-right' && dy > 45) {
+      } else if ((gZone === 'top-right' || (gZone === 'home' && gRelX >= gWidth / 2)) && dy > 45) {
         if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
         $('#m-cc').classList.remove('hidden');
       } else if (gZone === 'cc-open' && dy < -45) {
         $('#m-cc').classList.add('hidden');
       } else if (gZone === 'notifs-open' && dy < -45) {
         $('#m-notifs').classList.add('hidden');
-      } else if (gZone === 'home' && dy < -55) {
+      } else if (gZone === 'home' && dy < -50) {
         $('#m-drawer').classList.remove('hidden');
-      } else if (gZone === 'drawer-open' && dy > 55) {
+      } else if (gZone === 'drawer-open' && dy > 50) {
         $('#m-drawer').classList.add('hidden');
       }
+    }
+
+    frame.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      gLastTouch = Date.now();
+      startGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    }, { passive: true });
+
+    frame.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      gLastTouch = Date.now();
+      endGesture(e.changedTouches[0].clientX, e.changedTouches[0].clientY);
+    }, { passive: true });
+
+    frame.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch' || Date.now() - gLastTouch < 400) return;
+      startGesture(e.clientX, e.clientY, e.target);
+    }, { passive: true });
+
+    frame.addEventListener('pointerup', (e) => {
+      if (e.pointerType === 'touch' || Date.now() - gLastTouch < 400) return;
+      endGesture(e.clientX, e.clientY);
     }, { passive: true });
   }
 })();

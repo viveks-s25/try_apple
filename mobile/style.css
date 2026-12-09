@@ -424,6 +424,7 @@ html, body {
   position: relative; z-index: 10; height: 100%;
   padding: max(54px, calc(env(safe-area-inset-top, 0px) + 42px)) 16px 38px;
   display: flex; flex-direction: column; gap: 14px;
+  touch-action: none;
 }
 .m-widget-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .m-rem-widget, .m-cal-widget { padding: 13px 14px; border-radius: 24px; min-height: 136px; }
@@ -843,6 +844,7 @@ html, body {
 .m-cc {
   position: absolute; inset: 0; z-index: 50;
   display: flex; flex-direction: column; padding: 14px 18px 24px;
+  touch-action: none;
 }
 .m-cc-backdrop {
   position: absolute; inset: 0;
@@ -988,6 +990,7 @@ html, body {
   background: var(--glass-bg-strong);
   backdrop-filter: blur(30px) saturate(185%); -webkit-backdrop-filter: blur(30px) saturate(185%);
   display: flex; flex-direction: column;
+  touch-action: none;
   animation: m-fade 0.22s var(--ease-out);
 }
 .m-notifs-full { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
