@@ -811,7 +811,18 @@ html, body {
   backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%);
   display: flex; flex-direction: column; gap: 12px;
   contain: layout style;
-  animation: m-fade 0.2s var(--ease-out);
+  opacity: 0;
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.32, 1), opacity 0.26s ease;
+  will-change: transform, opacity;
+}
+.m-app-sheet {
+  transform: translate3d(0, 28px, 0) scale(0.94);
+  transition: transform 0.34s cubic-bezier(0.22, 0.95, 0.36, 1), opacity 0.24s ease;
+}
+.m-app-sheet.is-open, .m-drawer.is-open, .m-recents.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 .m-app-body, .m-home-scroll, .m-notifs-list, .m-drawer-grid {
   overscroll-behavior: contain;
@@ -851,13 +862,23 @@ html, body {
   background: rgba(12, 14, 22, 0.42);
   backdrop-filter: blur(32px) saturate(180%);
   -webkit-backdrop-filter: blur(32px) saturate(180%);
+  opacity: 0;
+  transition: opacity 0.32s ease;
 }
+.m-cc.is-open .m-cc-backdrop { opacity: 1; }
 [data-theme="light"] .m-cc-backdrop { background: rgba(235, 238, 246, 0.52); }
 .m-cc-ios {
   position: relative; z-index: 1;
   display: flex; flex-direction: column; gap: clamp(8px, 2.5vw, 12px); height: 100%;
   overflow-y: auto; overscroll-behavior: contain;
-  animation: m-fade 0.24s var(--ease-out);
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+  transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.32, 1), opacity 0.26s ease;
+  will-change: transform, opacity;
+}
+.m-cc.is-open .m-cc-ios {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 .cc-top-bar { display: flex; justify-content: space-between; align-items: center; padding-top: 2px; }
 .cc-mini-round {
@@ -991,7 +1012,14 @@ html, body {
   backdrop-filter: blur(30px) saturate(185%); -webkit-backdrop-filter: blur(30px) saturate(185%);
   display: flex; flex-direction: column;
   touch-action: none;
-  animation: m-fade 0.22s var(--ease-out);
+  opacity: 0;
+  transform: translate3d(0, -100%, 0);
+  transition: transform 0.38s cubic-bezier(0.22, 0.9, 0.32, 1), opacity 0.26s ease;
+  will-change: transform, opacity;
+}
+.m-notifs.is-open {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 .m-notifs-full { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
 .m-notifs-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }

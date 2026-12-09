@@ -30,6 +30,23 @@
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => Array.from(document.querySelectorAll(s));
 
+  function openLayer(el) {
+    if (!el) return;
+    clearTimeout(el._hideT);
+    el.classList.remove('hidden');
+    void el.offsetWidth;
+    el.classList.add('is-open');
+  }
+
+  function closeLayer(el) {
+    if (!el || el.classList.contains('hidden')) return;
+    el.classList.remove('is-open');
+    clearTimeout(el._hideT);
+    el._hideT = setTimeout(() => {
+      if (!el.classList.contains('is-open')) el.classList.add('hidden');
+    }, 390);
+  }
+
   let notifTimer = 0;
   function showDynamicNotif(title, body, icon = '🔔') {
     const island = $('#dynamic-island');
@@ -469,8 +486,8 @@
   function openApp(id) {
     const app = ALL_APPS.find(a => a.id === id) || { id, name: id, icon: '📱' };
     if (!recents.includes(app.name)) recents.unshift(app.name);
-    $('#m-drawer').classList.add('hidden');
-    $('#m-recents').classList.add('hidden');
+    closeLayer($('#m-drawer'));
+    closeLayer($('#m-recents'));
     $('#m-app-title').textContent = app.name;
     const body = $('#m-app-body');
     const tabSlot = $('#m-app-tabbar-slot');
@@ -962,7 +979,7 @@
         </div>`;
     }
 
-    $('#m-app-sheet').classList.remove('hidden');
+    openLayer($('#m-app-sheet'));
   }
 
   /* ---------- Render Home Grid & App Drawer ---------- */
@@ -982,7 +999,7 @@
   renderGrid($('#m-drawer-grid'), ALL_APPS);
 
   $$('.m-dock-app').forEach(btn => btn.addEventListener('click', () => openApp(btn.dataset.app)));
-  if ($('#m-app-back')) $('#m-app-back').addEventListener('click', () => $('#m-app-sheet').classList.add('hidden'));
+  if ($('#m-app-back')) $('#m-app-back').addEventListener('click', () => closeLayer($('#m-app-sheet')));
 
   /* ---------- iOS 26 Control Center & Status Bar Sync ---------- */
   let ccAir = false, ccWifi = true;
@@ -994,12 +1011,12 @@
 
   if ($('#btn-open-cc')) $('#btn-open-cc').addEventListener('click', () => {
     if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
-    $('#m-cc').classList.remove('hidden');
+    openLayer($('#m-cc'));
   });
-  if ($('#m-cc-close')) $('#m-cc-close').addEventListener('click', () => $('#m-cc').classList.add('hidden'));
-  if ($('#m-cc-backdrop')) $('#m-cc-backdrop').addEventListener('click', () => $('#m-cc').classList.add('hidden'));
+  if ($('#m-cc-close')) $('#m-cc-close').addEventListener('click', () => closeLayer($('#m-cc')));
+  if ($('#m-cc-backdrop')) $('#m-cc-backdrop').addEventListener('click', () => closeLayer($('#m-cc')));
   if ($('#m-cc-power')) $('#m-cc-power').addEventListener('click', () => {
-    $('#m-cc').classList.add('hidden');
+    closeLayer($('#m-cc'));
     if (lock) lock.classList.remove('unlocked');
   });
 
@@ -1064,9 +1081,9 @@
 
   // Bottom Quick Actions
   if ($('#cc-flash-btn')) $('#cc-flash-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-white'));
-  if ($('#cc-timer-btn')) $('#cc-timer-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('clock'); });
-  if ($('#cc-calc-btn')) $('#cc-calc-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('calc'); });
-  if ($('#cc-cam-btn')) $('#cc-cam-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('camera'); });
+  if ($('#cc-timer-btn')) $('#cc-timer-btn').addEventListener('click', () => { closeLayer($('#m-cc')); openApp('clock'); });
+  if ($('#cc-calc-btn')) $('#cc-calc-btn').addEventListener('click', () => { closeLayer($('#m-cc')); openApp('calc'); });
+  if ($('#cc-cam-btn')) $('#cc-cam-btn').addEventListener('click', () => { closeLayer($('#m-cc')); openApp('camera'); });
 
   /* ---------- Full Notification Center (with swipe-to-dismiss) ---------- */
   function renderNotifs() {
@@ -1116,13 +1133,13 @@
     });
   }
   renderNotifs();
-  if ($('#btn-open-notifs')) $('#btn-open-notifs').addEventListener('click', () => { renderNotifs(); $('#m-notifs').classList.remove('hidden'); });
-  if ($('#m-notifs-close')) $('#m-notifs-close').addEventListener('click', () => $('#m-notifs').classList.add('hidden'));
+  if ($('#btn-open-notifs')) $('#btn-open-notifs').addEventListener('click', () => { renderNotifs(); openLayer($('#m-notifs')); });
+  if ($('#m-notifs-close')) $('#m-notifs-close').addEventListener('click', () => closeLayer($('#m-notifs')));
   if ($('#m-notifs-clear')) $('#m-notifs-clear').addEventListener('click', () => { notifications.length = 0; renderNotifs(); });
 
   /* ---------- Android App Drawer & Recents ---------- */
-  if ($('#btn-open-drawer')) $('#btn-open-drawer').addEventListener('click', () => $('#m-drawer').classList.remove('hidden'));
-  if ($('#m-drawer-close')) $('#m-drawer-close').addEventListener('click', () => $('#m-drawer').classList.add('hidden'));
+  if ($('#btn-open-drawer')) $('#btn-open-drawer').addEventListener('click', () => openLayer($('#m-drawer')));
+  if ($('#m-drawer-close')) $('#m-drawer-close').addEventListener('click', () => closeLayer($('#m-drawer')));
   if ($('#m-drawer-search')) {
     $('#m-drawer-search').addEventListener('input', (e) => {
       const q = e.target.value.toLowerCase().trim();
@@ -1140,29 +1157,29 @@
       card.querySelector('button').addEventListener('click', () => openApp(name.toLowerCase()));
       wrap.appendChild(card);
     });
-    $('#m-recents').classList.remove('hidden');
+    openLayer($('#m-recents'));
   }
-  if ($('#m-recents-close')) $('#m-recents-close').addEventListener('click', () => $('#m-recents').classList.add('hidden'));
+  if ($('#m-recents-close')) $('#m-recents-close').addEventListener('click', () => closeLayer($('#m-recents')));
   if ($('#m-recents-clear')) $('#m-recents-clear').addEventListener('click', () => { recents.length = 0; openRecents(); });
 
   /* ---------- Hybrid Navigation Bar ---------- */
   if ($('#nav-home')) {
     $('#nav-home').addEventListener('click', () => {
-      $('#m-app-sheet').classList.add('hidden');
-      $('#m-drawer').classList.add('hidden');
-      $('#m-recents').classList.add('hidden');
-      $('#m-cc').classList.add('hidden');
-      $('#m-notifs').classList.add('hidden');
+      closeLayer($('#m-app-sheet'));
+      closeLayer($('#m-drawer'));
+      closeLayer($('#m-recents'));
+      closeLayer($('#m-cc'));
+      closeLayer($('#m-notifs'));
       if (di) di.classList.remove('expanded');
     });
   }
   if ($('#nav-back')) {
     $('#nav-back').addEventListener('click', () => {
-      if (!$('#m-cc').classList.contains('hidden')) $('#m-cc').classList.add('hidden');
-      else if (!$('#m-notifs').classList.contains('hidden')) $('#m-notifs').classList.add('hidden');
-      else if (!$('#m-recents').classList.contains('hidden')) $('#m-recents').classList.add('hidden');
-      else if (!$('#m-drawer').classList.contains('hidden')) $('#m-drawer').classList.add('hidden');
-      else if (!$('#m-app-sheet').classList.contains('hidden')) $('#m-app-sheet').classList.add('hidden');
+      if (!$('#m-cc').classList.contains('hidden')) closeLayer($('#m-cc'));
+      else if (!$('#m-notifs').classList.contains('hidden')) closeLayer($('#m-notifs'));
+      else if (!$('#m-recents').classList.contains('hidden')) closeLayer($('#m-recents'));
+      else if (!$('#m-drawer').classList.contains('hidden')) closeLayer($('#m-drawer'));
+      else if (!$('#m-app-sheet').classList.contains('hidden')) closeLayer($('#m-app-sheet'));
     });
   }
   if ($('#nav-recents')) $('#nav-recents').addEventListener('click', openRecents);
@@ -1206,18 +1223,18 @@
 
       if ((gZone === 'top-left' || (gZone === 'home' && gRelX < gWidth / 2)) && dy > 45) {
         renderNotifs();
-        $('#m-notifs').classList.remove('hidden');
+        openLayer($('#m-notifs'));
       } else if ((gZone === 'top-right' || (gZone === 'home' && gRelX >= gWidth / 2)) && dy > 45) {
         if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
-        $('#m-cc').classList.remove('hidden');
+        openLayer($('#m-cc'));
       } else if (gZone === 'cc-open' && dy < -45) {
-        $('#m-cc').classList.add('hidden');
+        closeLayer($('#m-cc'));
       } else if (gZone === 'notifs-open' && dy < -45) {
-        $('#m-notifs').classList.add('hidden');
+        closeLayer($('#m-notifs'));
       } else if (gZone === 'home' && dy < -50) {
-        $('#m-drawer').classList.remove('hidden');
+        openLayer($('#m-drawer'));
       } else if (gZone === 'drawer-open' && dy > 50) {
-        $('#m-drawer').classList.add('hidden');
+        closeLayer($('#m-drawer'));
       }
     }
 
