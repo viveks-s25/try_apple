@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VOS Mobile — Liquid Glass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stage">
+    <div class="phone-frame" id="phone-frame">
+      <!-- Real VOS Wallpaper -->
+      <div class="m-wallpaper" id="m-wallpaper"></div>
+
+      <!-- Status Bar + Dynamic Island -->
+      <header class="m-statusbar" id="m-statusbar">
+        <button type="button" class="m-status-left" id="btn-open-notifs" aria-label="Notifications">
+          <span class="m-time" id="m-status-time">14:30</span>
+        </button>
+
+        <div class="dynamic-island" id="dynamic-island" role="button" tabindex="0" aria-label="Dynamic Island">
+          <div class="di-compact">
+            <span class="di-art" aria-hidden="true"></span>
+            <span class="di-compact-timer hidden" id="di-compact-timer">05:00</span>
+            <span class="di-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+          <div class="di-expanded">
+            <div class="di-mode-row">
+              <button type="button" class="di-mode-pill active" data-di="music">Now Playing</button>
+              <button type="button" class="di-mode-pill" data-di="timer">Timer</button>
+            </div>
+            <div class="di-pane active" data-di-pane="music">
+              <div class="di-exp-top">
+                <span class="di-art-lg" aria-hidden="true"></span>
+                <div class="di-meta">
+                  <div class="di-track" id="di-track">Midnight Glass</div>
+                  <div class="di-artist" id="di-artist">Tahoe Sessions</div>
+                </div>
+                <span class="di-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+              </div>
+              <div class="di-progress-row">
+                <span id="di-cur-time">1:18</span>
+                <input type="range" class="di-scrub" id="di-scrub" min="0" max="100" value="38" aria-label="Track progress" />
+                <span>-2:24</span>
+              </div>
+              <div class="di-controls di-controls-center">
+                <button type="button" class="di-ctl-btn" id="di-prev-btn" aria-label="Previous">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+                </button>
+                <button type="button" class="di-play-btn" id="di-play-btn" aria-label="Play or Pause">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>
+                </button>
+                <button type="button" class="di-ctl-btn" id="di-next-btn" aria-label="Next">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="di-pane" data-di-pane="timer">
+              <div class="di-exp-top">
+                <div class="di-meta">
+                  <div class="di-timer-big" id="di-timer-big">05:00</div>
+                  <div class="di-artist">Focus Timer</div>
+                </div>
+                <div class="di-controls">
+                  <button type="button" class="di-play-btn" id="di-timer-toggle" aria-label="Start Timer">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                  </button>
+                  <button type="button" class="di-ctl-btn" id="di-timer-reset" aria-label="Reset Timer">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="di-pane" data-di-pane="notif">
+              <div class="di-exp-top">
+                <span class="di-notif-badge" id="di-notif-badge">💬</span>
+                <div class="di-meta">
+                  <div class="di-track" id="di-notif-title">Messages</div>
+                  <div class="di-artist" id="di-notif-body">Alex: Are we still on for 4 PM?</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="m-status-right" id="btn-open-cc" aria-label="Control Center">
+          <span id="sb-signal" class="sb-icon" title="Cellular">
+            <svg viewBox="0 0 18 12" width="16" height="11" fill="currentColor"><rect x="1" y="8" width="2.6" height="3.5" rx="0.8"/><rect x="5" y="5.8" width="2.6" height="5.7" rx="0.8"/><rect x="9" y="3.4" width="2.6" height="8.1" rx="0.8"/><rect x="13" y="1" width="2.6" height="10.5" rx="0.8"/></svg>
+          </span>
+          <span id="sb-airplane" class="sb-icon hidden" title="Airplane Mode">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+          </span>
+          <span id="sb-wifi" class="sb-icon" title="Wi-Fi">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 9a14 14 0 0 1 20 0M5.5 12.8a9 9 0 0 1 13 0M9 16.5a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="20" r="1.3" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <span class="sb-bat">
+            <svg viewBox="0 0 26 14" width="23" height="12" aria-hidden="true"><rect x="1" y="1.5" width="20" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="3.5" width="14" height="7" rx="1.5" fill="currentColor"/><path d="M23 5v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </span>
+        </button>
+      </header>
+
+      <!-- Lock Screen -->
+      <section class="m-lockscreen" id="m-lockscreen" aria-label="Lock Screen">
+        <div class="m-lock-clock">
+          <div class="m-lock-date" id="m-lock-date">Wednesday, Dec 9</div>
+          <div class="m-lock-time" id="m-lock-time">14:30</div>
+        </div>
+        <div class="m-lock-notifs">
+          <div class="m-glass-card m-notif-preview">
+            <div class="m-notif-head"><span>Messages</span><span>2m ago</span></div>
+            <div class="m-notif-body">Alex: Are we still meeting at 4 PM?</div>
+          </div>
+        </div>
+        <div class="m-lock-bottom">
+          <button type="button" class="m-lock-action" id="lock-flashlight" aria-label="Flashlight">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8v4l-2 3v11a2 2 0 0 1-4 0V9L8 6V2z"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+          </button>
+          <button type="button" class="m-unlock-btn" id="btn-unlock">Swipe up to unlock</button>
+          <button type="button" class="m-lock-action" id="lock-camera" aria-label="Camera">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.2"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- iPhone Home Screen -->
+      <main class="m-home" id="m-home" data-icon-style="default">
+        <!-- iOS 26 Glass Widgets -->
+        <div class="m-widget-row">
+          <div class="m-glass-card m-rem-widget" id="m-rem-widget">
+            <div class="mr-head"><span>Reminders</span><strong id="mr-count">3</strong></div>
+            <div class="mr-list" id="mr-list"></div>
+          </div>
+          <div class="m-glass-card m-cal-widget">
+            <div class="mc-day" id="mc-day">WEDNESDAY</div>
+            <div class="mc-num" id="mc-num">9</div>
+            <div class="mc-sub">2 all-day events</div>
+            <div class="mc-pill">Design Review · 4 PM</div>
+          </div>
+        </div>
+
+        <!-- Home App Grid -->
+        <div class="m-home-scroll">
+          <div class="m-app-grid" id="m-app-grid"></div>
+        </div>
+
+        <!-- Spotlight / App Drawer Pill -->
+        <div class="m-page-bar">
+          <button type="button" class="m-search-trigger" id="btn-open-drawer">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+            <span>Search</span>
+          </button>
+          <button type="button" class="m-search-trigger" id="btn-open-customize">Customize</button>
+        </div>
+
+        <!-- iPhone Glass Dock -->
+        <div class="m-dock" id="m-dock">
+          <button type="button" class="m-dock-app" data-app="phone" style="--icon-bg:#30d158" aria-label="Phone">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>
+          </button>
+          <button type="button" class="m-dock-app" data-app="safari" style="--icon-bg:#0a84ff" aria-label="Safari">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 10 16 8 14 14 8 16 10 10" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="m-dock-app" data-app="messages" style="--icon-bg:#30d158" aria-label="Messages">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.4L4 21l4.1-1.6c1.2.4 2.5.6 3.9.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>
+          </button>
+          <button type="button" class="m-dock-app" data-app="settings" style="--icon-bg:#636366" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+          </button>
+        </div>
+
+        <!-- Customize Home Screen Sheet -->
+        <div class="m-customize hidden" id="m-customize" aria-label="Customize Home Screen">
+          <div class="m-cust-head">
+            <span>Customize</span>
+            <button type="button" class="m-btn" id="m-cust-done">Done</button>
+          </div>
+          <div class="m-cust-modes" id="m-cust-modes">
+            <button type="button" class="m-cust-opt active" data-style="default">
+              <span class="m-cust-preview prev-default"></span><span>Default</span>
+            </button>
+            <button type="button" class="m-cust-opt" data-style="dark">
+              <span class="m-cust-preview prev-dark"></span><span>Dark</span>
+            </button>
+            <button type="button" class="m-cust-opt" data-style="clear">
+              <span class="m-cust-preview prev-clear"></span><span>Clear</span>
+            </button>
+            <button type="button" class="m-cust-opt" data-style="tinted">
+              <span class="m-cust-preview prev-tinted"></span><span>Tinted</span>
+            </button>
+          </div>
+          <div id="m-cust-theme-seg"></div>
+        </div>
+      </main>
+
+      <!-- Active iPhone App View -->
+      <section class="m-app-sheet hidden" id="m-app-sheet" aria-label="App">
+        <div class="m-app-header">
+          <button type="button" class="m-btn m-app-back" id="m-app-back">‹ Home</button>
+          <span class="m-app-title" id="m-app-title">App</span>
+          <span style="width:66px"></span>
+        </div>
+        <div class="m-app-body" id="m-app-body"></div>
+        <div class="m-app-tabbar-slot hidden" id="m-app-tabbar-slot"></div>
+      </section>
+
+      <!-- Android-style App Drawer -->
+      <section class="m-drawer hidden" id="m-drawer" aria-label="App Drawer">
+        <div class="m-drawer-head">
+          <input type="search" class="m-drawer-search" id="m-drawer-search" placeholder="Search apps…" />
+          <button type="button" class="m-btn" id="m-drawer-close">Done</button>
+        </div>
+        <div class="m-drawer-grid" id="m-drawer-grid"></div>
+      </section>
+
+      <!-- Android-style Recents -->
+      <section class="m-recents hidden" id="m-recents" aria-label="Recent Apps">
+        <div class="m-recents-head">
+          <span>Recent Apps</span>
+          <button type="button" class="m-btn" id="m-recents-clear">Clear All</button>
+        </div>
+        <div class="m-recents-cards" id="m-recents-cards"></div>
+        <button type="button" class="m-btn m-btn-filled" id="m-recents-close">Done</button>
+      </section>
+
+      <!-- iOS 26 Control Center -->
+      <section class="m-cc hidden" id="m-cc" aria-label="Control Center">
+        <div class="m-cc-backdrop" id="m-cc-backdrop"></div>
+        <div class="m-cc-ios">
+          <div class="cc-top-bar">
+            <button type="button" class="cc-mini-round" id="m-cc-close" aria-label="Close Control Center">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <button type="button" class="cc-mini-round" id="m-cc-power" aria-label="Lock Screen">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3v7"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
+            </button>
+          </div>
+          <div class="cc-status-mini">
+            <span>Wi-Fi</span>
+            <span>87%</span>
+          </div>
+
+          <div class="cc-ios-grid">
+            <!-- 2x2 Connectivity Card -->
+            <div class="m-glass-card cc-conn-card">
+              <button type="button" class="cc-circle" id="cc-air-btn" aria-label="Airplane Mode">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+              </button>
+              <button type="button" class="cc-circle active-blue" id="cc-airdrop-btn" aria-label="AirDrop">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17a9 9 0 1 1 14 0"/><path d="M8.5 15a5 5 0 1 1 7 0"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/></svg>
+              </button>
+              <button type="button" class="cc-circle active-blue" id="cc-wifi-btn" aria-label="Wi-Fi">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M2 9a14 14 0 0 1 20 0M5.5 12.8a9 9 0 0 1 13 0M9 16.5a4.5 4.5 0 0 1 6 0"/><circle cx="12" cy="20" r="1.3" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <div class="cc-mini-quad">
+                <button type="button" class="cc-sub active-green" id="cc-cell-btn" aria-label="Cellular">
+                  <svg viewBox="0 0 18 12" width="12" height="9" fill="currentColor"><rect x="1" y="7" width="2.5" height="4"/><rect x="5" y="5" width="2.5" height="6"/><rect x="9" y="3" width="2.5" height="8"/><rect x="13" y="1" width="2.5" height="10"/></svg>
+                </button>
+                <button type="button" class="cc-sub active-blue" id="cc-bt-btn" aria-label="Bluetooth">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M7 7l10 10-5 4V3l5 4L7 17"/></svg>
+                </button>
+                <button type="button" class="cc-sub" id="cc-hot-btn" aria-label="Hotspot">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="12" r="4"/><circle cx="15" cy="12" r="4"/></svg>
+                </button>
+                <button type="button" class="cc-sub" id="cc-vpn-btn" aria-label="VPN">
+                  <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2x2 Media Card -->
+            <div class="m-glass-card cc-media-card">
+              <div class="cc-media-top">
+                <span class="di-art" style="width:34px;height:34px;border-radius:10px;"></span>
+                <span class="cc-airplay">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"/><polygon points="12 15 17 21 7 21 12 15" fill="currentColor"/></svg>
+                </span>
+              </div>
+              <div class="cc-media-title" id="cc-media-title">Midnight Glass</div>
+              <div class="cc-media-controls">
+                <button type="button" class="cc-mbtn" id="cc-prev" aria-label="Previous">⏮</button>
+                <button type="button" class="cc-mbtn" id="cc-play" aria-label="Play or Pause">❚❚</button>
+                <button type="button" class="cc-mbtn" id="cc-next" aria-label="Next">⏭</button>
+              </div>
+            </div>
+
+            <!-- Left Column: Lock + Silent + Focus Pill -->
+            <div class="cc-left-stack">
+              <div class="cc-pair">
+                <button type="button" class="m-glass-card cc-round-tile" id="cc-rot-btn" aria-label="Rotation Lock">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/><rect x="9" y="10" width="6" height="5" rx="1"/></svg>
+                </button>
+                <button type="button" class="m-glass-card cc-round-tile" id="cc-silent-btn" aria-label="Silent Mode">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2zM10 20a2 2 0 0 0 4 0h-4z"/></svg>
+                </button>
+              </div>
+              <button type="button" class="m-glass-card cc-focus-pill" id="cc-dark-btn">
+                <span class="cc-focus-ico">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                </span>
+                <span id="cc-dark-lbl">Dark Mode</span>
+              </button>
+            </div>
+
+            <!-- Right Column: 2 Tall Vertical Liquid Glass Sliders -->
+            <div class="cc-sliders-pair">
+              <div class="m-glass-card cc-vslider" id="cc-v-bright" data-val="85" role="slider" aria-label="Brightness" aria-valuenow="85">
+                <div class="cc-vfill" style="height:85%"></div>
+                <span class="cc-vico" style="color:#ff9f0a">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+                </span>
+              </div>
+              <div class="m-glass-card cc-vslider" id="cc-v-vol" data-val="70" role="slider" aria-label="Volume" aria-valuenow="70">
+                <div class="cc-vfill" style="height:70%"></div>
+                <span class="cc-vico" style="color:#0a84ff">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M11 5L6.5 9H3v6h3.5L11 19V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Bottom Quick Action Circular Glass Buttons -->
+            <div class="cc-bottom-row">
+              <button type="button" class="m-glass-card cc-round-tile" id="cc-flash-btn" aria-label="Flashlight">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 2h8v4l-2 3v11a2 2 0 0 1-4 0V9L8 6V2z"/><line x1="8" y1="6" x2="16" y2="6"/></svg>
+              </button>
+              <button type="button" class="m-glass-card cc-round-tile" id="cc-timer-btn" aria-label="Timer">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>
+              </button>
+              <button type="button" class="m-glass-card cc-round-tile" id="cc-calc-btn" aria-label="Calculator">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M12 12h4M8 16h2M12 16h4"/></svg>
+              </button>
+              <button type="button" class="m-glass-card cc-round-tile" id="cc-cam-btn" aria-label="Camera">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full iOS Notification Center -->
+      <section class="m-notifs hidden" id="m-notifs" aria-label="Notifications">
+        <div class="m-notifs-full">
+          <div class="m-notifs-top">
+            <div>
+              <div class="m-notifs-date" id="m-notifs-date">Wednesday, Dec 9</div>
+              <div class="m-notifs-title">Notification Center</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="m-btn" id="m-notifs-clear">Clear</button>
+              <button type="button" class="m-btn m-btn-filled" id="m-notifs-close">Done</button>
+            </div>
+          </div>
+          <div class="m-notifs-list" id="m-notifs-list"></div>
+        </div>
+      </section>
+
+      <!-- Floating Toast -->
+      <div class="m-toast hidden" id="m-toast" role="status" aria-live="polite"></div>
+
+      <!-- Hybrid Navigation Bar -->
+      <footer class="m-navbar">
+        <button type="button" class="m-nav-btn" id="nav-back" aria-label="Back">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="m-nav-pill" id="nav-home" aria-label="Home"><span></span></button>
+        <button type="button" class="m-nav-btn" id="nav-recents" aria-label="Recent Apps">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
+        </button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

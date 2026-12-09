@@ -1,0 +1,177 @@
+:root {
+    /* Liquid Glass tokens */
+    --glass-blur-sm: 12px;
+    --glass-blur-md: 24px;
+    --glass-blur-lg: 40px;
+    --glass-blur-xl: 60px;
+    --glass-saturation: 180%;
+    --glass-bg: rgba(255, 255, 255, 0.14);
+    --glass-bg-strong: rgba(255, 255, 255, 0.22);
+    --glass-border: rgba(255, 255, 255, 0.22);
+    --glass-border-subtle: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.32);
+    --glass-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    --motion-fast: 120ms cubic-bezier(.2,.8,.2,1);
+    --motion-normal: 200ms cubic-bezier(.2,.8,.2,1);
+    --motion-slow: 320ms cubic-bezier(.2,.8,.2,1);
+    --motion-spring: 280ms cubic-bezier(.2,.9,.3,1.2);
+    --z-window-base: 10;
+    --z-dock: 6100;
+    --z-menu-bar: 6100;
+    --z-menu: 7800;
+    --z-spotlight: 8000;
+    --z-modal: 9000;
+
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --bg-glass: rgba(255, 255, 255, 0.1);
+    --bg-glass-strong: rgba(255, 255, 255, 0.15);
+    --bg-window: #ffffff;
+    --bg-window-dark: #1e1e2e;
+
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.8);
+    --text-muted: rgba(255, 255, 255, 0.6);
+    --text-dark: #1a1a2e;
+    --text-on-accent: #ffffff;
+
+    --accent: #0078d7;
+    --accent-hover: #005a9e;
+    --accent-light: rgba(0, 120, 215, 0.2);
+    --accent-glow: rgba(0, 120, 215, 0.4);
+
+    --border: rgba(255, 255, 255, 0.15);
+    --border-strong: rgba(255, 255, 255, 0.3);
+    --border-dark: rgba(0, 0, 0, 0.2);
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.2);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.3);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --radius-full: 9999px;
+
+    --transition-fast: 120ms ease;
+    --transition-normal: 200ms ease;
+    --transition-slow: 300ms ease;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+
+    /* macOS metrics */
+    --menubar-height: 30px;
+    --dock-height: 74px;
+    --dock-icon-size: 52px;
+    --panel-radius: 16px;
+    --menu-radius: 10px;
+
+    --taskbar-height: 48px;
+    --titlebar-height: 36px;
+    --icon-size: 64px;
+    --icon-spacing: 16px;
+
+    --z-desktop: 1;
+    --z-window: 10;
+    --z-dropdown: 100;
+    --z-modal: 1000;
+    --z-toast: 2000;
+    --z-context: 3000;
+}
+
+[data-theme="light"] {
+    --bg-primary: #f3f3f3;
+    --bg-secondary: #e8e8e8;
+    --bg-tertiary: #dcdcdc;
+    --bg-glass: rgba(255, 255, 255, 0.7);
+    --bg-glass-strong: rgba(255, 255, 255, 0.9);
+    --bg-window: #ffffff;
+    --bg-window-dark: #f8f8f8;
+
+    --text-primary: #1a1a2e;
+    --text-secondary: rgba(26, 26, 46, 0.8);
+    --text-muted: rgba(26, 26, 46, 0.6);
+    --text-dark: #ffffff;
+    --text-on-accent: #ffffff;
+
+    --border: rgba(0, 0, 0, 0.1);
+    --border-strong: rgba(0, 0, 0, 0.2);
+    --border-dark: rgba(0, 0, 0, 0.15);
+
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.16);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+[data-theme="midnight"] {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --bg-glass: rgba(22, 27, 34, 0.8);
+    --bg-glass-strong: rgba(22, 27, 34, 0.95);
+    --bg-window: #161b22;
+    --bg-window-dark: #0d1117;
+
+    --accent: #58a6ff;
+    --accent-hover: #79b8ff;
+    --accent-light: rgba(88, 166, 255, 0.2);
+    --accent-glow: rgba(88, 166, 255, 0.4);
+}
+
+[data-theme="ocean"] {
+    --bg-primary: #0c1d2b;
+    --bg-secondary: #112a3a;
+    --bg-tertiary: #153a4a;
+    --bg-glass: rgba(17, 42, 58, 0.8);
+    --bg-glass-strong: rgba(17, 42, 58, 0.95);
+    --bg-window: #0f2a3a;
+    --bg-window-dark: #0c1d2b;
+
+    --accent: #00b4d8;
+    --accent-hover: #00cce6;
+    --accent-light: rgba(0, 180, 216, 0.2);
+    --accent-glow: rgba(0, 180, 216, 0.4);
+}
+
+[data-theme="aurora"] {
+    --bg-primary: #1a1a2e;
+    --bg-secondary: #16213e;
+    --bg-tertiary: #0f3460;
+    --bg-glass: rgba(15, 52, 96, 0.8);
+    --bg-glass-strong: rgba(15, 52, 96, 0.95);
+    --bg-window: #1a1a2e;
+    --bg-window-dark: #16213e;
+
+    --accent: #00d4aa;
+    --accent-hover: #00e8b8;
+    --accent-light: rgba(0, 212, 170, 0.2);
+    --accent-glow: rgba(0, 212, 170, 0.4);
+}
+
+[data-theme="sunset"] {
+    --bg-primary: #2d1b2e;
+    --bg-secondary: #3d1f3e;
+    --bg-tertiary: #4d264e;
+    --bg-glass: rgba(61, 31, 62, 0.8);
+    --bg-glass-strong: rgba(61, 31, 62, 0.95);
+    --bg-window: #2d1b2e;
+    --bg-window-dark: #3d1f3e;
+
+    --accent: #ff6b6b;
+    --accent-hover: #ff8787;
+    --accent-light: rgba(255, 107, 107, 0.2);
+    --accent-glow: rgba(255, 107, 107, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --transition-fast: 0ms;
+        --transition-normal: 0ms;
+        --transition-slow: 0ms;
+    }
+}

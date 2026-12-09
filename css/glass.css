@@ -1,0 +1,1263 @@
+/* ============================================================
+   VOS — Liquid Glass design system (macOS Tahoe inspired)
+   ------------------------------------------------------------
+   Layered glass, one tier per interface level:
+     Tier A — system glass (menu bar, Dock, panels, menus, tooltips)
+     Tier B — app chrome  (window title bars, dialogs)
+     Tier C — app content (opaque, readability locked)
+   Edge & lighting: hairline rims + inner highlights + ambient shadow.
+   All timings reference the motion tokens from css/variables.css.
+   Loaded after style.css + apps.css — this file is the canonical
+   glass layer and supersedes ad-hoc surfaces defined earlier.
+   ============================================================ */
+
+:root {
+  /* ---- Tier A: system glass ---- */
+  --g-sys-blur: blur(24px) saturate(180%);
+  --g-sys-tint: rgba(34, 34, 44, .48);
+  /* panel body */
+  --g-sys-tint2: rgba(22, 22, 30, .42);
+  /* gradient foot */
+  --g-sys-hair: rgba(255, 255, 255, .16);
+  /* outer hairline */
+  --g-sys-hi: rgba(255, 255, 255, .20);
+  /* inner top highlight */
+  --g-sys-fg: rgba(255, 255, 255, .96);
+  --g-scrim: rgba(0, 0, 0, .26);
+  /* click-catcher scrims */
+  --g-float:
+    0 24px 60px -16px rgba(0, 0, 0, .68),
+    0 6px 18px -6px rgba(0, 0, 0, .38);
+  --g-solid: #23232b;
+  /* transparency-off fallback */
+
+  /* ---- Tier B: app chrome glass ---- */
+  --g-app-blur: blur(20px) saturate(165%);
+  --g-app-tint-hi: rgba(255, 255, 255, .12);
+  --g-app-tint: rgba(255, 255, 255, .07);
+  --g-app-hair: rgba(255, 255, 255, .10);
+
+  /* ---- glisse / Apple Liquid Glass optical & spring tokens ---- */
+  --lg-glass-depth: 0.55;
+  --lg-glass-bend: 1.7;
+  --lg-glass-dispersion: 1.4;
+  --lg-glass-zoom: 1.12;
+  --lg-rim-shine: 0.8;
+  --lg-spring: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --lg-press-stretch: scaleX(1.045) scaleY(0.955);
+  --lg-px: 50%;
+  --lg-py: 18%;
+}
+
+[data-theme="light"] {
+  --g-sys-blur: blur(24px) saturate(170%);
+  --g-sys-tint: rgba(248, 248, 252, .66);
+  --g-sys-tint2: rgba(240, 240, 246, .58);
+  --g-sys-hair: rgba(0, 0, 0, .10);
+  --g-sys-hi: rgba(255, 255, 255, .90);
+  --g-sys-fg: rgba(22, 22, 28, .92);
+  --g-scrim: rgba(0, 0, 0, .14);
+  --g-float:
+    0 28px 70px -18px rgba(0, 0, 0, .28),
+    0 6px 18px -6px rgba(0, 0, 0, .12);
+  --g-solid: #f4f4f8;
+  --g-app-tint-hi: rgba(255, 255, 255, .85);
+  --g-app-tint: rgba(255, 255, 255, .62);
+  --g-app-hair: rgba(0, 0, 0, .09);
+}
+
+/* ============================================================
+   TIER A — System glass
+   ============================================================ */
+
+/* ---------- Menu bar (crisp transparent Liquid Glass) ---------- */
+.menu-bar {
+  background: linear-gradient(180deg, rgba(28, 28, 38, .28), rgba(20, 20, 28, .22));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .06);
+}
+
+[data-theme="light"] .menu-bar {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .42), rgba(248, 248, 252, .32));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border-bottom-color: var(--g-sys-hair);
+}
+
+/* ---------- Dock ---------- */
+.taskbar {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border: 1px solid var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+}
+
+[data-theme="light"] .taskbar {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border-color: var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+}
+
+/* ---------- Floating system panels ---------- */
+.quick-settings,
+.notification-center,
+.spotlight-panel,
+.power-menu-panel,
+.app-switcher-panel {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border: 1px solid var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+  color: var(--g-sys-fg);
+}
+
+[data-theme="light"] .quick-settings,
+[data-theme="light"] .notification-center,
+[data-theme="light"] .spotlight-panel,
+[data-theme="light"] .power-menu-panel,
+[data-theme="light"] .app-switcher-panel {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border-color: var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+}
+
+/* ---------- Menus (menu-bar dropdown + context menu) ---------- */
+#menu-bar-dropdown,
+#context-menu {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border: 1px solid var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+  color: var(--g-sys-fg);
+}
+
+[data-theme="light"] #menu-bar-dropdown,
+[data-theme="light"] #context-menu {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border-color: var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+}
+
+/* macOS-style item hover: accent pill */
+.menu-bar-dropdown-item,
+.context-menu-item {
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+.search-result-item {
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+
+.menu-bar-dropdown-item:hover,
+.context-menu-item:hover {
+  background: var(--accent, #0078d7);
+  color: #fff;
+}
+
+.menu-bar-dropdown-item.danger:hover,
+.context-menu-item.danger:hover {
+  background: #ff453a;
+  color: #fff;
+}
+
+/* ---------- Dock tooltip ---------- */
+.dock-tooltip {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border: 1px solid var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+  color: var(--g-sys-fg);
+  transition: opacity var(--motion-fast), transform var(--motion-fast);
+}
+
+[data-theme="light"] .dock-tooltip {
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  border-color: var(--g-sys-hair);
+  color: var(--g-sys-fg);
+}
+
+/* ---------- Launchpad / Start full-screen layer ---------- */
+.start-menu {
+  background: var(--g-scrim);
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+}
+
+/* ---------- Apple logo: the uploaded assets, swapped by theme ----------
+   apple logo white.png  -> white mark, true alpha   -> dark menu bar
+   apple logo dark.jpg   -> black mark on white jpg  -> light menu bar
+                            (multiply blend melts the jpg background into
+                             the light glass). Both live in the DOM so the
+                             theme swap is instant with no network flash. */
+.apple-logo-imgs {
+  position: relative;
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+}
+
+.apple-logo-imgs img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 15px;
+  width: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.apple-mark-dark {
+  display: none;
+}
+
+/* hidden in dark themes */
+[data-theme="light"] .apple-mark-light {
+  display: none;
+}
+
+[data-theme="light"] .apple-mark-dark {
+  display: block;
+  mix-blend-mode: multiply;
+}
+
+.menu-bar-btn,
+.menu-bar-icon {
+  transition: background var(--motion-fast), color var(--motion-fast);
+}
+
+/* ---------- Panel scrims (click-catchers with visible dim) ---------- */
+.spotlight-backdrop {
+  background: var(--g-scrim);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+/* ============================================================
+   TIER B — Application chrome glass
+   ============================================================ */
+
+/* ---------- Window title bar ---------- */
+.window .title-bar {
+  background: linear-gradient(180deg, var(--g-app-tint-hi), var(--g-app-tint));
+  -webkit-backdrop-filter: var(--g-app-blur);
+  backdrop-filter: var(--g-app-blur);
+  border-bottom: 1px solid var(--g-app-hair);
+  transition: background var(--motion-normal), color var(--motion-normal);
+}
+
+.window.active .title-bar {
+  background: linear-gradient(180deg,
+      color-mix(in srgb, var(--g-app-tint-hi) 90%, var(--accent) 10%),
+      var(--g-app-tint-hi));
+}
+
+[data-theme="light"] .window .title-bar {
+  background: linear-gradient(180deg, var(--g-app-tint-hi), var(--g-app-tint));
+  -webkit-backdrop-filter: var(--g-app-blur);
+  backdrop-filter: var(--g-app-blur);
+  border-bottom-color: var(--g-app-hair);
+}
+
+[data-theme="light"] .window.active .title-bar {
+  background: linear-gradient(180deg, var(--g-app-tint-hi), var(--g-app-tint));
+}
+
+/* ---------- Traffic lights: circles always visible, glyphs on hover ---------- */
+.controls button {
+  font-size: 0;
+  opacity: 1;
+  transition: opacity var(--motion-fast), transform var(--motion-fast), filter var(--motion-fast);
+}
+
+/* ---------- Full-screen / Maximized window (fills cleanly below menu bar) ---------- */
+.window.maximized {
+  position: fixed !important;
+  top: var(--menubar-height, 30px) !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: calc(100vh - var(--menubar-height, 30px)) !important;
+  border-radius: 0 !important;
+  border-left: none !important;
+  border-right: none !important;
+  border-bottom: none !important;
+}
+
+/* ---------- Transparent Liquid Glass Notification Center & Toasts ---------- */
+.notification-center {
+  top: calc(var(--menubar-height, 30px) + 8px) !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  height: auto !important;
+  width: 360px !important;
+  border-radius: 20px !important;
+  background: linear-gradient(180deg, rgba(32, 32, 44, .30), rgba(20, 20, 30, .24)) !important;
+  -webkit-backdrop-filter: var(--g-sys-blur) !important;
+  backdrop-filter: var(--g-sys-blur) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  box-shadow: var(--g-float), inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+}
+
+[data-theme="light"] .notification-center {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .48), rgba(244, 244, 250, .38)) !important;
+  border-color: rgba(255, 255, 255, .65) !important;
+}
+
+.notification-item,
+.toast {
+  background: rgba(36, 36, 50, .32) !important;
+  -webkit-backdrop-filter: var(--g-sys-blur) !important;
+  backdrop-filter: var(--g-sys-blur) !important;
+  border: 1px solid rgba(255, 255, 255, .18) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .22) !important;
+  color: var(--g-sys-fg) !important;
+}
+
+[data-theme="light"] .notification-item,
+[data-theme="light"] .toast {
+  background: rgba(255, 255, 255, .46) !important;
+  border-color: rgba(255, 255, 255, .7) !important;
+  color: rgba(22, 22, 28, .92) !important;
+}
+
+.controls:hover button,
+.controls button:focus-visible {
+  font-size: 8.5px;
+  opacity: 1;
+  line-height: 1;
+}
+
+.controls button:active {
+  transform: scale(.82);
+}
+
+.controls .close:hover {
+  background: #ff3b30;
+}
+
+.controls .minimize:hover {
+  background: #ff9f0a;
+}
+
+.controls .maximize:hover {
+  background: #30d158;
+}
+
+/* ---------- Dialogs ---------- */
+.vos-modal {
+  background: linear-gradient(180deg,
+      color-mix(in srgb, var(--bg-glass-strong, rgba(32, 32, 44, .96)) 88%, #fff 12%),
+      var(--bg-glass-strong, rgba(32, 32, 44, .96)));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border: 1px solid var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+}
+
+[data-theme="light"] .vos-modal {
+  background: linear-gradient(180deg, #ffffff, #f4f4f8);
+  border-color: rgba(0, 0, 0, .08);
+}
+
+/* ============================================================
+   TIER C — Content readability lock
+   The window shell may be glass, but app content stays opaque.
+   Removing the legacy content blur also saves a backdrop-filter
+   pass per window (perf).
+   ============================================================ */
+.window-content {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ============================================================
+   MOTION — enter keyframes, launch feedback, focus polish
+   ============================================================ */
+
+/* System panel entrances (elements are shown by removing .hidden,
+   which restarts CSS animations on display) */
+@keyframes vos-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(.965);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vos-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vos-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vos-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.quick-settings,
+.notification-center,
+.power-menu-panel,
+.app-switcher-panel {
+  animation: vos-pop-in .22s cubic-bezier(.2, .8, .2, 1);
+}
+
+.start-menu-panel {
+  animation: vos-rise-in .24s cubic-bezier(.2, .8, .2, 1);
+}
+
+.spotlight-backdrop,
+.start-menu-backdrop,
+.notification-backdrop,
+.quick-settings-backdrop,
+.power-menu-backdrop {
+  animation: vos-fade-in .2s ease;
+}
+
+.vos-modal-backdrop {
+  animation: vos-fade-in .16s ease;
+}
+
+.vos-modal {
+  animation: vos-dialog-in .2s cubic-bezier(.2, .8, .2, 1);
+}
+
+/* Dock launch pulse — applied to the icon graphic inside the button so
+   it never fights the magnification transform on the button itself. */
+@keyframes vos-launch-pop {
+  0% {
+    transform: none;
+  }
+
+  36% {
+    transform: translateY(-5px) scale(1.22);
+  }
+
+  68% {
+    transform: translateY(0) scale(.96);
+  }
+
+  100% {
+    transform: none;
+  }
+}
+
+.taskbar-icon.launching>* {
+  animation: vos-launch-pop .6s cubic-bezier(.3, .75, .35, 1);
+}
+
+@keyframes vos-glow-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, .28);
+  }
+
+  100% {
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0);
+  }
+}
+
+.taskbar-icon.launching {
+  animation: vos-glow-pulse .6s ease-out;
+}
+
+/* Running indicator: smooth pop-in */
+.taskbar-icon::after {
+  transition: width var(--motion-fast), height var(--motion-fast),
+    opacity var(--motion-fast), bottom var(--motion-fast);
+}
+
+/* App switcher / power menu already float; give their tiles gentle focus motion */
+.app-switcher-panel {
+  gap: 12px;
+}
+
+.start-app-item,
+.lp-item {
+  transition: background var(--motion-fast), transform var(--motion-spring);
+}
+
+/* ============================================================
+   REDUCED MOTION — one switch for CSS, plus the in-app setting.
+   JS animations are gated by VOS.reducedMotion() in js/core.js.
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: .01ms !important;
+  animation-delay: 0ms !important;
+  transition-duration: .01ms !important;
+}
+
+/* ============================================================
+   REDUCED TRANSPARENCY — solid, still layered surfaces
+   (Settings → Appearance → Transparency)
+   ============================================================ */
+html[data-transparency="off"] .menu-bar,
+html[data-transparency="off"] .taskbar,
+html[data-transparency="off"] .quick-settings,
+html[data-transparency="off"] .notification-center,
+html[data-transparency="off"] .spotlight-panel,
+html[data-transparency="off"] .power-menu-panel,
+html[data-transparency="off"] .app-switcher-panel,
+html[data-transparency="off"] #menu-bar-dropdown,
+html[data-transparency="off"] #context-menu,
+html[data-transparency="off"] .dock-tooltip,
+html[data-transparency="off"] .vos-modal {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: var(--g-solid);
+  border-color: var(--g-sys-hair);
+}
+
+html[data-transparency="off"] .start-menu {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: rgba(0, 0, 0, .78);
+}
+
+html[data-transparency="off"] .spotlight-backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+html[data-transparency="off"] .window {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: var(--bg-window-dark, #1e1e2c);
+  border-color: rgba(255, 255, 255, .14);
+}
+
+html[data-transparency="off"][data-theme="light"] .window {
+  background: #ffffff;
+  border-color: rgba(0, 0, 0, .12);
+}
+
+html[data-transparency="off"] .window .title-bar {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, .06);
+}
+
+html[data-transparency="off"][data-theme="light"] .window .title-bar {
+  background: rgba(0, 0, 0, .04);
+}
+
+/* ============================================================
+   LIQUID GLASS — GPU-fast specular rims & Apple springs
+   (glisse / macOS Tahoe physics without CPU backdrop readback)
+   ============================================================ */
+
+/* ---------- Dock parabolic magnification (driven by js/liquid-glass.js) ---------- */
+#taskbar .taskbar-icon {
+  transform: translate3d(0, var(--dock-lift, 0px), 0) scale(var(--dock-scale, 1));
+  transform-origin: bottom center;
+  transition: background var(--motion-fast);
+  will-change: transform;
+}
+
+#taskbar .taskbar-icon:hover {
+  transform: translate3d(0, var(--dock-lift, -8px), 0) scale(var(--dock-scale, 1.25));
+}
+
+#taskbar .taskbar-icon:active {
+  transform: translate3d(0, calc(var(--dock-lift, 0px) + 2px), 0) scale(calc(var(--dock-scale, 1) * 0.92));
+  transition: transform 0.14s var(--lg-spring);
+}
+
+/* ---------- Liquid Glass Buttons, Pills & Tiles (spring press) ---------- */
+.btn,
+.vos-btn,
+.lock-pill,
+.cc-tile,
+.power-tile {
+  position: relative;
+  transition:
+    transform 0.42s var(--lg-spring),
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.lock-submit {
+  transition:
+    transform 0.42s var(--lg-spring),
+    background 0.18s ease,
+    border-color 0.18s ease;
+}
+
+.btn.lg-held,
+.vos-btn.lg-held,
+.lock-pill.lg-held,
+.cc-tile.lg-held,
+.power-tile.lg-held {
+  transform: var(--lg-press-stretch, scaleX(1.045) scaleY(0.955));
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lock-submit.lg-held {
+  transform: translateY(-50%) scale(0.92);
+  transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.menu-bar-btn,
+.menu-bar-icon,
+.tray-item {
+  transition: transform 0.35s var(--lg-spring), background var(--motion-fast), color var(--motion-fast);
+}
+
+.menu-bar-btn.lg-held,
+.menu-bar-icon.lg-held,
+.tray-item.lg-held {
+  transform: scale(0.92);
+}
+
+/* ---------- Liquid Glass Switch (glisse droplet lift + drag) ---------- */
+.toggle-switch {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+.toggle-slider {
+  transition: background 0.24s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.toggle-slider::before {
+  transition:
+    transform 0.42s var(--lg-spring),
+    background 0.18s ease,
+    box-shadow 0.2s ease;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.32),
+    inset 0 1px 1px rgba(255, 255, 255, 0.85);
+}
+
+/* Held / dragged state: thumb lifts into a clear glass droplet */
+.toggle-switch.lg-switch-held .toggle-slider::before {
+  background: rgba(255, 255, 255, 0.44);
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.36),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.55);
+  transform: scale(1.24);
+}
+
+.toggle-switch.lg-switch-held input:checked + .toggle-slider::before {
+  transform: translateX(16px) scale(1.24);
+}
+
+.toggle-switch.lg-switch-dragging .toggle-slider::before {
+  transition: background 0.16s ease;
+  transform: translateX(var(--lg-thumb-x, 0px)) scale(1.28);
+}
+
+/* ---------- Window Drag Lift ---------- */
+.window.lg-window-held {
+  box-shadow:
+    0 32px 76px -16px rgba(0, 0, 0, 0.65),
+    0 12px 26px -8px rgba(0, 0, 0, 0.40),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+}
+
+.window.lg-window-held .title-bar {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* ---------- Gliding Liquid Glass Segmented Control (glisse SegmentedControl) ---------- */
+.seg {
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+
+.seg-btn {
+  position: relative;
+  z-index: 1;
+}
+
+.seg-btn.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .seg-btn.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.lg-seg-indicator {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: calc(100% - 4px);
+  border-radius: 7px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.12));
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  transition:
+    transform 0.42s var(--lg-spring),
+    width 0.42s var(--lg-spring),
+    opacity 0.18s ease,
+    box-shadow 0.2s ease;
+  will-change: transform, width;
+}
+
+[data-theme="light"] .lg-seg-indicator {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(246, 246, 250, 0.88));
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 #ffffff;
+}
+
+.lg-seg-indicator.lg-held {
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+/* ---------- Liquid Glass Sliders (glisse Slider) ---------- */
+.cc-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.86) var(--range, 50%),
+    rgba(255, 255, 255, 0.18) var(--range, 50%)
+  );
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.10);
+  transition: box-shadow 0.2s ease;
+}
+
+[data-theme="light"] .cc-slider::-webkit-slider-runnable-track {
+  background: linear-gradient(
+    to right,
+    var(--accent, #0a84ff) 0%,
+    var(--accent, #0a84ff) var(--range, 50%),
+    rgba(0, 0, 0, 0.10) var(--range, 50%)
+  );
+}
+
+.cc-slider::-webkit-slider-thumb,
+.app input[type="range"]::-webkit-slider-thumb {
+  transition:
+    transform 0.42s var(--lg-spring),
+    background 0.2s ease,
+    box-shadow 0.22s ease;
+}
+
+.cc-slider.lg-slider-held::-webkit-slider-thumb,
+.app input[type="range"].lg-slider-held::-webkit-slider-thumb {
+  transform: scale(1.24);
+  background: rgba(255, 255, 255, 0.42);
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.38),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Filled & Glass Buttons (glisse Button variants) ---------- */
+.btn-primary,
+.vos-btn-primary,
+.lock-submit.is-active {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent, #0a84ff) 86%, #ffffff 14%),
+    var(--accent, #0a84ff)
+  );
+  box-shadow:
+    0 4px 14px -2px color-mix(in srgb, var(--accent, #0a84ff) 55%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.36);
+}
+
+/* ---------- Interactive glisse <Glass> Magnifying Lens ---------- */
+.lg-lens {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 6200;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  outline: none;
+  background: rgb(255 255 255 / 0.03);
+  -webkit-backdrop-filter: blur(0px) saturate(1.12);
+  backdrop-filter: blur(0px) saturate(1.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    0 22px 54px -14px rgba(0, 0, 0, 0.58),
+    inset 0 1.5px 2px rgba(255, 255, 255, calc(0.65 * var(--lg-rim-shine, 0.8))),
+    inset 0 -1.5px 3px rgba(255, 255, 255, 0.18);
+  scale: 1;
+  transition:
+    scale 0.45s var(--lg-spring),
+    box-shadow 0.3s ease,
+    border-color 0.25s ease;
+  --lg-glass-depth: 0.55;
+  --lg-glass-bend: 1.7;
+  --lg-glass-dispersion: 1.4;
+  --lg-glass-zoom: 1.29;
+  --lg-rim-shine: 0.8;
+}
+
+html.lg-svg-refraction:not([data-transparency="off"]) .lg-lens {
+  -webkit-backdrop-filter: url(#vos-lg-dome) saturate(1.15);
+  backdrop-filter: url(#vos-lg-dome) saturate(1.15);
+}
+
+.lg-lens::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at 32% 24%,
+    rgba(255, 255, 255, calc(0.32 * var(--lg-rim-shine, 0.8))),
+    transparent 52%
+  );
+}
+
+.lg-lens.lg-lens-held {
+  cursor: grabbing;
+  scale: 1.06;
+  --lg-rim-shine: 1;
+  border-color: rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 32px 72px -12px rgba(0, 0, 0, 0.68),
+    inset 0 2px 3px rgba(255, 255, 255, 0.92),
+    inset 0 -2px 4px rgba(255, 255, 255, 0.28);
+}
+
+.lg-lens:focus-visible {
+  box-shadow:
+    0 22px 54px -14px rgba(0, 0, 0, 0.58),
+    0 0 0 2px var(--accent, #0a84ff),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.75);
+}
+
+.lg-lens-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(24, 24, 32, 0.55);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.25s var(--lg-spring);
+}
+
+.lg-lens:hover .lg-lens-close,
+.lg-lens:focus-within .lg-lens-close {
+  opacity: 1;
+}
+
+.lg-lens-close:hover {
+  transform: scale(1.12);
+  background: rgba(255, 59, 48, 0.85);
+}
+
+/* ---------- Safari / Browser Tabs gliding indicator ---------- */
+.saf-tabs {
+  position: relative;
+}
+
+.saf-tab {
+  position: relative;
+  z-index: 1;
+}
+
+.saf-tab.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+[data-theme="light"] .saf-tab.active {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.saf-tabs > .lg-seg-indicator {
+  top: 6px;
+  height: calc(100% - 12px);
+  border-radius: 8px;
+}
+
+/* ---------- glisse <TabBar> Component ---------- */
+.lg-tabbar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--g-sys-tint), var(--g-sys-tint2));
+  -webkit-backdrop-filter: var(--g-sys-blur);
+  backdrop-filter: var(--g-sys-blur);
+  border: 1px solid var(--g-sys-hair);
+  box-shadow: var(--g-float), inset 0 1px 0 var(--g-sys-hi);
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.42s var(--lg-spring);
+}
+
+.lg-tabbar-lens {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  height: calc(100% - 8px);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
+  box-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  transition:
+    transform 0.45s var(--lg-spring),
+    width 0.45s var(--lg-spring),
+    scale 0.42s var(--lg-spring),
+    opacity 0.18s ease,
+    background 0.22s ease,
+    box-shadow 0.22s ease;
+  will-change: transform, width;
+}
+
+[data-theme="light"] .lg-tabbar-lens {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(245, 245, 250, 0.88));
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.14),
+    inset 0 1px 0 #ffffff;
+}
+
+.lg-tabbar.lg-tabbar-held .lg-tabbar-lens {
+  scale: 1.06;
+  background: rgba(255, 255, 255, 0.32);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.34),
+    inset 0 1.5px 2px rgba(255, 255, 255, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.lg-tabbar-item {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 68px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--g-sys-fg);
+  opacity: 0.72;
+  font-family: inherit;
+  cursor: pointer;
+  transition: opacity 0.18s ease, color 0.18s ease, transform 0.35s var(--lg-spring);
+}
+
+.lg-tabbar-item:hover {
+  opacity: 0.94;
+}
+
+.lg-tabbar-item.active {
+  opacity: 1;
+  color: var(--accent, #0a84ff);
+}
+
+.lg-tabbar-icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+}
+
+.lg-tabbar-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lg-tabbar-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+/* ============================================================
+   LIQUID GLASS UI REFINEMENTS — Smooth 60/120fps Polish
+   ============================================================ */
+
+/* ---------- Crisp Dock & Tooltip ---------- */
+.taskbar {
+  border-radius: 24px !important;
+  box-shadow:
+    0 20px 54px -12px rgba(0, 0, 0, .55),
+    0 4px 14px -4px rgba(0, 0, 0, .30),
+    inset 0 1px 0 rgba(255, 255, 255, .26) !important;
+}
+
+.dock-tooltip {
+  border-radius: 10px !important;
+  padding: 5px 11px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .38),
+    inset 0 1px 0 rgba(255, 255, 255, .24) !important;
+}
+
+.taskbar-icon.running::after {
+  box-shadow: 0 0 6px rgba(255, 255, 255, .65);
+}
+
+/* ---------- Desktop Icons ---------- */
+.desktop-icon {
+  border-radius: 12px !important;
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    transform 0.38s var(--lg-spring) !important;
+}
+
+.desktop-icon:hover {
+  background: rgba(255, 255, 255, .14) !important;
+  border-color: rgba(255, 255, 255, .22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .20);
+}
+
+.desktop-icon:active {
+  transform: scale(0.93);
+}
+
+.desktop-icon.selected {
+  background: color-mix(in srgb, var(--accent, #0a84ff) 28%, rgba(255, 255, 255, .12)) !important;
+  border-color: color-mix(in srgb, var(--accent, #0a84ff) 65%, rgba(255, 255, 255, .35)) !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .28);
+}
+
+/* ---------- Control Center Cards & Active Tiles ---------- */
+.quick-settings-panel {
+  border-radius: 22px !important;
+}
+
+.cc-card {
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, .07) !important;
+  border: 1px solid rgba(255, 255, 255, .12) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+[data-theme="light"] .cc-card {
+  background: rgba(255, 255, 255, .52) !important;
+  border-color: rgba(0, 0, 0, .07) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
+}
+
+.cc-tile {
+  border-radius: 12px !important;
+}
+
+.cc-tile-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, .12);
+  transition: background 0.22s ease, color 0.22s ease, transform 0.35s var(--lg-spring);
+}
+
+.cc-tile:has(input:checked) .cc-tile-icon {
+  background: var(--accent, #0a84ff);
+  color: #fff;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--accent, #0a84ff) 50%, transparent);
+}
+
+/* ---------- Menus & Context Menus ---------- */
+#menu-bar-dropdown,
+#context-menu {
+  border-radius: 14px !important;
+  padding: 5px !important;
+}
+
+.menu-bar-dropdown-item,
+.context-menu-item {
+  border-radius: 8px !important;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.28s var(--lg-spring) !important;
+}
+
+.menu-bar-dropdown-item:active,
+.context-menu-item:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Spotlight & Search Results ---------- */
+.spotlight-panel {
+  border-radius: 22px !important;
+}
+
+.spotlight-results .search-result-item {
+  border-radius: 10px !important;
+  transition: background 0.14s ease, transform 0.28s var(--lg-spring) !important;
+}
+
+.spotlight-results .search-result-item:hover,
+.spotlight-results .search-result-item.selected {
+  background: color-mix(in srgb, var(--accent, #0a84ff) 78%, transparent) !important;
+  color: #fff;
+}
+
+/* ---------- Windows & Modals ---------- */
+.window:not(.maximized) {
+  border-radius: 18px !important;
+  box-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, .58),
+    0 0 0 1px rgba(255, 255, 255, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .20);
+}
+
+.vos-modal {
+  border-radius: 20px !important;
+}
+
+/* ---------- Lock Screen Glass Polish ---------- */
+.lock-badge,
+.lock-pill {
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .24), inset 0 1px 0 rgba(255, 255, 255, .24);
+}
+
+.lock-pin input {
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  backdrop-filter: blur(18px) saturate(180%);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.22s ease;
+}
+
+/* ---------- Smooth Translucent Scrollbars ---------- */
+.notification-list,
+.spotlight-results,
+.window-content {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .20);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, .36);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, .18);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, .32);
+}
+
+/* ---------- Reduced transparency & reduced motion overrides ---------- */
+html[data-transparency="off"] .taskbar::before,
+html[data-transparency="off"] .quick-settings-panel::before,
+html[data-transparency="off"] .notification-panel::before,
+html[data-transparency="off"] .spotlight-panel::before,
+html[data-transparency="off"] .power-menu-panel::before,
+html[data-transparency="off"] .app-switcher-panel::before,
+html[data-transparency="off"] .btn::after,
+html[data-transparency="off"] .vos-btn::after,
+html[data-transparency="off"] .lock-pill::after,
+html[data-transparency="off"] .cc-tile::after,
+html[data-transparency="off"] .power-tile::after {
+  display: none;
+}
+
+html[data-motion="off"] #taskbar .taskbar-icon {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #taskbar .taskbar-icon {
+    transform: none !important;
+  }
+}

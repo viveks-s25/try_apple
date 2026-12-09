@@ -1,0 +1,1098 @@
+(function () {
+  'use strict';
+
+  const APPS = [
+    { id: 'photos', name: 'Photos', color: '#ff375f', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="12" cy="17" r="3"/><circle cx="7" cy="12" r="3"/></svg>' },
+    { id: 'camera', name: 'Camera', color: '#636366', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>' },
+    { id: 'music', name: 'Music', color: '#ff2d55', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17V6l10-2v11"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="15" r="2.5"/></svg>' },
+    { id: 'maps', name: 'Maps', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>' },
+    { id: 'notes', name: 'Notes', color: '#ffcc00', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>' },
+    { id: 'clock', name: 'Clock', color: '#1c1c1e', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' },
+    { id: 'calc', name: 'Calculator', color: '#ff9500', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M12 12h4M8 16h2M12 16h4"/></svg>' },
+    { id: 'files', name: 'Files', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>' }
+  ];
+
+  const ALL_APPS = [
+    ...APPS,
+    { id: 'phone', name: 'Phone', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>' },
+    { id: 'safari', name: 'Safari', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 10 16 8 14 14 8 16 10 10" fill="currentColor"/></svg>' },
+    { id: 'messages', name: 'Messages', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.4L4 21l4.1-1.6c1.2.4 2.5.6 3.9.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>' },
+    { id: 'settings', name: 'Settings', color: '#8e8e93', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>' }
+  ];
+
+  const recents = ['Settings', 'Photos', 'Music'];
+  const notifications = [
+    { title: 'Messages', time: '2m ago', body: 'Alex: Are we still meeting at 4 PM?' },
+    { title: 'Calendar', time: '14m ago', body: 'Design Review starts in 30 minutes.' },
+    { title: 'Weather', time: '1h ago', body: 'Cupertino: 22° and mostly clear today.' }
+  ];
+
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+
+  let notifTimer = 0;
+  function showDynamicNotif(title, body, icon = '🔔') {
+    const island = $('#dynamic-island');
+    if (!island) return;
+    if ($('#di-notif-badge')) $('#di-notif-badge').textContent = icon;
+    if ($('#di-notif-title')) $('#di-notif-title').textContent = title;
+    if ($('#di-notif-body')) $('#di-notif-body').textContent = body;
+
+    $$('.di-pane').forEach(p => p.classList.toggle('active', p.dataset.diPane === 'notif'));
+    island.classList.add('expanded', 'notif-mode');
+    clearTimeout(notifTimer);
+    notifTimer = setTimeout(() => {
+      island.classList.remove('expanded', 'notif-mode');
+      setTimeout(() => {
+        if (!island.classList.contains('notif-mode')) {
+          $$('.di-mode-pill').forEach((p, idx) => p.classList.toggle('active', idx === 0));
+          $$('.di-pane').forEach(p => p.classList.toggle('active', p.dataset.diPane === 'music'));
+        }
+      }, 360);
+    }, 3000);
+  }
+
+  function showToast(msg, title = 'System', icon = '✨') {
+    showDynamicNotif(title, msg, icon);
+  }
+
+  const LOOP_NOTIFS = [
+    { title: 'Messages', body: 'Sarah: Coffee at 5 PM?', icon: '💬' },
+    { title: 'Calendar', body: 'Design Review in 15 min', icon: '📅' },
+    { title: 'Mail', body: 'New invoice from Apple Store', icon: '✉️' },
+    { title: 'Fitness', body: 'You closed your Move ring!', icon: '🟢' },
+    { title: 'Weather', body: 'Clear skies · 22° in Cupertino', icon: '🌤️' },
+    { title: 'Reminders', body: 'Organize pantry due today', icon: '☑️' }
+  ];
+  let loopIdx = 0;
+  setInterval(() => {
+    const lk = $('#m-lockscreen');
+    if (lk && !lk.classList.contains('unlocked')) return;
+    const island = $('#dynamic-island');
+    if (island && island.classList.contains('expanded')) return;
+    const item = LOOP_NOTIFS[loopIdx % LOOP_NOTIFS.length];
+    loopIdx += 1;
+    notifications.unshift({ title: item.title, time: 'now', body: item.body });
+    if (notifications.length > 8) notifications.pop();
+    showDynamicNotif(item.title, item.body, item.icon);
+  }, 15000);
+
+  function showGlassAlert({ title, body, confirmLabel = 'Delete', onConfirm }) {
+    const frame = $('#phone-frame');
+    if (!frame) return;
+    const bd = document.createElement('div');
+    bd.className = 'm-alert-backdrop';
+    bd.innerHTML = `
+      <div class="m-alert-dialog" role="alertdialog" aria-modal="true">
+        <div class="m-alert-title">${title}</div>
+        <div class="m-alert-body">${body}</div>
+        <div class="m-alert-actions">
+          <button type="button" class="m-btn" data-act="cancel">Cancel</button>
+          <button type="button" class="m-btn m-btn-danger" data-act="confirm">${confirmLabel}</button>
+        </div>
+      </div>`;
+    bd.querySelector('[data-act="cancel"]').addEventListener('click', () => bd.remove());
+    bd.querySelector('[data-act="confirm"]').addEventListener('click', () => {
+      bd.remove();
+      if (onConfirm) onConfirm();
+    });
+    bd.addEventListener('click', (e) => { if (e.target === bd) bd.remove(); });
+    frame.appendChild(bd);
+  }
+
+  /* ---------- Clock & Calendar Widget ---------- */
+  function updateClock() {
+    const now = new Date();
+    const t = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+    if ($('#m-status-time')) $('#m-status-time').textContent = t;
+    if ($('#m-lock-time')) $('#m-lock-time').textContent = t;
+    if ($('#m-lock-date')) {
+      const ds = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
+      $('#m-lock-date').textContent = ds;
+      if ($('#m-notifs-date')) $('#m-notifs-date').textContent = ds;
+    }
+    if ($('#mc-day')) $('#mc-day').textContent = now.toLocaleDateString(undefined, { weekday: 'long' }).toUpperCase();
+    if ($('#mc-num')) $('#mc-num').textContent = String(now.getDate());
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
+
+  /* ---------- Lock Screen ---------- */
+  const lock = $('#m-lockscreen');
+  function unlock() { if (lock) lock.classList.add('unlocked'); }
+  if ($('#btn-unlock')) $('#btn-unlock').addEventListener('click', unlock);
+  if ($('#lock-flashlight')) $('#lock-flashlight').addEventListener('click', () => showToast('Flashlight On'));
+  if ($('#lock-camera')) $('#lock-camera').addEventListener('click', () => { unlock(); openApp('camera'); });
+  if (lock) {
+    let sy = 0;
+    lock.addEventListener('pointerdown', (e) => { sy = e.clientY; }, { passive: true });
+    lock.addEventListener('pointerup', (e) => { if (sy - e.clientY > 45) unlock(); }, { passive: true });
+  }
+
+  /* ---------- Workable Dynamic Island (Music + Live Timer) ---------- */
+  const di = $('#dynamic-island');
+  const TRACKS = [
+    { title: 'Midnight Glass', artist: 'Tahoe Sessions', dur: 222 },
+    { title: 'Liquid Horizon', artist: 'Cupertino Rain', dur: 198 },
+    { title: 'Clear Reflections', artist: 'VOS Ambient', dur: 245 }
+  ];
+  let trackIdx = 0;
+  let playing = true;
+  let progress = 38;
+  let timerSecs = 300;
+  let timerRunning = false;
+
+  function fmtSec(s) {
+    const m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return m + ':' + String(r).padStart(2, '0');
+  }
+  function renderTrack() {
+    const tr = TRACKS[trackIdx];
+    if ($('#di-track')) $('#di-track').textContent = tr.title;
+    if ($('#di-artist')) $('#di-artist').textContent = tr.artist;
+    if ($('#di-cur-time')) $('#di-cur-time').textContent = fmtSec((progress / 100) * tr.dur);
+    if ($('#di-scrub')) $('#di-scrub').value = Math.round(progress);
+  }
+  renderTrack();
+
+  if (di) {
+    di.addEventListener('click', (e) => {
+      if (e.target.closest('button, input')) return;
+      di.classList.toggle('expanded');
+    });
+    document.addEventListener('pointerdown', (e) => {
+      if (di.classList.contains('expanded') && !di.contains(e.target)) {
+        di.classList.remove('expanded');
+      }
+    }, { passive: true });
+  }
+  $$('.di-mode-pill').forEach(pill => pill.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const mode = pill.dataset.di;
+    $$('.di-mode-pill').forEach(p => p.classList.toggle('active', p === pill));
+    $$('.di-pane').forEach(pn => pn.classList.toggle('active', pn.dataset.diPane === mode));
+  }));
+
+  const PLAY_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+  const PAUSE_SVG = '<svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M7 5h3v14H7zm7 0h3v14h-3z"/></svg>';
+
+  if ($('#di-play-btn')) {
+    $('#di-play-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      playing = !playing;
+      $('#di-play-btn').innerHTML = playing ? PAUSE_SVG : PLAY_SVG;
+      if (di) di.classList.toggle('paused', !playing);
+    });
+  }
+  if ($('#di-prev-btn')) {
+    $('#di-prev-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length;
+      progress = 0; renderTrack();
+    });
+  }
+  if ($('#di-next-btn')) {
+    $('#di-next-btn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      trackIdx = (trackIdx + 1) % TRACKS.length;
+      progress = 0; renderTrack();
+    });
+  }
+  if ($('#di-scrub')) {
+    $('#di-scrub').addEventListener('input', (e) => {
+      progress = parseFloat(e.target.value);
+      renderTrack();
+    });
+  }
+
+  function renderTimer() {
+    const str = String(Math.floor(timerSecs / 60)).padStart(2, '0') + ':' + String(timerSecs % 60).padStart(2, '0');
+    if ($('#di-timer-big')) $('#di-timer-big').textContent = str;
+    if ($('#di-compact-timer')) {
+      $('#di-compact-timer').textContent = str;
+      $('#di-compact-timer').classList.toggle('hidden', !timerRunning);
+    }
+  }
+  if ($('#di-timer-toggle')) {
+    $('#di-timer-toggle').addEventListener('click', (e) => {
+      e.stopPropagation();
+      timerRunning = !timerRunning;
+      $('#di-timer-toggle').innerHTML = timerRunning ? PAUSE_SVG : PLAY_SVG;
+      renderTimer();
+    });
+  }
+  if ($('#di-timer-reset')) {
+    $('#di-timer-reset').addEventListener('click', (e) => {
+      e.stopPropagation();
+      timerRunning = false; timerSecs = 300;
+      if ($('#di-timer-toggle')) $('#di-timer-toggle').innerHTML = PLAY_SVG;
+      renderTimer();
+    });
+  }
+
+  setInterval(() => {
+    if (playing) {
+      progress = progress >= 100 ? 0 : progress + 1.2;
+      renderTrack();
+    }
+    if (timerRunning && timerSecs > 0) {
+      timerSecs -= 1;
+      if (timerSecs === 0) { timerRunning = false; showToast('Timer finished!'); }
+      renderTimer();
+    }
+  }, 1000);
+
+  /* ---------- Interactive Reminders Widget & Customize Home ---------- */
+  const reminders = [
+    { text: 'Sweep garage', done: false },
+    { text: 'Organize pantry', done: false },
+    { text: 'Plan dinner party', done: false }
+  ];
+  function renderReminders() {
+    const list = $('#mr-list');
+    if (!list) return;
+    list.innerHTML = '';
+    reminders.forEach(r => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mr-item' + (r.done ? ' done' : '');
+      btn.innerHTML = `<i></i><span>${r.text}</span>`;
+      btn.addEventListener('click', () => { r.done = !r.done; renderReminders(); });
+      list.appendChild(btn);
+    });
+    if ($('#mr-count')) $('#mr-count').textContent = String(reminders.filter(r => !r.done).length);
+  }
+  renderReminders();
+
+  if ($('#btn-open-customize')) {
+    $('#btn-open-customize').addEventListener('click', () => $('#m-customize').classList.toggle('hidden'));
+  }
+  if ($('#m-cust-done')) {
+    $('#m-cust-done').addEventListener('click', () => $('#m-customize').classList.add('hidden'));
+  }
+  $$('#m-cust-modes .m-cust-opt').forEach(opt => opt.addEventListener('click', () => {
+    $$('#m-cust-modes .m-cust-opt').forEach(o => o.classList.toggle('active', o === opt));
+    if ($('#m-home')) $('#m-home').setAttribute('data-icon-style', opt.dataset.style);
+  }));
+  if ($('#m-cust-theme-seg')) {
+    attachSegmented($('#m-cust-theme-seg'), [
+      { value: 'light', label: 'Light' },
+      { value: 'dark', label: 'Dark' },
+      { value: 'auto', label: 'Auto' }
+    ], 'dark', (v) => {
+      const target = v === 'auto' ? 'dark' : v;
+      document.documentElement.setAttribute('data-theme', target);
+      if ($('#cc-dark')) $('#cc-dark').checked = target === 'dark';
+    });
+  }
+
+  /* ---------- Reusable glisse SegmentedControl & TabBar builders ---------- */
+  function attachSegmented(container, items, initialVal, onChange) {
+    const seg = document.createElement('div');
+    seg.className = 'm-seg';
+    seg.setAttribute('role', 'tablist');
+    const ind = document.createElement('span');
+    ind.className = 'm-seg-indicator';
+    seg.appendChild(ind);
+
+    const btns = [];
+    function sync(immediate) {
+      const act = seg.querySelector('.m-seg-btn.active');
+      if (!act || !act.offsetWidth) return;
+      if (immediate) ind.style.transition = 'none';
+      ind.style.width = act.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+      if (immediate) { void ind.offsetWidth; ind.style.transition = ''; }
+    }
+
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'm-seg-btn' + (it.value === initialVal ? ' active' : '');
+      b.textContent = it.label;
+      b.addEventListener('click', () => {
+        btns.forEach(x => x.classList.toggle('active', x === b));
+        sync(false);
+        if (onChange) onChange(it.value);
+      });
+      btns.push(b);
+      seg.appendChild(b);
+    });
+
+    container.appendChild(seg);
+    requestAnimationFrame(() => sync(true));
+    return seg;
+  }
+
+  function attachTabBar(slot, items, initialVal, onChange) {
+    slot.innerHTML = '';
+    slot.classList.remove('hidden');
+    const nav = document.createElement('nav');
+    nav.className = 'm-tabbar';
+    nav.setAttribute('role', 'tablist');
+    const lens = document.createElement('span');
+    lens.className = 'm-tabbar-lens';
+    nav.appendChild(lens);
+
+    let active = initialVal;
+    const btns = [];
+    function sync(immediate) {
+      const act = btns.find(b => b.dataset.val === active);
+      if (!act || !act.offsetWidth) return;
+      if (immediate) lens.style.transition = 'none';
+      lens.style.width = act.offsetWidth + 'px';
+      lens.style.transform = 'translateX(' + act.offsetLeft + 'px)';
+      if (immediate) { void lens.offsetWidth; lens.style.transition = ''; }
+    }
+    function select(v) {
+      if (v === active) return;
+      active = v;
+      btns.forEach(b => b.classList.toggle('active', b.dataset.val === v));
+      sync(false);
+      if (onChange) onChange(v);
+    }
+
+    items.forEach(it => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'm-tabbar-item' + (it.value === active ? ' active' : '');
+      b.dataset.val = it.value;
+      b.innerHTML = `${it.svg}<span>${it.label}</span>`;
+      b.addEventListener('click', () => select(it.value));
+      btns.push(b);
+      nav.appendChild(b);
+    });
+
+    let scrubbing = false;
+    nav.addEventListener('pointerdown', () => { scrubbing = true; nav.classList.add('held'); }, { passive: true });
+    nav.addEventListener('pointermove', (e) => {
+      if (!scrubbing) return;
+      let best = null, bestD = Infinity;
+      btns.forEach(b => {
+        const r = b.getBoundingClientRect();
+        const d = Math.abs(e.clientX - (r.left + r.width / 2));
+        if (d < bestD) { bestD = d; best = b; }
+      });
+      if (best) select(best.dataset.val);
+    }, { passive: true });
+    const end = () => { scrubbing = false; nav.classList.remove('held'); };
+    window.addEventListener('pointerup', end, { passive: true });
+    window.addEventListener('pointercancel', end, { passive: true });
+
+    slot.appendChild(nav);
+    requestAnimationFrame(() => sync(true));
+  }
+
+  /* ---------- Sliders & Draggable Switches ---------- */
+  function syncSlider(inp) {
+    const min = parseFloat(inp.min || '0'), max = parseFloat(inp.max || '100'), val = parseFloat(inp.value || '0');
+    const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+    inp.style.setProperty('--range', pct.toFixed(1) + '%');
+  }
+  $$('.m-slider').forEach(syncSlider);
+  document.addEventListener('input', (e) => { if (e.target.matches('.m-slider')) syncSlider(e.target); });
+
+  let activeSw = null, swInput = null, swStartX = 0, swChecked = false, swDragged = false;
+  document.addEventListener('pointerdown', (e) => {
+    const sw = e.target.closest ? e.target.closest('.m-switch') : null;
+    if (!sw) return;
+    const inp = sw.querySelector('input');
+    if (!inp) return;
+    activeSw = sw; swInput = inp; swStartX = e.clientX; swChecked = inp.checked; swDragged = false;
+    sw.classList.add('held');
+  }, { passive: true });
+  document.addEventListener('pointermove', (e) => {
+    if (!activeSw) return;
+    const dx = e.clientX - swStartX;
+    if (Math.abs(dx) > 4) swDragged = true;
+    if (!swDragged) return;
+    const clamped = Math.max(-2, Math.min(20, (swChecked ? 18 : 0) + dx));
+    activeSw.style.setProperty('--thumb-x', clamped + 'px');
+    activeSw.classList.add('dragging');
+  }, { passive: true });
+  const endSw = (e) => {
+    if (!activeSw || !swInput) return;
+    const sw = activeSw, inp = swInput, dx = (e.clientX || 0) - swStartX;
+    sw.classList.remove('held', 'dragging');
+    sw.style.removeProperty('--thumb-x');
+    if (swDragged) {
+      const next = swChecked ? dx > -8 : dx > 8;
+      if (inp.checked !== next) { inp.checked = next; inp.dispatchEvent(new Event('change', { bubbles: true })); }
+      sw.addEventListener('click', (ev) => { ev.preventDefault(); ev.stopPropagation(); }, { capture: true, once: true });
+    }
+    activeSw = null; swInput = null;
+  };
+  window.addEventListener('pointerup', endSw, { passive: true });
+  window.addEventListener('pointercancel', endSw, { passive: true });
+
+  /* ---------- Real iPhone Apps ---------- */
+  function openApp(id) {
+    const app = ALL_APPS.find(a => a.id === id) || { id, name: id, icon: '📱' };
+    if (!recents.includes(app.name)) recents.unshift(app.name);
+    $('#m-drawer').classList.add('hidden');
+    $('#m-recents').classList.add('hidden');
+    $('#m-app-title').textContent = app.name;
+    const body = $('#m-app-body');
+    const tabSlot = $('#m-app-tabbar-slot');
+    body.innerHTML = '';
+    tabSlot.innerHTML = '';
+    tabSlot.classList.add('hidden');
+
+    if (id === 'settings') {
+      const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+      const curStyle = $('#m-home') ? $('#m-home').getAttribute('data-icon-style') : 'default';
+      const card1 = document.createElement('div');
+      card1.className = 'm-glass-card m-playground-card';
+      card1.innerHTML = `<div class="mp-row"><strong>Vivek</strong><span class="mp-hint">Apple Account · iCloud+</span></div>`;
+      body.appendChild(card1);
+
+      const card2 = document.createElement('div');
+      card2.className = 'm-glass-card m-playground-card';
+      card2.innerHTML = `
+        <div class="mp-label">Connectivity</div>
+        <div class="mp-row"><span>Airplane Mode</span><label class="m-switch"><input type="checkbox" id="set-air"><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Wi-Fi</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Bluetooth</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Personal Hotspot</span><label class="m-switch"><input type="checkbox"><span class="m-switch-track"></span></label></div>
+      `;
+      body.appendChild(card2);
+
+      const card3 = document.createElement('div');
+      card3.className = 'm-glass-card m-playground-card';
+      card3.innerHTML = `
+        <div class="mp-label">Display &amp; Appearance</div>
+        <div class="mp-row"><span>Dark Appearance</span><label class="m-switch"><input type="checkbox" id="set-dark" ${isDark ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>True Tone</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Brightness</span><span id="set-br-val">85%</span></div>
+        <input type="range" class="m-slider" id="set-bright" min="30" max="100" value="85">
+        <div class="mp-label" style="margin-top:4px;">Icon Style</div>
+        <div id="set-icon-seg"></div>
+        <div class="mp-label" style="margin-top:4px;">Accent Color</div>
+        <div class="m-accent-dots">
+          <button type="button" class="m-dot active" data-accent="#0a84ff" style="--dot:#0a84ff"></button>
+          <button type="button" class="m-dot" data-accent="#30d158" style="--dot:#30d158"></button>
+          <button type="button" class="m-dot" data-accent="#bf5af2" style="--dot:#bf5af2"></button>
+          <button type="button" class="m-dot" data-accent="#ff9f0a" style="--dot:#ff9f0a"></button>
+          <button type="button" class="m-dot" data-accent="#ff375f" style="--dot:#ff375f"></button>
+        </div>
+      `;
+      body.appendChild(card3);
+      card3.querySelector('#set-dark').addEventListener('change', (e) => {
+        document.documentElement.setAttribute('data-theme', e.target.checked ? 'dark' : 'light');
+        if ($('#cc-dark')) $('#cc-dark').checked = e.target.checked;
+      });
+      attachSegmented(card3.querySelector('#set-icon-seg'), [
+        { value: 'default', label: 'Default' },
+        { value: 'dark', label: 'Dark' },
+        { value: 'clear', label: 'Clear' },
+        { value: 'tinted', label: 'Tinted' }
+      ], curStyle, (v) => { if ($('#m-home')) $('#m-home').setAttribute('data-icon-style', v); });
+      const sb = card3.querySelector('#set-bright');
+      syncSlider(sb);
+      sb.addEventListener('input', (e) => {
+        card3.querySelector('#set-br-val').textContent = e.target.value + '%';
+        document.documentElement.style.setProperty('--brightness', (e.target.value / 100).toFixed(2));
+      });
+      card3.querySelectorAll('.m-dot').forEach(d => d.addEventListener('click', () => {
+        card3.querySelectorAll('.m-dot').forEach(x => x.classList.toggle('active', x === d));
+        document.documentElement.style.setProperty('--accent', d.dataset.accent);
+      }));
+
+      const card4 = document.createElement('div');
+      card4.className = 'm-glass-card m-playground-card';
+      card4.innerHTML = `
+        <div class="mp-label">Sound &amp; About</div>
+        <div class="mp-row"><span>System Haptics</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Software</span><span class="mp-hint">VOS Mobile 2.0</span></div>
+        <div class="mp-row"><span>Battery Health</span><span class="mp-hint">100% · 87% Charged</span></div>
+      `;
+      body.appendChild(card4);
+    } else if (id === 'photos') {
+      const toolbar = document.createElement('div');
+      toolbar.className = 'm-toolbar';
+      toolbar.innerHTML = `
+        <div class="m-pill-group">
+          <button type="button" class="m-icon-pill" aria-label="Back">‹</button>
+          <button type="button" class="m-icon-pill" aria-label="Forward">›</button>
+        </div>
+        <div class="m-toolbar-title">
+          <strong>Library</strong>
+          <span>24 albums</span>
+        </div>
+        <div class="m-pill-group" id="ph-view-pills">
+          <button type="button" class="m-icon-pill active" data-view="grid" aria-label="Grid">⊞</button>
+          <button type="button" class="m-icon-pill" data-view="list" aria-label="List">☰</button>
+        </div>
+        <div class="m-pill-group">
+          <button type="button" class="m-icon-pill" aria-label="Share">↥</button>
+          <button type="button" class="m-icon-pill" aria-label="Add">＋</button>
+        </div>
+        <div class="m-search-pill">
+          <span style="opacity:.6">🔍</span>
+          <input type="search" placeholder="Search" aria-label="Search Photos">
+        </div>
+      `;
+      body.appendChild(toolbar);
+
+      const segWrap = document.createElement('div');
+      body.appendChild(segWrap);
+      const grid = document.createElement('div');
+      grid.className = 'm-photo-grid';
+      const grads = [
+        'linear-gradient(135deg,#5ac8fa,#0a84ff)', 'linear-gradient(135deg,#ff9f0a,#ff375f)',
+        'linear-gradient(135deg,#30d158,#00c7be)', 'linear-gradient(135deg,#bf5af2,#5e5ce6)',
+        'linear-gradient(135deg,#ffd60a,#ff9f0a)', 'linear-gradient(135deg,#64d2ff,#bf5af2)',
+        'linear-gradient(135deg,#ff453a,#bf5af2)', 'linear-gradient(135deg,#32ade6,#30d158)',
+        'linear-gradient(135deg,#0a84ff,#5e5ce6)'
+      ];
+      function fillPhotos(count, listMode) {
+        grid.innerHTML = '';
+        grid.style.gridTemplateColumns = listMode ? '1fr' : 'repeat(3, 1fr)';
+        grads.slice(0, count).forEach((g, idx) => {
+          const tile = document.createElement('div');
+          tile.className = 'm-photo-tile';
+          tile.style.background = g;
+          if (listMode) tile.style.aspectRatio = '3 / 1';
+          tile.addEventListener('click', () => showToast('Album ' + (idx + 1)));
+          grid.appendChild(tile);
+        });
+      }
+      fillPhotos(9, false);
+      body.appendChild(grid);
+
+      let listMode = false;
+      toolbar.querySelectorAll('#ph-view-pills .m-icon-pill').forEach(b => b.addEventListener('click', () => {
+        toolbar.querySelectorAll('#ph-view-pills .m-icon-pill').forEach(x => x.classList.toggle('active', x === b));
+        listMode = b.dataset.view === 'list';
+        fillPhotos(9, listMode);
+      }));
+
+      attachSegmented(segWrap, [
+        { value: 'years', label: 'Years' },
+        { value: 'months', label: 'Months' },
+        { value: 'days', label: 'Days' },
+        { value: 'all', label: 'All' }
+      ], 'all', (v) => fillPhotos(v === 'years' ? 3 : v === 'months' ? 6 : 9, listMode));
+    } else if (id === 'notes') {
+      window._vosNotes = window._vosNotes || [
+        { id: 1, title: 'Design Review', body: 'Finalize Liquid Glass navigation, toolbar pills, and spring transitions.', date: 'Today, 14:30' },
+        { id: 2, title: 'Groceries', body: 'Almond milk, espresso beans, avocados, sparkling water.', date: 'Yesterday' }
+      ];
+      let selId = window._vosNotes[0] ? window._vosNotes[0].id : null;
+
+      function renderNotesApp() {
+        body.innerHTML = '';
+        const top = document.createElement('div');
+        top.className = 'mp-row';
+        top.innerHTML = `<strong>${window._vosNotes.length} Notes</strong><button type="button" class="m-btn m-btn-filled" id="nt-new">+ New</button>`;
+        body.appendChild(top);
+        top.querySelector('#nt-new').addEventListener('click', () => {
+          const nid = Date.now();
+          window._vosNotes.unshift({ id: nid, title: 'Untitled Note', body: '', date: 'Just now' });
+          selId = nid;
+          renderNotesApp();
+        });
+
+        window._vosNotes.forEach(n => {
+          const row = document.createElement('div');
+          row.className = 'm-track-row' + (n.id === selId ? ' active' : '');
+          row.innerHTML = `<div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.title || 'Untitled'}</div><div class="mp-hint">${n.date}</div></div>`;
+          row.addEventListener('click', () => { selId = n.id; renderNotesApp(); });
+          body.appendChild(row);
+        });
+
+        const cur = window._vosNotes.find(n => n.id === selId);
+        if (cur) {
+          const ed = document.createElement('div');
+          ed.className = 'm-glass-card m-playground-card';
+          ed.innerHTML = `
+            <input type="text" class="m-drawer-search" id="nt-title" value="${cur.title.replace(/"/g, '&quot;')}" placeholder="Note title">
+            <textarea class="m-note-editor" id="nt-body" placeholder="Start typing…">${cur.body}</textarea>
+            <div class="mp-btn-row">
+              <button type="button" class="m-btn m-btn-danger" id="nt-del">Delete…</button>
+            </div>
+          `;
+          body.appendChild(ed);
+          ed.querySelector('#nt-title').addEventListener('input', (e) => { cur.title = e.target.value; });
+          ed.querySelector('#nt-body').addEventListener('input', (e) => { cur.body = e.target.value; });
+          ed.querySelector('#nt-del').addEventListener('click', () => {
+            showGlassAlert({
+              title: `Delete “${cur.title || 'Note'}”?`,
+              body: "This item will be deleted immediately. You can't undo this action.",
+              confirmLabel: 'Delete',
+              onConfirm: () => {
+                window._vosNotes = window._vosNotes.filter(x => x.id !== cur.id);
+                selId = window._vosNotes[0] ? window._vosNotes[0].id : null;
+                renderNotesApp();
+                showToast('Note deleted', 'Notes', '📝');
+              }
+            });
+          });
+        }
+      }
+      renderNotesApp();
+    } else if (id === 'music') {
+      const card = document.createElement('div');
+      card.className = 'm-glass-card m-playground-card';
+      function renderMusicCard() {
+        const tr = TRACKS[trackIdx];
+        card.innerHTML = `
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div class="di-art-lg" style="width:56px;height:56px;border-radius:14px;"></div>
+            <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:15px;">${tr.title}</div><div class="mp-hint">${tr.artist}</div></div>
+          </div>
+          <input type="range" class="m-slider" id="mus-scrub" min="0" max="100" value="${Math.round(progress)}">
+          <div class="mp-row" style="font-size:11px;opacity:.7;"><span>${fmtSec((progress/100)*tr.dur)}</span><span>${fmtSec(tr.dur)}</span></div>
+          <div class="mp-btn-row" style="justify-content:center;gap:14px;">
+            <button type="button" class="m-btn" id="mus-prev">⏮</button>
+            <button type="button" class="m-btn m-btn-filled" id="mus-play">${playing ? 'Pause' : 'Play'}</button>
+            <button type="button" class="m-btn" id="mus-next">⏭</button>
+          </div>
+        `;
+        syncSlider(card.querySelector('#mus-scrub'));
+        card.querySelector('#mus-scrub').addEventListener('input', (e) => { progress = parseFloat(e.target.value); renderTrack(); });
+        card.querySelector('#mus-prev').addEventListener('click', () => { trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length; progress = 0; renderTrack(); renderMusicCard(); renderQueue(); });
+        card.querySelector('#mus-next').addEventListener('click', () => { trackIdx = (trackIdx + 1) % TRACKS.length; progress = 0; renderTrack(); renderMusicCard(); renderQueue(); });
+        card.querySelector('#mus-play').addEventListener('click', (e) => {
+          playing = !playing;
+          e.target.textContent = playing ? 'Pause' : 'Play';
+          if (di) di.classList.toggle('paused', !playing);
+        });
+      }
+      body.appendChild(card);
+      renderMusicCard();
+
+      const qWrap = document.createElement('div');
+      qWrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+      function renderQueue() {
+        qWrap.innerHTML = '<div class="mp-label" style="margin-top:4px;">Up Next</div>';
+        TRACKS.forEach((tr, idx) => {
+          const row = document.createElement('div');
+          row.className = 'm-track-row' + (idx === trackIdx ? ' active' : '');
+          row.innerHTML = `<span class="di-art" style="width:32px;height:32px;border-radius:8px;"></span><div style="flex:1"><div style="font-weight:600;font-size:13px;">${tr.title}</div><div class="mp-hint">${tr.artist}</div></div><span class="mp-hint">${fmtSec(tr.dur)}</span>`;
+          row.addEventListener('click', () => { trackIdx = idx; progress = 0; playing = true; renderTrack(); renderMusicCard(); renderQueue(); });
+          qWrap.appendChild(row);
+        });
+      }
+      renderQueue();
+      body.appendChild(qWrap);
+
+      attachTabBar(tabSlot, [
+        { value: 'home', label: 'Listen Now', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>' },
+        { value: 'browse', label: 'Browse', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>' },
+        { value: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>' }
+      ], 'home', (v) => showToast('Music: ' + v, 'Music', '🎵'));
+    } else if (id === 'phone') {
+      const segWrap = document.createElement('div');
+      body.appendChild(segWrap);
+      const disp = document.createElement('div');
+      disp.className = 'm-dial-display';
+      body.appendChild(disp);
+      const pad = document.createElement('div');
+      pad.className = 'm-keypad';
+      ['1','2','3','4','5','6','7','8','9','*','0','#'].forEach(k => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'm-key'; b.textContent = k;
+        b.addEventListener('click', () => { disp.textContent += k; });
+        pad.appendChild(b);
+      });
+      body.appendChild(pad);
+      const actRow = document.createElement('div');
+      actRow.style.cssText = 'display:flex;align-items:center;justify-content:center;gap:22px;margin-top:4px;';
+      actRow.innerHTML = `
+        <span style="width:44px"></span>
+        <button type="button" class="m-call-btn" aria-label="Call">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>
+        </button>
+        <button type="button" class="m-btn" style="padding:8px 12px;" id="ph-bk">⌫</button>
+      `;
+      actRow.querySelector('.m-call-btn').addEventListener('click', () => showToast(disp.textContent ? 'Calling ' + disp.textContent : 'Enter a number', 'Phone', '📞'));
+      actRow.querySelector('#ph-bk').addEventListener('click', () => { disp.textContent = disp.textContent.slice(0, -1); });
+      body.appendChild(actRow);
+      attachSegmented(segWrap, [
+        { value: 'recents', label: 'Recents' },
+        { value: 'contacts', label: 'Contacts' },
+        { value: 'keypad', label: 'Keypad' }
+      ], 'keypad');
+    } else if (id === 'messages') {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;flex:1;';
+      wrap.innerHTML = `
+        <div class="m-msg-bubble">Hey! Are we still meeting at 4 PM?</div>
+        <div class="m-msg-bubble me">Yes! See you there.</div>
+      `;
+      body.appendChild(wrap);
+      const row = document.createElement('div');
+      row.style.cssText = 'display:flex;gap:8px;';
+      row.innerHTML = `<input type="text" class="m-drawer-search" placeholder="iMessage…"><button type="button" class="m-btn m-btn-filled">Send</button>`;
+      row.querySelector('button').addEventListener('click', () => {
+        const inp = row.querySelector('input');
+        if (!inp.value.trim()) return;
+        const b = document.createElement('div');
+        b.className = 'm-msg-bubble me';
+        b.textContent = inp.value.trim();
+        wrap.appendChild(b);
+        inp.value = '';
+      });
+      body.appendChild(row);
+    } else if (id === 'calc') {
+      const scr = document.createElement('div');
+      scr.className = 'm-calc-screen';
+      scr.textContent = '0';
+      body.appendChild(scr);
+
+      let cur = '0', prev = null, op = null, fresh = true;
+      const grid = document.createElement('div');
+      grid.className = 'm-calc-grid';
+      const keys = [
+        ['AC','fn'], ['±','fn'], ['%','fn'], ['÷','op'],
+        ['7',''], ['8',''], ['9',''], ['×','op'],
+        ['4',''], ['5',''], ['6',''], ['−','op'],
+        ['1',''], ['2',''], ['3',''], ['+','op'],
+        ['0','zero'], ['.',''], ['=','op']
+      ];
+      const evalOp = (a, b, o) => o === '+' ? a + b : o === '−' ? a - b : o === '×' ? a * b : o === '÷' ? (b === 0 ? 0 : a / b) : b;
+      keys.forEach(([k, cls]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'm-calc-btn ' + cls;
+        b.textContent = k;
+        b.addEventListener('click', () => {
+          if (k === 'AC') { cur = '0'; prev = null; op = null; fresh = true; }
+          else if (k === '±') { cur = String(-parseFloat(cur)); }
+          else if (k === '%') { cur = String(parseFloat(cur) / 100); }
+          else if (['+','−','×','÷'].includes(k)) {
+            if (op && !fresh) { cur = String(evalOp(prev, parseFloat(cur), op)); }
+            prev = parseFloat(cur); op = k; fresh = true;
+          } else if (k === '=') {
+            if (op !== null) { cur = String(Number(evalOp(prev, parseFloat(cur), op).toFixed(6))); prev = null; op = null; fresh = true; }
+          } else {
+            if (fresh) { cur = k === '.' ? '0.' : k; fresh = false; }
+            else if (!(k === '.' && cur.includes('.'))) { cur += k; }
+          }
+          scr.textContent = cur;
+        });
+        grid.appendChild(b);
+      });
+      body.appendChild(grid);
+    } else if (id === 'camera') {
+      let flashOn = false, gridOn = false, frontCam = false;
+      const view = document.createElement('div');
+      view.className = 'm-cam-view';
+      view.innerHTML = `
+        <div class="m-cam-flash"></div>
+        <div class="m-cam-grid-lines"></div>
+        <div class="m-cam-top">
+          <button type="button" class="m-btn" id="cam-flash" style="padding:5px 11px;font-size:11.5px;">⚡ Off</button>
+          <button type="button" class="m-btn" id="cam-grid-btn" style="padding:5px 11px;font-size:11.5px;">Grid</button>
+        </div>
+        <div class="m-cam-bottom">
+          <div id="cam-mode-seg"></div>
+          <div id="cam-seg"></div>
+          <div class="m-cam-controls">
+            <div class="m-cam-thumb" id="cam-thumb"></div>
+            <button type="button" class="m-shutter" aria-label="Shutter"><span></span></button>
+            <button type="button" class="m-btn" id="cam-flip" style="padding:8px 12px;">↻</button>
+          </div>
+        </div>
+      `;
+      body.appendChild(view);
+      view.querySelector('#cam-flash').addEventListener('click', (e) => {
+        flashOn = !flashOn; e.target.textContent = flashOn ? '⚡ On' : '⚡ Off';
+      });
+      view.querySelector('#cam-grid-btn').addEventListener('click', () => {
+        gridOn = !gridOn; view.querySelector('.m-cam-grid-lines').classList.toggle('on', gridOn);
+      });
+      view.querySelector('#cam-flip').addEventListener('click', () => {
+        frontCam = !frontCam;
+        view.style.background = frontCam
+          ? 'radial-gradient(circle at 60% 30%, rgba(110,190,255,0.5), rgba(24,28,48,0.88))'
+          : 'radial-gradient(circle at 40% 35%, rgba(255,190,120,0.45), rgba(30,40,70,0.85))';
+      });
+      attachSegmented(view.querySelector('#cam-mode-seg'), [
+        { value: 'video', label: 'Video' },
+        { value: 'photo', label: 'Photo' },
+        { value: 'portrait', label: 'Portrait' }
+      ], 'photo');
+      attachSegmented(view.querySelector('#cam-seg'), [
+        { value: '0.5', label: '0.5×' },
+        { value: '1', label: '1×' },
+        { value: '2', label: '2×' }
+      ], '1');
+      view.querySelector('.m-shutter').addEventListener('click', () => {
+        const fl = view.querySelector('.m-cam-flash');
+        fl.classList.add('on');
+        setTimeout(() => fl.classList.remove('on'), 140);
+        view.querySelector('#cam-thumb').style.background = view.style.background || 'linear-gradient(135deg,#ff9f0a,#0a84ff)';
+        showToast('Saved to Photos', 'Camera', '📷');
+      });
+    } else if (id === 'clock') {
+      const card = document.createElement('div');
+      card.className = 'm-glass-card m-playground-card';
+      card.innerHTML = `
+        <div class="mp-label">World Clock</div>
+        <div class="mp-row"><span>Cupertino</span><strong id="clk-local">--:--</strong></div>
+        <div class="mp-row"><span>London</span><span>UTC+0</span></div>
+        <div class="mp-row"><span>Tokyo</span><span>UTC+9</span></div>
+      `;
+      body.appendChild(card);
+      card.querySelector('#clk-local').textContent = $('#m-status-time') ? $('#m-status-time').textContent : '15:30';
+
+      const swCard = document.createElement('div');
+      swCard.className = 'm-glass-card m-playground-card';
+      swCard.innerHTML = `
+        <div class="mp-label">Stopwatch</div>
+        <div style="font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;" id="sw-disp">00:00.0</div>
+        <div class="mp-btn-row">
+          <button type="button" class="m-btn m-btn-filled" id="sw-start">Start</button>
+          <button type="button" class="m-btn" id="sw-reset">Reset</button>
+        </div>
+      `;
+      body.appendChild(swCard);
+      let swMs = 0, swInt = 0;
+      const disp = swCard.querySelector('#sw-disp');
+      swCard.querySelector('#sw-start').addEventListener('click', (e) => {
+        if (swInt) { clearInterval(swInt); swInt = 0; e.target.textContent = 'Start'; }
+        else {
+          e.target.textContent = 'Stop';
+          swInt = setInterval(() => {
+            swMs += 100;
+            const s = Math.floor(swMs / 1000), m = Math.floor(s / 60);
+            disp.textContent = String(m).padStart(2,'0') + ':' + String(s % 60).padStart(2,'0') + '.' + Math.floor((swMs % 1000)/100);
+          }, 100);
+        }
+      });
+      swCard.querySelector('#sw-reset').addEventListener('click', () => {
+        clearInterval(swInt); swInt = 0; swMs = 0;
+        disp.textContent = '00:00.0';
+        swCard.querySelector('#sw-start').textContent = 'Start';
+      });
+    } else if (id === 'maps') {
+      const segWrap = document.createElement('div');
+      body.appendChild(segWrap);
+      const canvas = document.createElement('div');
+      canvas.className = 'm-map-canvas';
+      canvas.innerHTML = `<div class="m-map-pin" id="map-pin">📍 Apple Park · Cupertino</div>`;
+      body.appendChild(canvas);
+      attachSegmented(segWrap, [
+        { value: 'drive', label: 'Drive · 12m' },
+        { value: 'walk', label: 'Walk · 42m' },
+        { value: 'transit', label: 'Transit · 20m' }
+      ], 'drive', (v) => showToast('Route: ' + v));
+    } else if (id === 'safari') {
+      const bar = document.createElement('div');
+      bar.className = 'm-search-pill';
+      bar.style.flex = '0 0 auto';
+      bar.innerHTML = `<span style="opacity:.6">🔒</span><input type="text" value="apple.com/ios" aria-label="Address">`;
+      body.appendChild(bar);
+      const favs = document.createElement('div');
+      favs.className = 'm-glass-card m-playground-card';
+      favs.innerHTML = `
+        <div class="mp-label">Favorites</div>
+        <div class="mp-btn-row">
+          <button type="button" class="m-btn">Apple</button>
+          <button type="button" class="m-btn">VOS Desktop</button>
+          <button type="button" class="m-btn">Weather</button>
+        </div>
+      `;
+      body.appendChild(favs);
+      favs.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        bar.querySelector('input').value = b.textContent.toLowerCase().replace(' ', '') + '.com';
+        showToast('Loaded ' + b.textContent);
+      }));
+    } else if (id === 'files') {
+      const items = [
+        { name: 'Desktop', meta: '12 items' },
+        { name: 'Documents', meta: '8 items' },
+        { name: 'Downloads', meta: '4 items' },
+        { name: 'VOS_Specs.pdf', meta: '2.4 MB' }
+      ];
+      items.forEach(f => {
+        const row = document.createElement('div');
+        row.className = 'm-file-row';
+        row.innerHTML = `<span style="font-size:20px;">📁</span><div style="flex:1"><div style="font-weight:600;font-size:13.5px;">${f.name}</div><div class="mp-hint">${f.meta}</div></div><span style="opacity:.5">›</span>`;
+        row.addEventListener('click', () => showToast('Opened ' + f.name));
+        body.appendChild(row);
+      });
+    } else {
+      body.innerHTML = `
+        <div class="m-glass-card m-playground-card">
+          <div style="font-weight:700;font-size:16px;">${app.name}</div>
+          <p class="mp-copy">Running on Liquid Glass OS.</p>
+        </div>`;
+    }
+
+    $('#m-app-sheet').classList.remove('hidden');
+  }
+
+  /* ---------- Render Home Grid & App Drawer ---------- */
+  function renderGrid(el, list) {
+    if (!el) return;
+    el.innerHTML = '';
+    list.forEach(app => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm-app-icon';
+      btn.innerHTML = `<span class="m-app-glyph" style="--icon-bg:${app.color || '#0a84ff'}">${app.svg || '📱'}</span><span class="m-app-name">${app.name}</span>`;
+      btn.addEventListener('click', () => openApp(app.id));
+      el.appendChild(btn);
+    });
+  }
+  renderGrid($('#m-app-grid'), APPS);
+  renderGrid($('#m-drawer-grid'), ALL_APPS);
+
+  $$('.m-dock-app').forEach(btn => btn.addEventListener('click', () => openApp(btn.dataset.app)));
+  if ($('#m-app-back')) $('#m-app-back').addEventListener('click', () => $('#m-app-sheet').classList.add('hidden'));
+
+  /* ---------- iOS 26 Control Center & Status Bar Sync ---------- */
+  let ccAir = false, ccWifi = true;
+  function syncStatusIcons() {
+    if ($('#sb-airplane')) $('#sb-airplane').classList.toggle('hidden', !ccAir);
+    if ($('#sb-signal')) $('#sb-signal').classList.toggle('hidden', ccAir);
+    if ($('#sb-wifi')) $('#sb-wifi').classList.toggle('off', !ccWifi || ccAir);
+  }
+
+  if ($('#btn-open-cc')) $('#btn-open-cc').addEventListener('click', () => {
+    if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
+    $('#m-cc').classList.remove('hidden');
+  });
+  if ($('#m-cc-close')) $('#m-cc-close').addEventListener('click', () => $('#m-cc').classList.add('hidden'));
+  if ($('#m-cc-backdrop')) $('#m-cc-backdrop').addEventListener('click', () => $('#m-cc').classList.add('hidden'));
+  if ($('#m-cc-power')) $('#m-cc-power').addEventListener('click', () => {
+    $('#m-cc').classList.add('hidden');
+    if (lock) lock.classList.remove('unlocked');
+  });
+
+  if ($('#cc-air-btn')) $('#cc-air-btn').addEventListener('click', (e) => {
+    ccAir = !ccAir;
+    e.currentTarget.classList.toggle('active-orange', ccAir);
+    syncStatusIcons();
+  });
+  if ($('#cc-wifi-btn')) $('#cc-wifi-btn').addEventListener('click', (e) => {
+    ccWifi = !ccWifi;
+    e.currentTarget.classList.toggle('active-blue', ccWifi);
+    syncStatusIcons();
+  });
+  if ($('#cc-airdrop-btn')) $('#cc-airdrop-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-blue'));
+  if ($('#cc-cell-btn')) $('#cc-cell-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));
+  if ($('#cc-bt-btn')) $('#cc-bt-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-blue'));
+  if ($('#cc-hot-btn')) $('#cc-hot-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));
+  if ($('#cc-vpn-btn')) $('#cc-vpn-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-blue'));
+
+  if ($('#cc-rot-btn')) $('#cc-rot-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));
+  if ($('#cc-silent-btn')) $('#cc-silent-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-red'));
+  if ($('#cc-dark-btn')) $('#cc-dark-btn').addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    if ($('#cc-dark-lbl')) $('#cc-dark-lbl').textContent = next === 'dark' ? 'Dark Mode' : 'Light Mode';
+  });
+
+  // Media card controls
+  if ($('#cc-play')) $('#cc-play').addEventListener('click', (e) => {
+    playing = !playing;
+    e.currentTarget.textContent = playing ? '❚❚' : '▶';
+    if (di) di.classList.toggle('paused', !playing);
+  });
+  if ($('#cc-prev')) $('#cc-prev').addEventListener('click', () => {
+    trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length; progress = 0; renderTrack();
+    if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
+  });
+  if ($('#cc-next')) $('#cc-next').addEventListener('click', () => {
+    trackIdx = (trackIdx + 1) % TRACKS.length; progress = 0; renderTrack();
+    if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
+  });
+
+  // Vertical Liquid Glass Sliders
+  function bindVerticalSlider(el, onChange) {
+    if (!el) return;
+    const fill = el.querySelector('.cc-vfill');
+    const setFromY = (clientY) => {
+      const r = el.getBoundingClientRect();
+      const pct = Math.max(5, Math.min(100, Math.round(((r.bottom - clientY) / r.height) * 100)));
+      if (fill) fill.style.height = pct + '%';
+      el.setAttribute('aria-valuenow', String(pct));
+      if (onChange) onChange(pct);
+    };
+    el.addEventListener('pointerdown', (e) => { el.setPointerCapture(e.pointerId); setFromY(e.clientY); });
+    el.addEventListener('pointermove', (e) => { if (el.hasPointerCapture(e.pointerId)) setFromY(e.clientY); });
+  }
+  bindVerticalSlider($('#cc-v-bright'), (pct) => {
+    document.documentElement.style.setProperty('--brightness', (0.35 + (pct / 100) * 0.65).toFixed(2));
+  });
+  bindVerticalSlider($('#cc-v-vol'));
+
+  // Bottom Quick Actions
+  if ($('#cc-flash-btn')) $('#cc-flash-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-white'));
+  if ($('#cc-timer-btn')) $('#cc-timer-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('clock'); });
+  if ($('#cc-calc-btn')) $('#cc-calc-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('calc'); });
+  if ($('#cc-cam-btn')) $('#cc-cam-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('camera'); });
+
+  /* ---------- Full Notification Center ---------- */
+  function renderNotifs() {
+    const list = $('#m-notifs-list');
+    if (!list) return;
+    list.innerHTML = notifications.length ? '' : '<div class="mp-hint" style="text-align:center;padding:40px 0;">No Older Notifications</div>';
+    notifications.forEach((n, idx) => {
+      const card = document.createElement('div');
+      card.className = 'm-glass-card m-notif-preview';
+      card.innerHTML = `<button type="button" class="m-notif-close" aria-label="Dismiss">&times;</button><div class="m-notif-head"><span>${n.title}</span><span>${n.time}</span></div><div class="m-notif-body">${n.body}</div>`;
+      card.querySelector('.m-notif-close').addEventListener('click', () => {
+        notifications.splice(idx, 1);
+        renderNotifs();
+      });
+      list.appendChild(card);
+    });
+  }
+  renderNotifs();
+  if ($('#btn-open-notifs')) $('#btn-open-notifs').addEventListener('click', () => { renderNotifs(); $('#m-notifs').classList.remove('hidden'); });
+  if ($('#m-notifs-close')) $('#m-notifs-close').addEventListener('click', () => $('#m-notifs').classList.add('hidden'));
+  if ($('#m-notifs-clear')) $('#m-notifs-clear').addEventListener('click', () => { notifications.length = 0; renderNotifs(); });
+
+  /* ---------- Android App Drawer & Recents ---------- */
+  if ($('#btn-open-drawer')) $('#btn-open-drawer').addEventListener('click', () => $('#m-drawer').classList.remove('hidden'));
+  if ($('#m-drawer-close')) $('#m-drawer-close').addEventListener('click', () => $('#m-drawer').classList.add('hidden'));
+  if ($('#m-drawer-search')) {
+    $('#m-drawer-search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      renderGrid($('#m-drawer-grid'), ALL_APPS.filter(a => a.name.toLowerCase().includes(q)));
+    });
+  }
+
+  function openRecents() {
+    const wrap = $('#m-recents-cards');
+    wrap.innerHTML = recents.length ? '' : '<div class="mp-hint" style="text-align:center;padding:24px;">No recent apps</div>';
+    recents.forEach(name => {
+      const card = document.createElement('div');
+      card.className = 'm-recent-card';
+      card.innerHTML = `<span>${name}</span><button type="button" class="m-btn">Open</button>`;
+      card.querySelector('button').addEventListener('click', () => openApp(name.toLowerCase()));
+      wrap.appendChild(card);
+    });
+    $('#m-recents').classList.remove('hidden');
+  }
+  if ($('#m-recents-close')) $('#m-recents-close').addEventListener('click', () => $('#m-recents').classList.add('hidden'));
+  if ($('#m-recents-clear')) $('#m-recents-clear').addEventListener('click', () => { recents.length = 0; openRecents(); });
+
+  /* ---------- Hybrid Navigation Bar ---------- */
+  if ($('#nav-home')) {
+    $('#nav-home').addEventListener('click', () => {
+      $('#m-app-sheet').classList.add('hidden');
+      $('#m-drawer').classList.add('hidden');
+      $('#m-recents').classList.add('hidden');
+      $('#m-cc').classList.add('hidden');
+      $('#m-notifs').classList.add('hidden');
+      if (di) di.classList.remove('expanded');
+    });
+  }
+  if ($('#nav-back')) {
+    $('#nav-back').addEventListener('click', () => {
+      if (!$('#m-cc').classList.contains('hidden')) $('#m-cc').classList.add('hidden');
+      else if (!$('#m-notifs').classList.contains('hidden')) $('#m-notifs').classList.add('hidden');
+      else if (!$('#m-recents').classList.contains('hidden')) $('#m-recents').classList.add('hidden');
+      else if (!$('#m-drawer').classList.contains('hidden')) $('#m-drawer').classList.add('hidden');
+      else if (!$('#m-app-sheet').classList.contains('hidden')) $('#m-app-sheet').classList.add('hidden');
+    });
+  }
+  if ($('#nav-recents')) $('#nav-recents').addEventListener('click', openRecents);
+})();
