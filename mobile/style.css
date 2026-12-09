@@ -555,9 +555,37 @@ html, body {
 .m-photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .m-photo-tile {
   aspect-ratio: 1; border-radius: 12px; border: 1px solid var(--glass-border);
+  overflow: hidden; position: relative; background-size: cover; background-position: center;
   cursor: pointer; transition: transform 0.35s var(--spring);
 }
+.m-photo-tile svg { width: 100%; height: 100%; display: block; object-fit: cover; }
 .m-photo-tile:active { transform: scale(0.94); }
+
+.m-photo-viewer {
+  position: absolute; inset: 0; z-index: 65;
+  background: rgba(0, 0, 0, 0.94);
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 54px 16px 36px;
+  animation: m-fade 0.2s var(--ease-out);
+}
+.m-photo-stage {
+  flex: 1; display: grid; place-items: center; overflow: hidden; border-radius: 20px;
+}
+.m-photo-stage > div {
+  width: 100%; max-width: 340px; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden;
+  background-size: cover; background-position: center;
+  transition: transform 0.35s var(--spring);
+}
+
+.m-notes-row {
+  padding: 13px 15px; border-radius: 16px;
+  background: #ffffff; border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer; transition: transform 0.28s var(--spring);
+}
+.m-notes-row:active { transform: scale(0.97); }
+.m-notes-row strong { display: block; font-size: 15px; color: #1c1c1e; }
+.m-notes-row small { font-size: 12.5px; color: rgba(28, 28, 30, 0.58); }
 
 .m-keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2.5vw, 12px); padding: 6px clamp(12px, 5vw, 26px); justify-items: center; }
 .m-key {

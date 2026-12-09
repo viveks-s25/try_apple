@@ -574,60 +574,113 @@
       toolbar.className = 'm-toolbar';
       toolbar.innerHTML = `
         <div class="m-pill-group">
-          <button type="button" class="m-icon-pill" aria-label="Back">‹</button>
+          <button type="button" class="m-icon-pill" id="ph-back" aria-label="Back">‹</button>
           <button type="button" class="m-icon-pill" aria-label="Forward">›</button>
         </div>
         <div class="m-toolbar-title">
           <strong>Library</strong>
-          <span>24 albums</span>
+          <span id="ph-count">9 photos</span>
         </div>
         <div class="m-pill-group" id="ph-view-pills">
           <button type="button" class="m-icon-pill active" data-view="grid" aria-label="Grid">⊞</button>
           <button type="button" class="m-icon-pill" data-view="list" aria-label="List">☰</button>
         </div>
         <div class="m-pill-group">
-          <button type="button" class="m-icon-pill" aria-label="Share">↥</button>
-          <button type="button" class="m-icon-pill" aria-label="Add">＋</button>
+          <button type="button" class="m-icon-pill" id="ph-share" aria-label="Share">↥</button>
+          <button type="button" class="m-icon-pill" id="ph-add" aria-label="Add">＋</button>
         </div>
         <div class="m-search-pill">
           <span style="opacity:.6">🔍</span>
-          <input type="search" placeholder="Search" aria-label="Search Photos">
+          <input type="search" id="ph-search" placeholder="Search photos" aria-label="Search Photos">
         </div>
       `;
       body.appendChild(toolbar);
 
+      window._vosPhotos = window._vosPhotos || [
+        { id: 1, title: 'Tahoe Dusk', img: '../dark.jpg', fav: true },
+        { id: 2, title: 'Sierra Ridge', img: '../assets/wallpapers/mac_wallpaper.png', fav: false },
+        { id: 3, title: 'Pacific Sunset', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><defs><linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="55%" stop-color="#feca57"/><stop offset="100%" stop-color="#2c3e50"/></linearGradient></defs><rect width="200" height="200" fill="url(#p1)"/><circle cx="100" cy="95" r="28" fill="#fff6d6" opacity=".9"/><path d="M0 135 Q50 115 100 135 T200 135 L200 200 L0 200 Z" fill="#1a2538"/></svg>', fav: false },
+        { id: 4, title: 'Northern Aurora', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#091224"/><path d="M0 90 Q60 30 120 80 T200 50 L200 130 Q140 160 80 110 T0 140 Z" fill="#00d2a0" opacity=".45"/><path d="M0 155 L70 115 L130 145 L200 105 L200 200 L0 200 Z" fill="#050914"/></svg>', fav: true },
+        { id: 5, title: 'Desert Dunes', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#f3a683"/><path d="M0 115 Q85 80 200 125 L200 200 L0 200 Z" fill="#e15f41"/><path d="M0 155 Q110 130 200 165 L200 200 L0 200 Z" fill="#c44569"/></svg>', fav: false },
+        { id: 6, title: 'Ocean Mist', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#74b9ff"/><path d="M0 110 Q50 95 100 110 T200 110 L200 200 L0 200 Z" fill="#0984e3"/><path d="M0 145 Q60 132 120 145 T200 140 L200 200 L0 200 Z" fill="#0652dd"/></svg>', fav: false },
+        { id: 7, title: 'Alpine Peak', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#2d3436"/><polygon points="20,200 100,45 180,200" fill="#636e72"/><polygon points="100,45 130,102 100,90 78,102" fill="#dfe6e9"/></svg>', fav: false },
+        { id: 8, title: 'Neon Skyline', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#130f40"/><rect x="20" y="90" width="28" height="110" fill="#30336b"/><rect x="58" y="60" width="34" height="140" fill="#535c68"/><rect x="102" y="80" width="32" height="120" fill="#be2edd" opacity=".5"/><rect x="142" y="50" width="38" height="150" fill="#22a6b3" opacity=".6"/></svg>', fav: false },
+        { id: 9, title: 'Forest Dawn', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#1e3799"/><path d="M0 140 Q100 100 200 140 L200 200 L0 200 Z" fill="#0a3d62"/><polygon points="30,170 50,95 70,170" fill="#0c2461"/><polygon points="120,175 148,80 176,175" fill="#0c2461"/></svg>', fav: false }
+      ];
+
       const segWrap = document.createElement('div');
       const grid = document.createElement('div');
       grid.className = 'm-photo-grid';
-      const grads = [
-        'linear-gradient(135deg,#5ac8fa,#0a84ff)', 'linear-gradient(135deg,#ff9f0a,#ff375f)',
-        'linear-gradient(135deg,#30d158,#00c7be)', 'linear-gradient(135deg,#bf5af2,#5e5ce6)',
-        'linear-gradient(135deg,#ffd60a,#ff9f0a)', 'linear-gradient(135deg,#64d2ff,#bf5af2)',
-        'linear-gradient(135deg,#ff453a,#bf5af2)', 'linear-gradient(135deg,#32ade6,#30d158)',
-        'linear-gradient(135deg,#0a84ff,#5e5ce6)'
-      ];
-      function fillPhotos(count, listMode) {
+      grid.style.flex = '1';
+      let listMode = false, curFilter = 'all', curQuery = '';
+
+      function openPhotoViewer(p) {
+        const frame = $('#phone-frame');
+        const pv = document.createElement('div');
+        pv.className = 'm-photo-viewer';
+        pv.innerHTML = `
+          <div class="mp-row">
+            <button type="button" class="m-btn" id="pv-close">‹ Library</button>
+            <strong>${p.title}</strong>
+            <button type="button" class="m-btn" id="pv-fav">${p.fav ? '♥' : '♡'}</button>
+          </div>
+          <div class="m-photo-stage"><div id="pv-art"></div></div>
+          <div class="mp-row" style="justify-content:center;gap:14px;">
+            <button type="button" class="m-btn" id="pv-zoom">Zoom 2×</button>
+            <button type="button" class="m-btn m-btn-danger" id="pv-del">Delete</button>
+          </div>
+        `;
+        const art = pv.querySelector('#pv-art');
+        if (p.img) art.style.backgroundImage = `url('${p.img}')`;
+        else art.innerHTML = p.svg;
+        let zoomed = false;
+        pv.querySelector('#pv-close').addEventListener('click', () => pv.remove());
+        pv.querySelector('#pv-fav').addEventListener('click', (e) => { p.fav = !p.fav; e.target.textContent = p.fav ? '♥' : '♡'; });
+        pv.querySelector('#pv-zoom').addEventListener('click', (e) => {
+          zoomed = !zoomed;
+          art.style.transform = zoomed ? 'scale(1.5)' : 'scale(1)';
+          e.target.textContent = zoomed ? 'Reset 1×' : 'Zoom 2×';
+        });
+        pv.querySelector('#pv-del').addEventListener('click', () => {
+          window._vosPhotos = window._vosPhotos.filter(x => x.id !== p.id);
+          pv.remove();
+          fillPhotos();
+        });
+        frame.appendChild(pv);
+      }
+
+      function fillPhotos() {
+        let items = window._vosPhotos.filter(p => !curQuery || p.title.toLowerCase().includes(curQuery));
+        if (curFilter === 'years') items = items.slice(0, 3);
+        else if (curFilter === 'months') items = items.slice(0, 6);
+        toolbar.querySelector('#ph-count').textContent = items.length + ' photos';
         grid.innerHTML = '';
         grid.style.gridTemplateColumns = listMode ? '1fr' : 'repeat(3, 1fr)';
-        grads.slice(0, count).forEach((g, idx) => {
+        items.forEach((p) => {
           const tile = document.createElement('div');
           tile.className = 'm-photo-tile';
-          tile.style.background = g;
-          if (listMode) tile.style.aspectRatio = '3 / 1';
-          tile.addEventListener('click', () => showToast('Album ' + (idx + 1)));
+          if (p.img) tile.style.backgroundImage = `url('${p.img}')`;
+          else tile.innerHTML = p.svg;
+          if (listMode) tile.style.aspectRatio = '16 / 7';
+          tile.addEventListener('click', () => openPhotoViewer(p));
           grid.appendChild(tile);
         });
       }
-      fillPhotos(9, false);
-      grid.style.flex = '1';
+      fillPhotos();
       body.appendChild(grid);
       body.appendChild(segWrap);
 
-      let listMode = false;
+      toolbar.querySelector('#ph-search').addEventListener('input', (e) => { curQuery = e.target.value.trim().toLowerCase(); fillPhotos(); });
+      toolbar.querySelector('#ph-back').addEventListener('click', () => closeLayer($('#m-app-sheet')));
+      toolbar.querySelector('#ph-share').addEventListener('click', () => showToast('Shared album link', 'Photos', '🖼️'));
+      toolbar.querySelector('#ph-add').addEventListener('click', () => {
+        window._vosPhotos.unshift({ id: Date.now(), title: 'New Capture', img: '../dark.jpg', fav: false });
+        fillPhotos();
+      });
       toolbar.querySelectorAll('#ph-view-pills .m-icon-pill').forEach(b => b.addEventListener('click', () => {
         toolbar.querySelectorAll('#ph-view-pills .m-icon-pill').forEach(x => x.classList.toggle('active', x === b));
         listMode = b.dataset.view === 'list';
-        fillPhotos(9, listMode);
+        fillPhotos();
       }));
 
       attachSegmented(segWrap, [
@@ -635,79 +688,100 @@
         { value: 'months', label: 'Months' },
         { value: 'days', label: 'Days' },
         { value: 'all', label: 'All' }
-      ], 'all', (v) => fillPhotos(v === 'years' ? 3 : v === 'months' ? 6 : 9, listMode));
+      ], 'all', (v) => { curFilter = v; fillPhotos(); });
     } else if (id === 'notes') {
       window._vosNotes = window._vosNotes || [
-        { id: 1, title: 'Design Review', body: 'Finalize Liquid Glass navigation, toolbar pills, and spring transitions.', date: 'Today, 14:30' },
-        { id: 2, title: 'Groceries', body: 'Almond milk, espresso beans, avocados, sparkling water.', date: 'Yesterday' }
+        { id: 1, title: 'iOS 17 Guides', body: '• New Safari features\n• New Weather features\n• Create links in notes to other notes', date: 'Today, 09:41' },
+        { id: 2, title: 'Groceries', body: '• Almond milk\n• Espresso beans\n• Avocados & sparkling water', date: 'Yesterday' }
       ];
       let selId = window._vosNotes[0] ? window._vosNotes[0].id : null;
+      let viewMode = selId ? 'editor' : 'list';
 
       function renderNotesApp() {
         body.innerHTML = '';
-        const top = document.createElement('div');
-        top.className = 'mp-row';
-        top.innerHTML = `<strong>${window._vosNotes.length} Notes</strong><button type="button" class="m-btn m-btn-filled" id="nt-new">+ New</button>`;
-        body.appendChild(top);
-        top.querySelector('#nt-new').addEventListener('click', () => {
-          const nid = Date.now();
-          window._vosNotes.unshift({ id: nid, title: 'Untitled Note', body: '', date: 'Just now' });
-          selId = nid;
-          renderNotesApp();
-        });
+        if (viewMode === 'list' || !selId) {
+          const top = document.createElement('div');
+          top.className = 'mp-row';
+          top.innerHTML = `<strong style="font-size:24px;">Notes</strong><button type="button" class="m-btn" id="nt-new">+ New</button>`;
+          body.appendChild(top);
+          top.querySelector('#nt-new').addEventListener('click', () => {
+            const nid = Date.now();
+            window._vosNotes.unshift({ id: nid, title: 'New Note', body: '', date: 'Just now' });
+            selId = nid; viewMode = 'editor'; renderNotesApp();
+          });
 
-        window._vosNotes.forEach(n => {
-          const row = document.createElement('div');
-          row.className = 'm-track-row' + (n.id === selId ? ' active' : '');
-          row.innerHTML = `<div style="flex:1;min-width:0;"><div style="font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${n.title || 'Untitled'}</div><div class="mp-hint">${n.date}</div></div>`;
-          row.addEventListener('click', () => { selId = n.id; renderNotesApp(); });
-          body.appendChild(row);
-        });
-
-        const cur = window._vosNotes.find(n => n.id === selId);
-        if (cur) {
-          const ed = document.createElement('div');
-          ed.className = 'm-glass-card m-playground-card';
-          ed.style.cssText = 'flex:1;min-height:0;';
-          ed.innerHTML = `
-            <input type="text" class="m-note-title-inp" id="nt-title" value="${cur.title.replace(/"/g, '&quot;')}" placeholder="Title">
-            <textarea class="m-note-editor" id="nt-body" placeholder="Start typing…">${cur.body}</textarea>
-            <div class="m-note-bar">
-              <button type="button" id="nt-fmt-aa" title="Bold Heading">Aa</button>
-              <button type="button" id="nt-fmt-chk" title="Add Checklist">☑</button>
-              <button type="button" id="nt-fmt-bul" title="Add Bullet">•</button>
-              <button type="button" id="nt-del" style="color:#ff453a;" title="Delete">🗑</button>
-            </div>
-          `;
-          body.appendChild(ed);
-          const bodyInp = ed.querySelector('#nt-body');
-          ed.querySelector('#nt-title').addEventListener('input', (e) => { cur.title = e.target.value; });
-          bodyInp.addEventListener('input', (e) => { cur.body = e.target.value; });
-          ed.querySelector('#nt-fmt-chk').addEventListener('click', () => {
-            bodyInp.value += (bodyInp.value ? '\n' : '') + '☐ ';
-            cur.body = bodyInp.value;
+          window._vosNotes.forEach(n => {
+            const row = document.createElement('div');
+            row.className = 'm-notes-row';
+            row.innerHTML = `<strong>${n.title || 'Untitled'}</strong><small>${n.date} · ${(n.body || 'No additional text').split('\n')[0]}</small>`;
+            row.addEventListener('click', () => { selId = n.id; viewMode = 'editor'; renderNotesApp(); });
+            body.appendChild(row);
           });
-          ed.querySelector('#nt-fmt-bul').addEventListener('click', () => {
-            bodyInp.value += (bodyInp.value ? '\n' : '') + '• ';
-            cur.body = bodyInp.value;
-          });
-          ed.querySelector('#nt-fmt-aa').addEventListener('click', () => {
-            bodyInp.style.fontWeight = bodyInp.style.fontWeight === '700' ? '400' : '700';
-          });
-          ed.querySelector('#nt-del').addEventListener('click', () => {
-            showGlassAlert({
-              title: `Delete “${cur.title || 'Note'}”?`,
-              body: "This item will be deleted immediately. You can't undo this action.",
-              confirmLabel: 'Delete',
-              onConfirm: () => {
-                window._vosNotes = window._vosNotes.filter(x => x.id !== cur.id);
-                selId = window._vosNotes[0] ? window._vosNotes[0].id : null;
-                renderNotesApp();
-                showToast('Note deleted', 'Notes', '📝');
-              }
-            });
-          });
+          return;
         }
+
+        const cur = window._vosNotes.find(n => n.id === selId) || window._vosNotes[0];
+        if (!cur) { viewMode = 'list'; renderNotesApp(); return; }
+
+        const nav = document.createElement('div');
+        nav.className = 'mp-row';
+        nav.innerHTML = `
+          <button type="button" class="m-btn" id="nt-all">‹ Notes</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="m-btn" id="nt-new-2">＋</button>
+            <button type="button" class="m-btn" id="nt-done">Done</button>
+          </div>
+        `;
+        body.appendChild(nav);
+        nav.querySelector('#nt-all').addEventListener('click', () => { viewMode = 'list'; renderNotesApp(); });
+        nav.querySelector('#nt-new-2').addEventListener('click', () => {
+          const nid = Date.now();
+          window._vosNotes.unshift({ id: nid, title: 'New Note', body: '', date: 'Just now' });
+          selId = nid; renderNotesApp();
+        });
+        nav.querySelector('#nt-done').addEventListener('click', () => showToast('Saved', 'Notes', '📝'));
+
+        const ed = document.createElement('div');
+        ed.style.cssText = 'flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;';
+        ed.innerHTML = `
+          <input type="text" class="m-note-title-inp" id="nt-title" value="${cur.title.replace(/"/g, '&quot;')}" placeholder="Title">
+          <textarea class="m-note-editor" id="nt-body" placeholder="Start typing…">${cur.body}</textarea>
+          <div class="m-note-bar">
+            <button type="button" id="nt-fmt-aa" title="Bold">Aa</button>
+            <button type="button" id="nt-fmt-chk" title="Checklist">☑</button>
+            <button type="button" id="nt-fmt-bul" title="Bullet">•</button>
+            <button type="button" id="nt-del" style="color:#ff3b30;" title="Delete">🗑</button>
+          </div>
+        `;
+        body.appendChild(ed);
+        const bodyInp = ed.querySelector('#nt-body');
+        ed.querySelector('#nt-title').addEventListener('input', (e) => { cur.title = e.target.value; });
+        bodyInp.addEventListener('input', (e) => { cur.body = e.target.value; });
+        ed.querySelector('#nt-fmt-chk').addEventListener('click', () => {
+          bodyInp.value += (bodyInp.value ? '\n' : '') + '☐ ';
+          cur.body = bodyInp.value;
+        });
+        ed.querySelector('#nt-fmt-bul').addEventListener('click', () => {
+          bodyInp.value += (bodyInp.value ? '\n' : '') + '• ';
+          cur.body = bodyInp.value;
+        });
+        ed.querySelector('#nt-fmt-aa').addEventListener('click', () => {
+          bodyInp.style.fontWeight = bodyInp.style.fontWeight === '700' ? '400' : '700';
+        });
+        ed.querySelector('#nt-del').addEventListener('click', () => {
+          showGlassAlert({
+            title: `Delete “${cur.title || 'Note'}”?`,
+            body: "This item will be deleted immediately. You can't undo this action.",
+            confirmLabel: 'Delete',
+            onConfirm: () => {
+              window._vosNotes = window._vosNotes.filter(x => x.id !== cur.id);
+              selId = window._vosNotes[0] ? window._vosNotes[0].id : null;
+              viewMode = 'list';
+              renderNotesApp();
+              showToast('Note deleted', 'Notes', '📝');
+            }
+          });
+        });
       }
       renderNotesApp();
     } else if (id === 'music') {
