@@ -110,7 +110,7 @@ html, body {
 .dynamic-island {
   position: absolute; top: max(6px, env(safe-area-inset-top, 6px)); left: 50%;
   transform: translateX(-50%);
-  width: 108px; height: 28px;
+  width: 136px; height: 34px;
   border-radius: 999px;
   background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.14);
@@ -152,7 +152,7 @@ html, body {
 
 .di-compact {
   position: absolute; inset: 0;
-  height: 28px; padding: 0 9px; gap: 6px;
+  height: 34px; padding: 0 11px; gap: 6px;
   display: flex; align-items: center; justify-content: space-between;
   opacity: 1; transform: scale(1);
   transition: opacity 0.18s ease, transform 0.25s ease;
@@ -164,7 +164,7 @@ html, body {
   border-radius: 6px;
   background: linear-gradient(135deg, #5ac8fa, #bf5af2);
 }
-.di-art { width: 18px; height: 18px; }
+.di-art { width: 20px; height: 20px; }
 .di-art-lg { width: 42px; height: 42px; border-radius: 11px; flex: 0 0 auto; }
 
 .di-wave { display: inline-flex; align-items: flex-end; gap: 2px; height: 12px; }
