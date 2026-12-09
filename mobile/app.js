@@ -1031,10 +1031,41 @@
     syncStatusIcons();
   });
   if ($('#cc-airdrop-btn')) $('#cc-airdrop-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-blue'));
-  if ($('#cc-cell-btn')) $('#cc-cell-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));
-  if ($('#cc-bt-btn')) $('#cc-bt-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-blue'));
-  if ($('#cc-hot-btn')) $('#cc-hot-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));
-  if ($('#cc-vpn-btn')) $('#cc-vpn-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-blue'));
+
+  const connState = { cell: true, bt: true, hot: false, vpn: false };
+  function syncConnQuad() {
+    if ($('#cc-cell-ind')) $('#cc-cell-ind').classList.toggle('active-green', connState.cell);
+    if ($('#cc-bt-ind')) $('#cc-bt-ind').classList.toggle('active-blue', connState.bt);
+    if ($('#cc-hot-ind')) $('#cc-hot-ind').classList.toggle('active-green', connState.hot);
+    if ($('#cc-vpn-ind')) $('#cc-vpn-ind').classList.toggle('active-blue', connState.vpn);
+
+    if ($('#pop-ico-cell')) $('#pop-ico-cell').classList.toggle('active-green', connState.cell);
+    if ($('#pop-ico-bt')) $('#pop-ico-bt').classList.toggle('active-blue', connState.bt);
+    if ($('#pop-ico-hot')) $('#pop-ico-hot').classList.toggle('active-green', connState.hot);
+    if ($('#pop-ico-vpn')) $('#pop-ico-vpn').classList.toggle('active-blue', connState.vpn);
+
+    if ($('#pop-st-cell')) $('#pop-st-cell').textContent = connState.cell ? '5G · On' : 'Off';
+    if ($('#pop-st-bt')) $('#pop-st-bt').textContent = connState.bt ? 'On' : 'Off';
+    if ($('#pop-st-hot')) $('#pop-st-hot').textContent = connState.hot ? 'Discoverable' : 'Off';
+    if ($('#pop-st-vpn')) $('#pop-st-vpn').textContent = connState.vpn ? 'Connected' : 'Disconnected';
+  }
+  if ($('#cc-quad-open')) $('#cc-quad-open').addEventListener('click', () => {
+    syncConnQuad();
+    if ($('#cc-conn-pop')) $('#cc-conn-pop').classList.remove('hidden');
+  });
+  if ($('#cc-pop-close')) $('#cc-pop-close').addEventListener('click', () => {
+    if ($('#cc-conn-pop')) $('#cc-conn-pop').classList.add('hidden');
+  });
+  if ($('#cc-conn-pop')) $('#cc-conn-pop').addEventListener('click', (e) => {
+    if (e.target === $('#cc-conn-pop')) $('#cc-conn-pop').classList.add('hidden');
+  });
+  $$('.cc-pop-row').forEach(row => row.addEventListener('click', () => {
+    const k = row.dataset.conn;
+    if (k && k in connState) {
+      connState[k] = !connState[k];
+      syncConnQuad();
+    }
+  }));
 
   if ($('#cc-rot-btn')) $('#cc-rot-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));
   if ($('#cc-silent-btn')) $('#cc-silent-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-red'));
