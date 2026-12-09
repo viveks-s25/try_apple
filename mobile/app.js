@@ -117,21 +117,43 @@
   updateClock();
   setInterval(updateClock, 15000);
 
-  /* ---------- Lock Screen ---------- */
+  /* ---------- Lock Screen (1:1 finger-following swipe to unlock) ---------- */
   const lock = $('#m-lockscreen');
   function unlock() {
-    if (lock) lock.classList.add('unlocked');
+    if (!lock) return;
+    lock.classList.remove('dragging');
+    lock.style.transform = '';
+    lock.style.opacity = '';
+    lock.classList.add('unlocked');
     if (window.innerWidth <= 768 && document.documentElement.requestFullscreen && !document.fullscreenElement) {
       try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
     }
   }
   if ($('#btn-unlock')) $('#btn-unlock').addEventListener('click', unlock);
-  if ($('#lock-flashlight')) $('#lock-flashlight').addEventListener('click', () => showToast('Flashlight On'));
+  if ($('#lock-flashlight')) $('#lock-flashlight').addEventListener('click', () => showToast('Flashlight On', 'Lock Screen', '🔦'));
   if ($('#lock-camera')) $('#lock-camera').addEventListener('click', () => { unlock(); openApp('camera'); });
   if (lock) {
-    let sy = 0;
-    lock.addEventListener('pointerdown', (e) => { sy = e.clientY; }, { passive: true });
-    lock.addEventListener('pointerup', (e) => { if (sy - e.clientY > 45) unlock(); }, { passive: true });
+    let sy = 0, dy = 0, swiping = false;
+    lock.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      sy = e.clientY; dy = 0; swiping = true;
+      lock.classList.add('dragging');
+    }, { passive: true });
+    lock.addEventListener('pointermove', (e) => {
+      if (!swiping) return;
+      dy = Math.min(0, e.clientY - sy);
+      lock.style.transform = `translate3d(0, ${dy}px, 0)`;
+      lock.style.opacity = String(Math.max(0.25, 1 + dy / 340));
+    }, { passive: true });
+    const endLock = () => {
+      if (!swiping) return;
+      swiping = false;
+      lock.classList.remove('dragging');
+      if (dy < -85) unlock();
+      else { lock.style.transform = ''; lock.style.opacity = ''; }
+    };
+    lock.addEventListener('pointerup', endLock, { passive: true });
+    lock.addEventListener('pointercancel', endLock, { passive: true });
   }
 
   /* ---------- Workable Dynamic Island (Music + Live Timer) ---------- */
@@ -161,13 +183,26 @@
   renderTrack();
 
   if (di) {
+    let diSx = 0, diSy = 0, diSwiped = false;
+    di.addEventListener('pointerdown', (e) => {
+      diSx = e.clientX; diSy = e.clientY; diSwiped = false;
+    }, { passive: true });
+    di.addEventListener('pointermove', (e) => {
+      if (!di.classList.contains('notif-mode')) return;
+      const dx = e.clientX - diSx, dy = e.clientY - diSy;
+      if (Math.abs(dx) > 55 || dy < -30) {
+        diSwiped = true;
+        di.classList.remove('expanded', 'notif-mode');
+        clearTimeout(notifTimer);
+      }
+    }, { passive: true });
     di.addEventListener('click', (e) => {
-      if (e.target.closest('button, input')) return;
+      if (diSwiped || e.target.closest('button, input')) return;
       di.classList.toggle('expanded');
     });
     document.addEventListener('pointerdown', (e) => {
       if (di.classList.contains('expanded') && !di.contains(e.target)) {
-        di.classList.remove('expanded');
+        di.classList.remove('expanded', 'notif-mode');
       }
     }, { passive: true });
   }
@@ -1033,7 +1068,7 @@
   if ($('#cc-calc-btn')) $('#cc-calc-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('calc'); });
   if ($('#cc-cam-btn')) $('#cc-cam-btn').addEventListener('click', () => { $('#m-cc').classList.add('hidden'); openApp('camera'); });
 
-  /* ---------- Full Notification Center ---------- */
+  /* ---------- Full Notification Center (with swipe-to-dismiss) ---------- */
   function renderNotifs() {
     const list = $('#m-notifs-list');
     if (!list) return;
@@ -1046,6 +1081,37 @@
         notifications.splice(idx, 1);
         renderNotifs();
       });
+
+      // Horizontal swipe to dismiss
+      let sx = 0, dx = 0, dragging = false;
+      card.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.m-notif-close')) return;
+        sx = e.clientX; dx = 0; dragging = true;
+        card.classList.add('swiping');
+      }, { passive: true });
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - sx;
+        if (Math.abs(dx) > 6) {
+          card.style.transform = `translate3d(${dx}px, 0, 0)`;
+          card.style.opacity = String(Math.max(0.15, 1 - Math.abs(dx) / 180));
+        }
+      }, { passive: true });
+      const endCard = () => {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('swiping');
+        if (Math.abs(dx) > 75) {
+          card.style.transform = `translate3d(${dx > 0 ? 360 : -360}px, 0, 0)`;
+          card.style.opacity = '0';
+          setTimeout(() => { notifications.splice(idx, 1); renderNotifs(); }, 180);
+        } else {
+          card.style.transform = ''; card.style.opacity = '';
+        }
+      };
+      card.addEventListener('pointerup', endCard, { passive: true });
+      card.addEventListener('pointercancel', endCard, { passive: true });
+
       list.appendChild(card);
     });
   }
@@ -1100,4 +1166,55 @@
     });
   }
   if ($('#nav-recents')) $('#nav-recents').addEventListener('click', openRecents);
+
+  /* ---------- Global Touch Gestures (Top Swipe Down -> Notifs/CC, Home Swipe Up -> Drawer) ---------- */
+  const frame = $('#phone-frame');
+  if (frame) {
+    let gSx = 0, gSy = 0, gActive = false, gZone = '';
+    frame.addEventListener('pointerdown', (e) => {
+      if (lock && !lock.classList.contains('unlocked')) return;
+      if (e.target.closest('.cc-vslider, .m-slider, .di-scrub, input, button')) return;
+      const r = frame.getBoundingClientRect();
+      const relX = e.clientX - r.left;
+      const relY = e.clientY - r.top;
+      gSx = e.clientX; gSy = e.clientY; gActive = true;
+      if (relY < 96) {
+        gZone = relX < r.width / 2 ? 'top-left' : 'top-right';
+      } else if (!$('#m-cc').classList.contains('hidden')) {
+        gZone = 'cc-open';
+      } else if (!$('#m-notifs').classList.contains('hidden')) {
+        gZone = 'notifs-open';
+      } else if (!$('#m-drawer').classList.contains('hidden')) {
+        gZone = 'drawer-open';
+      } else if ($('#m-app-sheet').classList.contains('hidden')) {
+        gZone = 'home';
+      } else {
+        gZone = '';
+      }
+    }, { passive: true });
+
+    frame.addEventListener('pointerup', (e) => {
+      if (!gActive || !gZone) { gActive = false; return; }
+      gActive = false;
+      const dy = e.clientY - gSy;
+      const dx = e.clientX - gSx;
+      if (Math.abs(dy) < 42 || Math.abs(dy) < Math.abs(dx)) return;
+
+      if (gZone === 'top-left' && dy > 45) {
+        renderNotifs();
+        $('#m-notifs').classList.remove('hidden');
+      } else if (gZone === 'top-right' && dy > 45) {
+        if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
+        $('#m-cc').classList.remove('hidden');
+      } else if (gZone === 'cc-open' && dy < -45) {
+        $('#m-cc').classList.add('hidden');
+      } else if (gZone === 'notifs-open' && dy < -45) {
+        $('#m-notifs').classList.add('hidden');
+      } else if (gZone === 'home' && dy < -55) {
+        $('#m-drawer').classList.remove('hidden');
+      } else if (gZone === 'drawer-open' && dy > 55) {
+        $('#m-drawer').classList.add('hidden');
+      }
+    }, { passive: true });
+  }
 })();

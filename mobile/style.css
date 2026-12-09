@@ -35,6 +35,7 @@ html, body {
   color: var(--fg);
   background: radial-gradient(circle at 20% 20%, #161b2e, #090b12 75%);
   overflow: hidden;
+  overscroll-behavior: none;
   user-select: none;
 }
 
@@ -86,12 +87,14 @@ html, body {
     inset 0 1.5px 1px rgba(255, 255, 255, 0.95);
 }
 
-/* ---------- Status Bar & Dynamic Island ---------- */
+/* ---------- Status Bar & Dynamic Island (Galaxy S25 punch-hole aligned) ---------- */
 .m-statusbar {
   position: absolute; top: 0; left: 0; right: 0; z-index: 40;
-  height: 48px; padding: 10px 18px 0;
+  height: max(42px, calc(env(safe-area-inset-top, 0px) + 32px));
+  padding: max(6px, env(safe-area-inset-top, 6px)) 16px 0;
   display: flex; align-items: center; justify-content: space-between;
   font-size: 13px; font-weight: 600;
+  touch-action: none;
 }
 
 .m-status-left, .m-status-right {
@@ -105,14 +108,15 @@ html, body {
 .m-status-left:active, .m-status-right:active { transform: scale(0.92); background: rgba(255,255,255,0.12); }
 
 .dynamic-island {
-  position: absolute; top: 10px; left: 50%;
+  position: absolute; top: max(6px, env(safe-area-inset-top, 6px)); left: 50%;
   transform: translateX(-50%);
-  width: 118px; height: 32px;
-  border-radius: 22px;
+  width: 108px; height: 28px;
+  border-radius: 999px;
   background: #000000;
   border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
   color: #ffffff; cursor: pointer; overflow: hidden;
+  touch-action: none;
   z-index: 60;
   transition:
     width 0.46s cubic-bezier(0.28, 1.22, 0.42, 1),
@@ -129,9 +133,9 @@ html, body {
 .dynamic-island.expanded {
   width: calc(100% - 20px); height: 186px;
   border-radius: 36px;
-  background: rgba(12, 14, 20, 0.80);
-  backdrop-filter: blur(28px) saturate(190%);
-  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  background: rgba(12, 14, 20, 0.84);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
   border-color: rgba(255, 255, 255, 0.18);
   box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
@@ -148,7 +152,7 @@ html, body {
 
 .di-compact {
   position: absolute; inset: 0;
-  height: 32px; padding: 0 10px; gap: 6px;
+  height: 28px; padding: 0 9px; gap: 6px;
   display: flex; align-items: center; justify-content: space-between;
   opacity: 1; transform: scale(1);
   transition: opacity 0.18s ease, transform 0.25s ease;
@@ -382,8 +386,11 @@ html, body {
   padding: 64px 20px 34px;
   display: flex; flex-direction: column; align-items: center;
   backdrop-filter: blur(8px);
-  transition: transform 0.45s var(--ease-out), opacity 0.35s ease;
+  touch-action: none;
+  transition: transform 0.42s cubic-bezier(0.22, 0.88, 0.32, 1), opacity 0.32s ease;
+  will-change: transform, opacity;
 }
+.m-lockscreen.dragging { transition: none; }
 .m-lockscreen.unlocked { transform: translateY(-100%); opacity: 0; pointer-events: none; }
 .m-lock-pill {
   padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
@@ -415,28 +422,28 @@ html, body {
 /* ---------- Home Screen ---------- */
 .m-home {
   position: relative; z-index: 10; height: 100%;
-  padding: 58px 16px 38px;
-  display: flex; flex-direction: column; gap: 12px;
+  padding: max(54px, calc(env(safe-area-inset-top, 0px) + 42px)) 16px 38px;
+  display: flex; flex-direction: column; gap: 14px;
 }
-.m-widget-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.m-rem-widget, .m-cal-widget { padding: 11px 12px; border-radius: 22px; }
-.mr-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; font-weight: 700; margin-bottom: 6px; }
-.mr-head strong { font-size: 17px; }
-.mr-list { display: flex; flex-direction: column; gap: 5px; }
+.m-widget-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.m-rem-widget, .m-cal-widget { padding: 13px 14px; border-radius: 24px; min-height: 136px; }
+.mr-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12.5px; font-weight: 700; margin-bottom: 8px; }
+.mr-head strong { font-size: 20px; }
+.mr-list { display: flex; flex-direction: column; gap: 6px; }
 .mr-item {
-  display: flex; align-items: center; gap: 6px; font-size: 11px;
+  display: flex; align-items: center; gap: 7px; font-size: 12px;
   background: transparent; border: none; color: var(--fg); padding: 0; cursor: pointer; text-align: left; font-family: inherit;
 }
 .mr-item i {
-  width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.55); flex: 0 0 auto;
+  width: 13px; height: 13px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.55); flex: 0 0 auto;
 }
 .mr-item.done { opacity: 0.48; text-decoration: line-through; }
 .mr-item.done i { background: var(--accent); border-color: var(--accent); }
-.mc-day { font-size: 10px; font-weight: 700; color: #ff453a; letter-spacing: 0.04em; }
-.mc-num { font-size: 28px; font-weight: 700; line-height: 1.08; margin: 1px 0 4px; }
-.mc-sub { font-size: 10.5px; opacity: 0.78; margin-bottom: 4px; }
+.mc-day { font-size: 11px; font-weight: 700; color: #ff453a; letter-spacing: 0.04em; }
+.mc-num { font-size: 34px; font-weight: 700; line-height: 1.08; margin: 2px 0 5px; }
+.mc-sub { font-size: 11.5px; opacity: 0.78; margin-bottom: 6px; }
 .mc-pill {
-  font-size: 10.5px; padding: 4px 7px; border-radius: 8px;
+  font-size: 11.5px; padding: 5px 8px; border-radius: 9px;
   background: rgba(255, 255, 255, 0.14); border-left: 2.5px solid #fff;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
@@ -457,7 +464,7 @@ html, body {
 
 /* Clear / Dark / Default / Tinted App Icons */
 .m-app-glyph {
-  width: clamp(52px, 15.5vw, 64px); height: clamp(52px, 15.5vw, 64px); border-radius: 18px;
+  width: clamp(60px, 17.5vw, 70px); height: clamp(60px, 17.5vw, 70px); border-radius: 19px;
   display: grid; place-items: center;
   background: linear-gradient(
     145deg,
@@ -476,9 +483,9 @@ html, body {
   transition: transform 0.36s var(--spring), background 0.2s ease, border-color 0.2s ease;
 }
 .m-app-icon:hover .m-app-glyph { transform: scale(1.07) translateY(-2px); }
-.m-app-glyph svg { width: clamp(34px, 10vw, 44px); height: clamp(34px, 10vw, 44px); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.22)); }
+.m-app-glyph svg { width: clamp(38px, 11vw, 46px); height: clamp(38px, 11vw, 46px); filter: drop-shadow(0 1px 2px rgba(0,0,0,0.22)); }
 .m-dock-app {
-  width: clamp(52px, 15.5vw, 64px); height: clamp(52px, 15.5vw, 64px); border-radius: 18px;
+  width: clamp(60px, 17.5vw, 68px); height: clamp(60px, 17.5vw, 68px); border-radius: 19px;
   border: 1px solid rgba(255, 255, 255, 0.36);
   background: linear-gradient(
     145deg,
@@ -494,7 +501,7 @@ html, body {
     inset 0 -1px 1px rgba(255, 255, 255, 0.20);
   transition: transform 0.38s var(--spring), background 0.25s ease, color 0.25s ease;
 }
-.m-dock-app svg { width: clamp(28px, 8.5vw, 36px); height: clamp(28px, 8.5vw, 36px); }
+.m-dock-app svg { width: clamp(34px, 10vw, 40px); height: clamp(34px, 10vw, 40px); }
 .m-dock-app:hover { transform: scale(1.10) translateY(-3px); }
 
 [data-icon-style="dark"] .m-app-glyph,
@@ -725,7 +732,7 @@ html, body {
   transition: transform 0.35s var(--spring);
 }
 .m-app-icon:active { transform: scale(0.88); }
-.m-app-name { font-size: 11px; font-weight: 500; text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
+.m-app-name { font-size: 12px; font-weight: 500; text-shadow: 0 1px 4px rgba(0,0,0,0.35); }
 
 /* Playground Cards */
 .m-playground-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
@@ -988,7 +995,13 @@ html, body {
 .m-notifs-date { font-size: 12px; font-weight: 600; opacity: 0.68; }
 .m-notifs-title { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
 .m-notifs-list { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-bottom: 12px; }
-.m-notif-preview { position: relative; padding: 13px 34px 13px 14px; border-radius: 20px; }
+.m-notif-preview {
+  position: relative; padding: 13px 34px 13px 14px; border-radius: 20px;
+  touch-action: pan-y;
+  transition: transform 0.3s var(--spring), opacity 0.22s ease;
+  will-change: transform, opacity;
+}
+.m-notif-preview.swiping { transition: none; }
 .m-notif-close {
   position: absolute; top: 10px; right: 10px; width: 22px; height: 22px;
   border-radius: 50%; border: none; background: rgba(255,255,255,0.14); color: var(--fg);
