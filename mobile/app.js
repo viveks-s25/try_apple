@@ -2,22 +2,22 @@
   'use strict';
 
   const APPS = [
-    { id: 'photos', name: 'Photos', color: '#ff375f', svg: '<svg viewBox="0 0 24 24" fill="currentColor" opacity=".92"><ellipse cx="12" cy="6.2" rx="2.2" ry="3.6" fill="#ff3b30"/><ellipse cx="12" cy="17.8" rx="2.2" ry="3.6" fill="#5ac8fa"/><ellipse cx="6.2" cy="12" rx="3.6" ry="2.2" fill="#ffcc00"/><ellipse cx="17.8" cy="12" rx="3.6" ry="2.2" fill="#30d158"/><ellipse cx="7.9" cy="7.9" rx="2.2" ry="3.5" transform="rotate(-45 7.9 7.9)" fill="#ff9500"/><ellipse cx="16.1" cy="16.1" rx="2.2" ry="3.5" transform="rotate(-45 16.1 16.1)" fill="#0a84ff"/><ellipse cx="16.1" cy="7.9" rx="2.2" ry="3.5" transform="rotate(45 16.1 7.9)" fill="#af52de"/><ellipse cx="7.9" cy="16.1" rx="2.2" ry="3.5" transform="rotate(45 7.9 16.1)" fill="#ff2d55"/></svg>' },
-    { id: 'camera', color: '#636366', name: 'Camera', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l1.8-2.2h6.4L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="14" r="3.8"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/><circle cx="17.8" cy="10.4" r="0.8" fill="currentColor" stroke="none"/></svg>' },
-    { id: 'music', name: 'Music', color: '#ff2d55', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6.8l10-2.3v10.7h-1.8V7.2l-6.4 1.5v8.8H9z"/><circle cx="7.2" cy="17.5" r="2.6"/><circle cx="17.2" cy="15.2" r="2.6"/></svg>' },
-    { id: 'maps', name: 'Maps', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="4" fill="currentColor" fill-opacity=".15"/><path d="M3 14l6-4 5 3 7-5"/><circle cx="12" cy="10.5" r="2.5" fill="currentColor"/></svg>' },
-    { id: 'notes', name: 'Notes', color: '#ffcc00', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3.5"/><path d="M4 8h16" fill="currentColor"/><path d="M8 12h8M8 15.5h6"/></svg>' },
-    { id: 'clock', name: 'Clock', color: '#1c1c1e', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.8 2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/></svg>' },
-    { id: 'calc', name: 'Calculator', color: '#ff9500', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="3.5"/><rect x="8" y="6" width="8" height="3" rx="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12.5" r="1" fill="currentColor"/><circle cx="12" cy="12.5" r="1" fill="currentColor"/><circle cx="15.5" cy="12.5" r="1" fill="currentColor"/><circle cx="8.5" cy="16.5" r="1" fill="currentColor"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/><rect x="14.5" y="15.5" width="2" height="2" rx=".5" fill="currentColor"/></svg>' },
-    { id: 'files', name: 'Files', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.8l2 2h7.2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/></svg>' }
+    { id: 'photos', name: 'Photos', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><g opacity=".92"><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" fill="#ff3b30"/><ellipse cx="16.1" cy="7.9" rx="2.3" ry="3.8" transform="rotate(45 16.1 7.9)" fill="#ff9500"/><ellipse cx="17.8" cy="12" rx="3.8" ry="2.3" fill="#ffcc00"/><ellipse cx="16.1" cy="16.1" rx="2.3" ry="3.8" transform="rotate(-45 16.1 16.1)" fill="#30d158"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" fill="#32ade6"/><ellipse cx="7.9" cy="16.1" rx="2.3" ry="3.8" transform="rotate(45 7.9 16.1)" fill="#007aff"/><ellipse cx="6.2" cy="12" rx="3.8" ry="2.3" fill="#5856d6"/><ellipse cx="7.9" cy="7.9" rx="2.3" ry="3.8" transform="rotate(-45 7.9 7.9)" fill="#ff2d55"/></g></svg>' },
+    { id: 'camera', name: 'Camera', color: 'linear-gradient(180deg,#e5e5ea,#8e8e93)', svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M4.2 8.2h3l1.6-2.2h6.4l1.6 2.2h3a1.8 1.8 0 0 1 1.8 1.8v7.8a1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8V10a1.8 1.8 0 0 1 1.8-1.8z" fill="#2c2c2e"/><circle cx="12" cy="13.8" r="3.9" stroke="#d1d1d6" stroke-width="1.3" fill="#1c1c1e"/><circle cx="12" cy="13.8" r="1.7" fill="#3a3a3c"/><circle cx="17.6" cy="10.4" r="0.8" fill="#ffcc00"/></svg>' },
+    { id: 'music', name: 'Music', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><defs><linearGradient id="musG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff5e7e"/><stop offset="100%" stop-color="#fa233b"/></linearGradient></defs><path d="M9.5 17.5V6.6l9.8-2.2v10.6h-2V7.2l-5.8 1.3v9H9.5z" fill="url(#musG)"/><circle cx="7.5" cy="17.5" r="2.6" fill="url(#musG)"/><circle cx="17.3" cy="15" r="2.6" fill="url(#musG)"/></svg>' },
+    { id: 'maps', name: 'Maps', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3.5" width="18" height="17" rx="4" fill="#d8f3dc"/><path d="M3 15.5l6.5-4.5 5 3.5L21 9" stroke="#ffd60a" stroke-width="3.2" stroke-linecap="round"/><path d="M9 3.5v17" stroke="#0a84ff" stroke-width="2.6"/><circle cx="14.5" cy="11" r="3.4" fill="#007aff" stroke="#fff" stroke-width="1.5"/></svg>' },
+    { id: 'notes', name: 'Notes', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="3.2" fill="#fff" stroke="#d1d1d6" stroke-width="1"/><path d="M3.5 6.7a3.2 3.2 0 0 1 3.2-3.2h10.6a3.2 3.2 0 0 1 3.2 3.2V8.5h-17V6.7z" fill="#ffcc00"/><path d="M6.2 12h11.6M6.2 15.2h11.6M6.2 18.2h8.2" stroke="#c7c7cc" stroke-width="1.3" stroke-linecap="round"/></svg>' },
+    { id: 'clock', name: 'Clock', color: '#1c1c1e', svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.6" fill="#ffffff"/><path d="M12 6.2V12l3.8 2.2" stroke="#1c1c1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12l-1.8 4.4" stroke="#ff9500" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.1" fill="#1c1c1e"/></svg>' },
+    { id: 'calc', name: 'Calculator', color: 'linear-gradient(180deg,#e5e5ea,#c7c7cc)', svg: '<svg viewBox="0 0 24 24"><rect x="5.2" y="3" width="13.6" height="18" rx="3" fill="#2c2c2e"/><rect x="7" y="4.8" width="10" height="3.2" rx="1" fill="#8e8e93"/><circle cx="8.4" cy="10.8" r="1.15" fill="#fff"/><circle cx="12" cy="10.8" r="1.15" fill="#fff"/><circle cx="15.6" cy="10.8" r="1.15" fill="#ff9f0a"/><circle cx="8.4" cy="14.1" r="1.15" fill="#fff"/><circle cx="12" cy="14.1" r="1.15" fill="#fff"/><circle cx="15.6" cy="14.1" r="1.15" fill="#ff9f0a"/><circle cx="8.4" cy="17.4" r="1.15" fill="#fff"/><circle cx="12" cy="17.4" r="1.15" fill="#fff"/><rect x="14.4" y="16.2" width="2.4" height="2.4" rx="1.1" fill="#ff9f0a"/></svg>' },
+    { id: 'files', name: 'Files', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><defs><linearGradient id="filG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5ac8fa"/><stop offset="100%" stop-color="#007aff"/></linearGradient></defs><path d="M3 6.8A2.3 2.3 0 0 1 5.3 4.5h3.7l2 2h7.7A2.3 2.3 0 0 1 21 8.8v8.4a2.3 2.3 0 0 1-2.3 2.3H5.3A2.3 2.3 0 0 1 3 17.2V6.8z" fill="url(#filG)"/><path d="M3 9.2h18" stroke="rgba(255,255,255,0.45)" stroke-width="1"/></svg>' }
   ];
 
   const ALL_APPS = [
     ...APPS,
-    { id: 'phone', name: 'Phone', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>' },
-    { id: 'safari', name: 'Safari', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5" stroke-linecap="round"/><polygon points="15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6" fill="currentColor" stroke="none"/></svg>' },
-    { id: 'messages', name: 'Messages', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5C6.8 3.5 2.5 7 2.5 11.4c0 2.4 1.2 4.5 3.2 6l-1.3 3.4 3.8-1.5c1.2.4 2.5.6 3.8.6 5.2 0 9.5-3.6 9.5-8.5S17.2 3.5 12 3.5z"/></svg>' },
-    { id: 'settings', name: 'Settings', color: '#8e8e93', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' }
+    { id: 'phone', name: 'Phone', color: 'linear-gradient(180deg,#5cf076,#24c44d)', svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>' },
+    { id: 'safari', name: 'Safari', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#007aff"/><path d="M12 3.2v1.6M12 19.2v1.6M3.2 12h1.6M19.2 12h1.6M5.8 5.8l1.1 1.1M17.1 17.1l1.1 1.1M18.2 5.8l-1.1 1.1M6.9 17.1l-1.1 1.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><polygon points="16.4 7.6 13.5 13.5 10.5 10.5" fill="#ff3b30"/><polygon points="7.6 16.4 10.5 10.5 13.5 13.5" fill="#ffffff"/></svg>' },
+    { id: 'messages', name: 'Messages', color: 'linear-gradient(180deg,#5cf076,#24c44d)', svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3.5C6.8 3.5 2.5 7 2.5 11.4c0 2.4 1.2 4.5 3.2 6l-1.3 3.4 3.8-1.5c1.2.4 2.5.6 3.8.6 5.2 0 9.5-3.6 9.5-8.5S17.2 3.5 12 3.5z"/></svg>' },
+    { id: 'settings', name: 'Settings', color: 'linear-gradient(180deg,#d1d1d6,#8e8e93)', svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.2" stroke="#2c2c2e" stroke-width="2.1" stroke-dasharray="2.4 1.6"/><circle cx="12" cy="12" r="5.5" stroke="#3a3a3c" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" fill="#2c2c2e"/><path d="M12 6.5v3M12 14.5v3M6.5 12h3M14.5 12h3" stroke="#2c2c2e" stroke-width="1.5" stroke-linecap="round"/></svg>' }
   ];
 
   const recents = ['Settings', 'Photos', 'Music'];
@@ -139,19 +139,55 @@
   const fidPill = $('#m-faceid-pill');
   const fidTxt = $('#m-faceid-txt');
   let faceVerified = false;
+  let faceAnimRunning = false;
+  let faceLottieInst = null;
 
-  function runFaceId(andUnlock) {
-    if (!fidPill) return;
-    if (faceVerified) { if (andUnlock) unlock(); return; }
-    fidPill.classList.add('scanning');
-    if (fidTxt) fidTxt.textContent = 'Scanning…';
-    setTimeout(() => {
-      faceVerified = true;
+  function finishFaceId(andUnlock) {
+    const diEl = $('#dynamic-island');
+    const diLot = $('#di-lottie');
+    faceVerified = true;
+    faceAnimRunning = false;
+    if (diEl) diEl.classList.remove('faceid-anim');
+    if (diLot) { diLot.classList.add('hidden'); diLot.innerHTML = ''; }
+    if (faceLottieInst) { try { faceLottieInst.destroy(); } catch (e) {} faceLottieInst = null; }
+    if (fidPill) {
       fidPill.classList.remove('scanning');
       fidPill.classList.add('verified');
-      if (fidTxt) fidTxt.textContent = 'Unlocked · Swipe up';
-      if (andUnlock) setTimeout(unlock, 220);
-    }, 480);
+    }
+    if (fidTxt) fidTxt.textContent = 'Unlocked · Swipe up';
+    if (andUnlock) setTimeout(unlock, 180);
+  }
+
+  function runFaceId(andUnlock) {
+    if (faceVerified) { if (andUnlock) unlock(); return; }
+    if (faceAnimRunning) return;
+    faceAnimRunning = true;
+    if (fidPill) fidPill.classList.add('scanning');
+    if (fidTxt) fidTxt.textContent = 'Scanning…';
+
+    const diEl = $('#dynamic-island');
+    const diLot = $('#di-lottie');
+    if (diEl && diLot && window.lottie) {
+      diEl.classList.remove('expanded', 'notif-mode');
+      diEl.classList.add('faceid-anim');
+      diLot.classList.remove('hidden');
+      diLot.innerHTML = '';
+      faceLottieInst = window.lottie.loadAnimation({
+        container: diLot,
+        renderer: 'svg',
+        loop: false,
+        autoplay: true,
+        path: './face-unlock.json'
+      });
+      faceLottieInst.setSpeed(1.55);
+      const fallback = setTimeout(() => finishFaceId(andUnlock), 2100);
+      faceLottieInst.addEventListener('complete', () => {
+        clearTimeout(fallback);
+        setTimeout(() => finishFaceId(andUnlock), 220);
+      });
+    } else {
+      setTimeout(() => finishFaceId(andUnlock), 520);
+    }
   }
   if (fidPill) fidPill.addEventListener('click', () => runFaceId(false));
 
