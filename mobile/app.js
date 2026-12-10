@@ -172,13 +172,18 @@
       diEl.classList.add('faceid-anim');
       diLot.classList.remove('hidden');
       diLot.innerHTML = '';
-      faceLottieInst = window.lottie.loadAnimation({
+      const lottieCfg = {
         container: diLot,
         renderer: 'svg',
         loop: false,
-        autoplay: true,
-        path: './face-unlock.json'
-      });
+        autoplay: true
+      };
+      if (window.FACE_UNLOCK_JSON) {
+        lottieCfg.animationData = JSON.parse(JSON.stringify(window.FACE_UNLOCK_JSON));
+      } else {
+        lottieCfg.path = './face-unlock.json';
+      }
+      faceLottieInst = window.lottie.loadAnimation(lottieCfg);
       faceLottieInst.setSpeed(1.55);
       const fallback = setTimeout(() => finishFaceId(andUnlock), 2100);
       faceLottieInst.addEventListener('complete', () => {
