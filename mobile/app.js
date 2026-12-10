@@ -141,12 +141,6 @@
   let faceVerified = false;
   let faceAnimRunning = false;
   let faceLottieInst = null;
-  let faceAnimData = null;
-
-  fetch('./face-unlock.json')
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => { if (d) faceAnimData = d; })
-    .catch(() => {});
 
   function finishFaceId(andUnlock) {
     const diEl = $('#dynamic-island');
@@ -164,11 +158,6 @@
     if (andUnlock) setTimeout(unlock, 180);
   }
 
-  function renderFallbackFaceSvg(diLot, andUnlock) {
-    diLot.innerHTML = '<svg class="fid-fallback-svg" viewBox="0 0 120 120" fill="none"><circle class="fid-fb-ring" cx="60" cy="60" r="44" stroke="#a6f897" stroke-width="5" stroke-opacity="0.28"/><circle class="fid-fb-ring" cx="60" cy="60" r="34" stroke="#a6f897" stroke-width="4.5"/><path class="fid-fb-tick" d="M44 61l11 11 22-24" stroke="#a6f897" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    setTimeout(() => finishFaceId(andUnlock), 1250);
-  }
-
   function runFaceId(andUnlock) {
     if (faceVerified) { if (andUnlock) unlock(); return; }
     if (faceAnimRunning) return;
@@ -178,52 +167,24 @@
 
     const diEl = $('#dynamic-island');
     const diLot = $('#di-lottie');
-    if (diEl && diLot) {
+    if (diEl && diLot && window.lottie) {
       diEl.classList.remove('expanded', 'notif-mode');
       diEl.classList.add('faceid-anim');
       diLot.classList.remove('hidden');
       diLot.innerHTML = '';
-
-      if (window.lottie && faceAnimData) {
-        faceLottieInst = window.lottie.loadAnimation({
-          container: diLot,
-          renderer: 'svg',
-          loop: false,
-          autoplay: true,
-          initialSegment: [15, 132],
-          animationData: JSON.parse(JSON.stringify(faceAnimData))
-        });
-        faceLottieInst.setSpeed(1.35);
-        const fallback = setTimeout(() => finishFaceId(andUnlock), 1900);
-        faceLottieInst.addEventListener('complete', () => {
-          clearTimeout(fallback);
-          setTimeout(() => finishFaceId(andUnlock), 220);
-        });
-      } else if (window.lottie) {
-        fetch('./face-unlock.json')
-          .then((r) => (r.ok ? r.json() : null))
-          .then((d) => {
-            if (!d || !faceAnimRunning) { renderFallbackFaceSvg(diLot, andUnlock); return; }
-            faceAnimData = d;
-            faceLottieInst = window.lottie.loadAnimation({
-              container: diLot,
-              renderer: 'svg',
-              loop: false,
-              autoplay: true,
-              initialSegment: [15, 132],
-              animationData: JSON.parse(JSON.stringify(d))
-            });
-            faceLottieInst.setSpeed(1.35);
-            const fallback = setTimeout(() => finishFaceId(andUnlock), 1900);
-            faceLottieInst.addEventListener('complete', () => {
-              clearTimeout(fallback);
-              setTimeout(() => finishFaceId(andUnlock), 220);
-            });
-          })
-          .catch(() => renderFallbackFaceSvg(diLot, andUnlock));
-      } else {
-        renderFallbackFaceSvg(diLot, andUnlock);
-      }
+      faceLottieInst = window.lottie.loadAnimation({
+        container: diLot,
+        renderer: 'svg',
+        loop: false,
+        autoplay: true,
+        path: './face-unlock.json'
+      });
+      faceLottieInst.setSpeed(1.55);
+      const fallback = setTimeout(() => finishFaceId(andUnlock), 2100);
+      faceLottieInst.addEventListener('complete', () => {
+        clearTimeout(fallback);
+        setTimeout(() => finishFaceId(andUnlock), 220);
+      });
     } else {
       setTimeout(() => finishFaceId(andUnlock), 520);
     }
