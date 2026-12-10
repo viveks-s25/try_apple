@@ -2,22 +2,22 @@
   'use strict';
 
   const APPS = [
-    { id: 'photos', name: 'Photos', color: '#ff375f', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="7" r="3"/><circle cx="17" cy="12" r="3"/><circle cx="12" cy="17" r="3"/><circle cx="7" cy="12" r="3"/></svg>' },
-    { id: 'camera', name: 'Camera', color: '#636366', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h3l2-2h6l2 2h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg>' },
-    { id: 'music', name: 'Music', color: '#ff2d55', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17V6l10-2v11"/><circle cx="7" cy="17" r="2.5"/><circle cx="17" cy="15" r="2.5"/></svg>' },
-    { id: 'maps', name: 'Maps', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>' },
-    { id: 'notes', name: 'Notes', color: '#ffcc00', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>' },
-    { id: 'clock', name: 'Clock', color: '#1c1c1e', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>' },
-    { id: 'calc', name: 'Calculator', color: '#ff9500', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 12h2M12 12h4M8 16h2M12 16h4"/></svg>' },
-    { id: 'files', name: 'Files', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>' }
+    { id: 'photos', name: 'Photos', color: '#ff375f', svg: '<svg viewBox="0 0 24 24" fill="currentColor" opacity=".92"><ellipse cx="12" cy="6.2" rx="2.2" ry="3.6" fill="#ff3b30"/><ellipse cx="12" cy="17.8" rx="2.2" ry="3.6" fill="#5ac8fa"/><ellipse cx="6.2" cy="12" rx="3.6" ry="2.2" fill="#ffcc00"/><ellipse cx="17.8" cy="12" rx="3.6" ry="2.2" fill="#30d158"/><ellipse cx="7.9" cy="7.9" rx="2.2" ry="3.5" transform="rotate(-45 7.9 7.9)" fill="#ff9500"/><ellipse cx="16.1" cy="16.1" rx="2.2" ry="3.5" transform="rotate(-45 16.1 16.1)" fill="#0a84ff"/><ellipse cx="16.1" cy="7.9" rx="2.2" ry="3.5" transform="rotate(45 16.1 7.9)" fill="#af52de"/><ellipse cx="7.9" cy="16.1" rx="2.2" ry="3.5" transform="rotate(45 7.9 16.1)" fill="#ff2d55"/></svg>' },
+    { id: 'camera', color: '#636366', name: 'Camera', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 8h3l1.8-2.2h6.4L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" fill="currentColor" fill-opacity=".18"/><circle cx="12" cy="14" r="3.8"/><circle cx="12" cy="14" r="1.6" fill="currentColor"/><circle cx="17.8" cy="10.4" r="0.8" fill="currentColor" stroke="none"/></svg>' },
+    { id: 'music', name: 'Music', color: '#ff2d55', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5V6.8l10-2.3v10.7h-1.8V7.2l-6.4 1.5v8.8H9z"/><circle cx="7.2" cy="17.5" r="2.6"/><circle cx="17.2" cy="15.2" r="2.6"/></svg>' },
+    { id: 'maps', name: 'Maps', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="4" fill="currentColor" fill-opacity=".15"/><path d="M3 14l6-4 5 3 7-5"/><circle cx="12" cy="10.5" r="2.5" fill="currentColor"/></svg>' },
+    { id: 'notes', name: 'Notes', color: '#ffcc00', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3.5"/><path d="M4 8h16" fill="currentColor"/><path d="M8 12h8M8 15.5h6"/></svg>' },
+    { id: 'clock', name: 'Clock', color: '#1c1c1e', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M12 6.5V12l3.8 2.2" stroke-linecap="round"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/></svg>' },
+    { id: 'calc', name: 'Calculator', color: '#ff9500', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="3" width="14" height="18" rx="3.5"/><rect x="8" y="6" width="8" height="3" rx="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="12.5" r="1" fill="currentColor"/><circle cx="12" cy="12.5" r="1" fill="currentColor"/><circle cx="15.5" cy="12.5" r="1" fill="currentColor"/><circle cx="8.5" cy="16.5" r="1" fill="currentColor"/><circle cx="12" cy="16.5" r="1" fill="currentColor"/><rect x="14.5" y="15.5" width="2" height="2" rx=".5" fill="currentColor"/></svg>' },
+    { id: 'files', name: 'Files', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h3.8l2 2h7.2A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/></svg>' }
   ];
 
   const ALL_APPS = [
     ...APPS,
     { id: 'phone', name: 'Phone', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>' },
-    { id: 'safari', name: 'Safari', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="10 10 16 8 14 14 8 16 10 10" fill="currentColor"/></svg>' },
-    { id: 'messages', name: 'Messages', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.8 2 11.5c0 2.5 1.3 4.8 3.4 6.4L4 21l4.1-1.6c1.2.4 2.5.6 3.9.6 5.5 0 10-3.8 10-8.5S17.5 3 12 3z"/></svg>' },
-    { id: 'settings', name: 'Settings', color: '#8e8e93', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>' }
+    { id: 'safari', name: 'Safari', color: '#0a84ff', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><path d="M12 3.5v1.5M12 19v1.5M3.5 12H5M19 12h1.5" stroke-linecap="round"/><polygon points="15.8 8.2 13.4 13.4 8.2 15.8 10.6 10.6" fill="currentColor" stroke="none"/></svg>' },
+    { id: 'messages', name: 'Messages', color: '#30d158', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5C6.8 3.5 2.5 7 2.5 11.4c0 2.4 1.2 4.5 3.2 6l-1.3 3.4 3.8-1.5c1.2.4 2.5.6 3.8.6 5.2 0 9.5-3.6 9.5-8.5S17.2 3.5 12 3.5z"/></svg>' },
+    { id: 'settings', name: 'Settings', color: '#8e8e93', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>' }
   ];
 
   const recents = ['Settings', 'Photos', 'Music'];
@@ -134,8 +134,27 @@
   updateClock();
   setInterval(updateClock, 15000);
 
-  /* ---------- Lock Screen (1:1 finger-following swipe to unlock) ---------- */
+  /* ---------- Lock Screen (Face ID Scan + 1:1 finger-following swipe to unlock) ---------- */
   const lock = $('#m-lockscreen');
+  const fidPill = $('#m-faceid-pill');
+  const fidTxt = $('#m-faceid-txt');
+  let faceVerified = false;
+
+  function runFaceId(andUnlock) {
+    if (!fidPill) return;
+    if (faceVerified) { if (andUnlock) unlock(); return; }
+    fidPill.classList.add('scanning');
+    if (fidTxt) fidTxt.textContent = 'Scanning…';
+    setTimeout(() => {
+      faceVerified = true;
+      fidPill.classList.remove('scanning');
+      fidPill.classList.add('verified');
+      if (fidTxt) fidTxt.textContent = 'Unlocked · Swipe up';
+      if (andUnlock) setTimeout(unlock, 220);
+    }, 480);
+  }
+  if (fidPill) fidPill.addEventListener('click', () => runFaceId(false));
+
   function unlock() {
     if (!lock) return;
     lock.classList.remove('dragging');
@@ -146,13 +165,14 @@
       try { document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {}
     }
   }
-  if ($('#btn-unlock')) $('#btn-unlock').addEventListener('click', unlock);
+  if ($('#btn-unlock')) $('#btn-unlock').addEventListener('click', () => runFaceId(true));
   if ($('#lock-flashlight')) $('#lock-flashlight').addEventListener('click', () => showToast('Flashlight On', 'Lock Screen', '🔦'));
   if ($('#lock-camera')) $('#lock-camera').addEventListener('click', () => { unlock(); openApp('camera'); });
   if (lock) {
     let sy = 0, dy = 0, swiping = false;
     lock.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
+      if (!faceVerified) runFaceId(false);
       sy = e.clientY; dy = 0; swiping = true;
       lock.classList.add('dragging');
     }, { passive: true });
@@ -449,6 +469,25 @@
   $$('.m-slider').forEach(syncSlider);
   document.addEventListener('input', (e) => { if (e.target.matches('.m-slider')) syncSlider(e.target); });
 
+  let slidingEl = null;
+  document.addEventListener('pointerdown', (e) => {
+    if (e.target && e.target.matches && e.target.matches('.m-slider')) {
+      slidingEl = e.target; slidingEl.classList.add('sliding');
+    }
+  }, { passive: true });
+  document.addEventListener('touchstart', (e) => {
+    if (e.target && e.target.matches && e.target.matches('.m-slider')) {
+      slidingEl = e.target; slidingEl.classList.add('sliding');
+    }
+  }, { passive: true });
+  const endSlider = () => {
+    if (slidingEl) { slidingEl.classList.remove('sliding'); slidingEl = null; }
+  };
+  window.addEventListener('pointerup', endSlider, { passive: true });
+  window.addEventListener('pointercancel', endSlider, { passive: true });
+  window.addEventListener('touchend', endSlider, { passive: true });
+  window.addEventListener('touchcancel', endSlider, { passive: true });
+
   let activeSw = null, swInput = null, swStartX = 0, swChecked = false, swDragged = false;
   document.addEventListener('pointerdown', (e) => {
     const sw = e.target.closest ? e.target.closest('.m-switch') : null;
@@ -456,6 +495,7 @@
     const inp = sw.querySelector('input');
     if (!inp) return;
     activeSw = sw; swInput = inp; swStartX = e.clientX; swChecked = inp.checked; swDragged = false;
+    try { sw.setPointerCapture(e.pointerId); } catch (_) {}
     sw.classList.add('held');
   }, { passive: true });
   document.addEventListener('pointermove', (e) => {
@@ -512,12 +552,18 @@
       card2.className = 'm-glass-card m-playground-card';
       card2.innerHTML = `
         <div class="mp-label">Connectivity</div>
-        <div class="mp-row"><span>Airplane Mode</span><label class="m-switch"><input type="checkbox" id="set-air"><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Wi-Fi</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Bluetooth</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Personal Hotspot</span><label class="m-switch"><input type="checkbox"><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Airplane Mode</span><label class="m-switch"><input type="checkbox" id="set-air" ${connState.air ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Wi-Fi</span><label class="m-switch"><input type="checkbox" id="set-wifi" ${connState.wifi ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Cellular Data</span><label class="m-switch"><input type="checkbox" id="set-cell" ${connState.cell ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Bluetooth</span><label class="m-switch"><input type="checkbox" id="set-bt" ${connState.bt ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
+        <div class="mp-row"><span>Personal Hotspot</span><label class="m-switch"><input type="checkbox" id="set-hot" ${connState.hot ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
       `;
       body.appendChild(card2);
+      card2.querySelector('#set-air').addEventListener('change', (e) => setConnectivity('air', e.target.checked));
+      card2.querySelector('#set-wifi').addEventListener('change', (e) => setConnectivity('wifi', e.target.checked));
+      card2.querySelector('#set-cell').addEventListener('change', (e) => setConnectivity('cell', e.target.checked));
+      card2.querySelector('#set-bt').addEventListener('change', (e) => setConnectivity('bt', e.target.checked));
+      card2.querySelector('#set-hot').addEventListener('change', (e) => setConnectivity('hot', e.target.checked));
 
       const card3 = document.createElement('div');
       card3.className = 'm-glass-card m-playground-card';
@@ -597,8 +643,8 @@
       body.appendChild(toolbar);
 
       window._vosPhotos = window._vosPhotos || [
-        { id: 1, title: 'Tahoe Dusk', img: '../dark.jpg', fav: true },
-        { id: 2, title: 'Sierra Ridge', img: '../assets/wallpapers/mac_wallpaper.png', fav: false },
+        { id: 1, title: 'Tahoe Dusk', img: './dark.jpg', fav: true },
+        { id: 2, title: 'Sierra Ridge', img: './mac_wallpaper.png', fav: false },
         { id: 3, title: 'Pacific Sunset', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><defs><linearGradient id="p1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff6b6b"/><stop offset="55%" stop-color="#feca57"/><stop offset="100%" stop-color="#2c3e50"/></linearGradient></defs><rect width="200" height="200" fill="url(#p1)"/><circle cx="100" cy="95" r="28" fill="#fff6d6" opacity=".9"/><path d="M0 135 Q50 115 100 135 T200 135 L200 200 L0 200 Z" fill="#1a2538"/></svg>', fav: false },
         { id: 4, title: 'Northern Aurora', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#091224"/><path d="M0 90 Q60 30 120 80 T200 50 L200 130 Q140 160 80 110 T0 140 Z" fill="#00d2a0" opacity=".45"/><path d="M0 155 L70 115 L130 145 L200 105 L200 200 L0 200 Z" fill="#050914"/></svg>', fav: true },
         { id: 5, title: 'Desert Dunes', svg: '<svg viewBox="0 0 200 200" preserveAspectRatio="none"><rect width="200" height="200" fill="#f3a683"/><path d="M0 115 Q85 80 200 125 L200 200 L0 200 Z" fill="#e15f41"/><path d="M0 155 Q110 130 200 165 L200 200 L0 200 Z" fill="#c44569"/></svg>', fav: false },
@@ -674,7 +720,7 @@
       toolbar.querySelector('#ph-back').addEventListener('click', () => closeLayer($('#m-app-sheet')));
       toolbar.querySelector('#ph-share').addEventListener('click', () => showToast('Shared album link', 'Photos', '🖼️'));
       toolbar.querySelector('#ph-add').addEventListener('click', () => {
-        window._vosPhotos.unshift({ id: Date.now(), title: 'New Capture', img: '../dark.jpg', fav: false });
+        window._vosPhotos.unshift({ id: Date.now(), title: 'New Capture', img: './dark.jpg', fav: false });
         fillPhotos();
       });
       toolbar.querySelectorAll('#ph-view-pills .m-icon-pill').forEach(b => b.addEventListener('click', () => {
@@ -1166,39 +1212,18 @@
   $$('.m-dock-app').forEach(btn => btn.addEventListener('click', () => openApp(btn.dataset.app)));
   if ($('#m-app-back')) $('#m-app-back').addEventListener('click', () => closeLayer($('#m-app-sheet')));
 
-  /* ---------- iOS 26 Control Center & Status Bar Sync ---------- */
-  let ccAir = false, ccWifi = true;
-  function syncStatusIcons() {
-    if ($('#sb-airplane')) $('#sb-airplane').classList.toggle('hidden', !ccAir);
-    if ($('#sb-signal')) $('#sb-signal').classList.toggle('hidden', ccAir);
-    if ($('#sb-wifi')) $('#sb-wifi').classList.toggle('off', !ccWifi || ccAir);
-  }
+  /* ---------- iOS 26 Control Center & Interconnected Connectivity State ---------- */
+  const connState = { air: false, wifi: true, airdrop: true, cell: true, bt: true, hot: false, vpn: false };
 
-  if ($('#btn-open-cc')) $('#btn-open-cc').addEventListener('click', () => {
-    if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
-    openLayer($('#m-cc'));
-  });
-  if ($('#m-cc-close')) $('#m-cc-close').addEventListener('click', () => closeLayer($('#m-cc')));
-  if ($('#m-cc-backdrop')) $('#m-cc-backdrop').addEventListener('click', () => closeLayer($('#m-cc')));
-  if ($('#m-cc-power')) $('#m-cc-power').addEventListener('click', () => {
-    closeLayer($('#m-cc'));
-    if (lock) lock.classList.remove('unlocked');
-  });
+  function syncAllConnectivity() {
+    if ($('#sb-airplane')) $('#sb-airplane').classList.toggle('hidden', !connState.air);
+    if ($('#sb-signal')) $('#sb-signal').classList.toggle('hidden', connState.air || !connState.cell);
+    if ($('#sb-wifi')) $('#sb-wifi').classList.toggle('off', !connState.wifi);
 
-  if ($('#cc-air-btn')) $('#cc-air-btn').addEventListener('click', (e) => {
-    ccAir = !ccAir;
-    e.currentTarget.classList.toggle('active-orange', ccAir);
-    syncStatusIcons();
-  });
-  if ($('#cc-wifi-btn')) $('#cc-wifi-btn').addEventListener('click', (e) => {
-    ccWifi = !ccWifi;
-    e.currentTarget.classList.toggle('active-blue', ccWifi);
-    syncStatusIcons();
-  });
-  if ($('#cc-airdrop-btn')) $('#cc-airdrop-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-blue'));
+    if ($('#cc-air-btn')) $('#cc-air-btn').classList.toggle('active-orange', connState.air);
+    if ($('#cc-wifi-btn')) $('#cc-wifi-btn').classList.toggle('active-blue', connState.wifi);
+    if ($('#cc-airdrop-btn')) $('#cc-airdrop-btn').classList.toggle('active-blue', connState.airdrop);
 
-  const connState = { cell: true, bt: true, hot: false, vpn: false };
-  function syncConnQuad() {
     if ($('#cc-cell-ind')) $('#cc-cell-ind').classList.toggle('active-green', connState.cell);
     if ($('#cc-bt-ind')) $('#cc-bt-ind').classList.toggle('active-blue', connState.bt);
     if ($('#cc-hot-ind')) $('#cc-hot-ind').classList.toggle('active-green', connState.hot);
@@ -1209,13 +1234,68 @@
     if ($('#pop-ico-hot')) $('#pop-ico-hot').classList.toggle('active-green', connState.hot);
     if ($('#pop-ico-vpn')) $('#pop-ico-vpn').classList.toggle('active-blue', connState.vpn);
 
-    if ($('#pop-st-cell')) $('#pop-st-cell').textContent = connState.cell ? '5G · On' : 'Off';
+    if ($('#pop-st-cell')) $('#pop-st-cell').textContent = connState.cell ? '5G · On' : (connState.air ? 'Airplane Mode' : 'Off');
     if ($('#pop-st-bt')) $('#pop-st-bt').textContent = connState.bt ? 'On' : 'Off';
     if ($('#pop-st-hot')) $('#pop-st-hot').textContent = connState.hot ? 'Discoverable' : 'Off';
     if ($('#pop-st-vpn')) $('#pop-st-vpn').textContent = connState.vpn ? 'Connected' : 'Disconnected';
+
+    const ccLbl = document.querySelector('.cc-status-mini span');
+    if (ccLbl) ccLbl.textContent = connState.air ? 'Airplane Mode' : (connState.wifi ? 'Wi-Fi' : (connState.cell ? '5G' : 'No Service'));
+
+    // Sync Settings switches if Settings is currently open
+    if ($('#set-air')) $('#set-air').checked = connState.air;
+    if ($('#set-wifi')) $('#set-wifi').checked = connState.wifi;
+    if ($('#set-cell')) $('#set-cell').checked = connState.cell;
+    if ($('#set-bt')) $('#set-bt').checked = connState.bt;
+    if ($('#set-hot')) $('#set-hot').checked = connState.hot;
   }
+
+  function setConnectivity(key, nextVal) {
+    const val = nextVal !== undefined ? !!nextVal : !connState[key];
+    connState[key] = val;
+    if (key === 'air') {
+      if (val) {
+        connState.wifi = false;
+        connState.cell = false;
+        connState.hot = false;
+        connState.vpn = false;
+      } else {
+        connState.wifi = true;
+        connState.cell = true;
+      }
+    } else if (key === 'cell') {
+      if (!val) { connState.hot = false; connState.vpn = false; }
+      else { connState.air = false; }
+    } else if (key === 'hot') {
+      if (val) { connState.air = false; connState.cell = true; }
+    } else if (key === 'vpn' && val) {
+      if (!connState.wifi && !connState.cell) connState.wifi = true;
+      connState.air = false;
+    }
+    syncAllConnectivity();
+  }
+  syncAllConnectivity();
+
+  if ($('#btn-open-cc')) $('#btn-open-cc').addEventListener('click', () => {
+    if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
+    openLayer($('#m-cc'));
+  });
+  if ($('#m-cc-close')) $('#m-cc-close').addEventListener('click', () => closeLayer($('#m-cc')));
+  if ($('#m-cc-backdrop')) $('#m-cc-backdrop').addEventListener('click', () => closeLayer($('#m-cc')));
+  if ($('#m-cc-power')) $('#m-cc-power').addEventListener('click', () => {
+    closeLayer($('#m-cc'));
+    faceVerified = false;
+    if (fidPill) fidPill.classList.remove('scanning', 'verified');
+    if (fidTxt) fidTxt.textContent = 'Face ID';
+    if (lock) lock.classList.remove('unlocked');
+  });
+
+  if ($('#cc-air-btn')) $('#cc-air-btn').addEventListener('click', () => setConnectivity('air'));
+  if ($('#cc-wifi-btn')) $('#cc-wifi-btn').addEventListener('click', () => setConnectivity('wifi'));
+  if ($('#cc-airdrop-btn')) $('#cc-airdrop-btn').addEventListener('click', () => setConnectivity('airdrop'));
+
   if ($('#cc-quad-open')) $('#cc-quad-open').addEventListener('click', () => {
-    syncConnQuad();
+    syncAllConnectivity();
     if ($('#cc-conn-pop')) $('#cc-conn-pop').classList.remove('hidden');
   });
   if ($('#cc-pop-close')) $('#cc-pop-close').addEventListener('click', () => {
@@ -1226,10 +1306,7 @@
   });
   $$('.cc-pop-row').forEach(row => row.addEventListener('click', () => {
     const k = row.dataset.conn;
-    if (k && k in connState) {
-      connState[k] = !connState[k];
-      syncConnQuad();
-    }
+    if (k && k in connState) setConnectivity(k);
   }));
 
   if ($('#cc-rot-btn')) $('#cc-rot-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));

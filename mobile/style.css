@@ -72,7 +72,7 @@ html, body {
 
 .m-wallpaper {
   position: absolute; inset: 0; z-index: 0; overflow: hidden;
-  background: url('../dark.jpg') center/cover no-repeat, linear-gradient(155deg, #161426 0%, #241b35 48%, #0f172a 100%);
+  background: url('./dark.jpg') center/cover no-repeat, linear-gradient(155deg, #161426 0%, #241b35 48%, #0f172a 100%);
   transition: transform 0.5s var(--ease-out), filter 0.35s ease;
 }
 
@@ -295,21 +295,23 @@ html, body {
 }
 .m-switch input:checked + .m-switch-track { background: #30d158; }
 .m-switch input:checked + .m-switch-track::before { transform: translateX(18px); }
-.m-switch.held .m-switch-track::before {
-  background: rgba(255, 255, 255, 0.46);
-  backdrop-filter: blur(6px);
-  transform: scale(1.20);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 1.5px 2px #fff, 0 0 0 1px rgba(255,255,255,0.65);
-}
-.m-switch.held input:checked + .m-switch-track::before { transform: translateX(18px) scale(1.20); }
+.m-switch.held .m-switch-track::before,
 .m-switch.dragging .m-switch-track::before {
-  transition: background 0.16s ease;
-  transform: translateX(var(--thumb-x, 0px)) scale(1.22);
+  background: rgba(255, 255, 255, 0.36);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  transform: scale(1.22);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.35), inset 0 1.5px 2px #fff, 0 0 0 1px rgba(255,255,255,0.68);
+}
+.m-switch.held input:checked + .m-switch-track::before { transform: translateX(18px) scale(1.22); }
+.m-switch.dragging .m-switch-track::before {
+  transition: background 0.14s ease;
+  transform: translateX(var(--thumb-x, 0px)) scale(1.24);
 }
 
-/* glisse Slider (thin accent track + wide white pill thumb -> glass droplet on drag) */
+/* glisse Slider (thin accent track + wide white pill thumb -> transparent glass on click & slide) */
 .m-slider {
-  -webkit-appearance: none; appearance: none;
+  -webkit-appearance: none; appearance: none; touch-action: none;
   width: 100%; height: 28px; background: transparent; cursor: pointer; margin: 0;
 }
 .m-slider::-webkit-slider-runnable-track {
@@ -337,17 +339,18 @@ html, body {
   box-shadow:
     0 3px 10px rgba(0, 0, 0, 0.28),
     inset 0 1px 1px rgba(255, 255, 255, 0.95);
-  transition: transform 0.42s var(--spring), background 0.18s ease, box-shadow 0.2s ease;
+  transition: transform 0.42s var(--spring), background 0.16s ease, box-shadow 0.2s ease;
 }
-.m-slider:active::-webkit-slider-thumb {
-  transform: scale(1.18);
-  background: rgba(255, 255, 255, 0.45);
+.m-slider:active::-webkit-slider-thumb,
+.m-slider.sliding::-webkit-slider-thumb {
+  transform: scale(1.22);
+  background: rgba(255, 255, 255, 0.34);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
   box-shadow:
     0 6px 18px rgba(0, 0, 0, 0.34),
     inset 0 1.5px 2px #ffffff,
-    0 0 0 1px rgba(255, 255, 255, 0.65);
+    0 0 0 1px rgba(255, 255, 255, 0.72);
 }
 .m-slider::-moz-range-track {
   height: 6px; border-radius: 999px;
@@ -392,6 +395,19 @@ html, body {
 }
 .m-lockscreen.dragging { transition: none; }
 .m-lockscreen.unlocked { transform: translateY(-100%); opacity: 0; pointer-events: none; }
+.m-faceid-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 7px 14px; border-radius: 999px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: transform 0.38s var(--spring), border-color 0.25s ease, color 0.25s ease;
+}
+.m-faceid-pill .fid-check { opacity: 0; transition: opacity 0.25s ease; }
+.m-faceid-pill.scanning { transform: scale(1.08); border-color: #0a84ff; color: #5ac8fa; }
+.m-faceid-pill.verified { transform: scale(1.04); border-color: #30d158; color: #30d158; }
+.m-faceid-pill.verified .fid-face { opacity: 0; }
+.m-faceid-pill.verified .fid-check { opacity: 1; }
 .m-lock-pill {
   padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
   background: var(--glass-bg); border: 1px solid var(--glass-border);
@@ -865,10 +881,11 @@ html, body {
 }
 .m-dot.active { border-color: #fff; transform: scale(1.14); }
 
-/* Floating glisse <TabBar> */
+/* Floating glisse <TabBar> (sized to fit its tabs, never stretched) */
 .m-tabbar {
   position: relative;
-  display: flex; align-items: center; padding: 4px;
+  width: fit-content; max-width: 100%; margin: 0 auto;
+  display: inline-flex; align-items: center; padding: 4px;
   border-radius: 999px;
   background: var(--glass-bg);
   backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
@@ -886,9 +903,9 @@ html, body {
 [data-theme="light"] .m-tabbar-lens { background: rgba(255,255,255,0.92); box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
 .m-tabbar.held .m-tabbar-lens { scale: 1.06; background: rgba(255,255,255,0.28); }
 .m-tabbar-item {
-  position: relative; z-index: 1; flex: 1;
+  position: relative; z-index: 1; flex: 0 0 auto; min-width: 78px;
   display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 5px 8px; border: none; background: transparent;
+  padding: 5px 14px; border: none; background: transparent;
   color: var(--fg); opacity: 0.72; cursor: pointer; font-family: inherit;
 }
 .m-tabbar-item.active { opacity: 1; color: var(--accent); }
