@@ -158,13 +158,19 @@ html, body {
 }
 .di-lottie {
   position: absolute;
-  inset: 6px;
+  inset: 0;
   display: block;
   pointer-events: none;
   z-index: 3;
+  transform: scale(1.48);
+  transform-origin: center;
 }
 .di-lottie.hidden { display: none; }
-.di-lottie svg { display: block; width: 100% !important; height: 100% !important; }
+.di-lottie svg {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
 .dynamic-island.expanded.notif-mode .di-mode-row { display: none; }
 .di-notif-badge {
   width: 38px; height: 38px; border-radius: 12px; flex: 0 0 auto;
