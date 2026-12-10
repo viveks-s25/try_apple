@@ -577,7 +577,7 @@
     if (sheet) {
       sheet.classList.toggle('app-oled', id === 'calc' || id === 'clock' || id === 'camera');
       sheet.classList.toggle('app-notes-paper', id === 'notes');
-      sheet.classList.toggle('app-settings', id === 'settings');
+      sheet.classList.toggle('app-settings', id === 'settings' || id === 'files');
       sheet.classList.toggle('app-music-np', id === 'music');
       if (id !== 'music') sheet.style.background = '';
     }
@@ -1351,18 +1351,169 @@
         showToast('Loaded ' + b.textContent);
       }));
     } else if (id === 'files') {
-      const items = [
-        { name: 'Desktop', meta: '12 items' },
-        { name: 'Documents', meta: '8 items' },
-        { name: 'Downloads', meta: '4 items' },
-        { name: 'VOS_Specs.pdf', meta: '2.4 MB' }
+      $('#m-app-title').textContent = '';
+      let filesTab = 'browse';
+      let currentLoc = null; // null = Browse root, or 'iphone' | 'icloud' | 'deleted'
+      let locOpen = true;
+      let tagsOpen = false;
+      let fileQuery = '';
+
+      const LOCATIONS = {
+        iphone: {
+          title: 'On My iPhone',
+          items: [
+            { name: 'Desktop', meta: '12 items · Today', icon: '📁' },
+            { name: 'Documents', meta: '8 items · Yesterday', icon: '📁' },
+            { name: 'Downloads', meta: '4 items · Dec 8', icon: '📥' },
+            { name: 'VOS_Specs.pdf', meta: '2.4 MB · PDF', icon: '📄' }
+          ]
+        },
+        icloud: {
+          title: 'iCloud Drive',
+          items: [
+            { name: 'VOS Design Assets', meta: '19 items · Today', icon: '☁️' },
+            { name: 'Notes Export.md', meta: '48 KB · Dec 9', icon: '📝' },
+            { name: 'Wallpaper_4K.png', meta: '6.1 MB · Image', icon: '🖼️' }
+          ]
+        },
+        deleted: {
+          title: 'Recently Deleted',
+          items: [
+            { name: 'Draft_Icon_v1.svg', meta: '28 days left', icon: '🗑️' },
+            { name: 'Old_Backup.zip', meta: '14 days left', icon: '🗑️' }
+          ]
+        }
+      };
+      const RECENTS_FILES = [
+        { name: 'VOS_Specs.pdf', meta: 'On My iPhone · 2.4 MB', icon: '📄' },
+        { name: 'Wallpaper_4K.png', meta: 'iCloud Drive · 6.1 MB', icon: '🖼️' },
+        { name: 'Notes Export.md', meta: 'iCloud Drive · 48 KB', icon: '📝' }
       ];
-      items.forEach(f => {
-        const row = document.createElement('div');
-        row.className = 'm-file-row';
-        row.innerHTML = `<span style="font-size:20px;">📁</span><div style="flex:1"><div style="font-weight:600;font-size:13.5px;">${f.name}</div><div class="mp-hint">${f.meta}</div></div><span style="opacity:.5">›</span>`;
-        row.addEventListener('click', () => showToast('Opened ' + f.name));
-        body.appendChild(row);
+      const SHARED_FILES = [
+        { name: 'Design Review Deck.key', meta: 'Shared by Alex · 14 MB', icon: '📊' },
+        { name: 'Liquid Glass UI Kit', meta: 'Shared by Sarah · 6 items', icon: '📁' }
+      ];
+
+      function renderFilesView() {
+        body.innerHTML = '';
+        const topNav = document.createElement('div');
+        topNav.className = 'm-files-top-nav';
+        topNav.innerHTML = `
+          <div class="m-files-nav-pill">
+            <button type="button" class="m-files-nav-btn" id="fl-back" ${currentLoc ? '' : 'disabled'} aria-label="Back">‹</button>
+            <button type="button" class="m-files-nav-btn" id="fl-fwd" disabled aria-label="Forward">›</button>
+          </div>
+          <button type="button" class="m-files-more-btn" id="fl-more" aria-label="More">•••</button>
+        `;
+        body.appendChild(topNav);
+        topNav.querySelector('#fl-back').addEventListener('click', () => { currentLoc = null; renderFilesView(); });
+        topNav.querySelector('#fl-more').addEventListener('click', () => showToast('Sorted by Name', 'Files', '📁'));
+
+        const titleText = currentLoc ? LOCATIONS[currentLoc].title
+          : filesTab === 'recents' ? 'Recents'
+          : filesTab === 'shared' ? 'Shared' : 'Browse';
+
+        const hdr = document.createElement('div');
+        hdr.className = 'm-set-title';
+        hdr.textContent = titleText;
+        body.appendChild(hdr);
+
+        const srch = document.createElement('div');
+        srch.className = 'm-set-search';
+        srch.innerHTML = `
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8e8e93" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input type="text" id="fl-search" placeholder="Search" value="${fileQuery.replace(/"/g, '&quot;')}">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8e8e93" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        `;
+        body.appendChild(srch);
+        srch.querySelector('#fl-search').addEventListener('input', (e) => {
+          fileQuery = e.target.value.trim().toLowerCase();
+          renderFilesListOnly();
+        });
+
+        const listSlot = document.createElement('div');
+        body.appendChild(listSlot);
+
+        function renderFilesListOnly() {
+          listSlot.innerHTML = '';
+          if (currentLoc || filesTab !== 'browse') {
+            const src = currentLoc ? LOCATIONS[currentLoc].items : (filesTab === 'recents' ? RECENTS_FILES : SHARED_FILES);
+            const filtered = src.filter(it => !fileQuery || it.name.toLowerCase().includes(fileQuery));
+            const grp = document.createElement('div');
+            grp.className = 'm-set-group';
+            if (!filtered.length) {
+              grp.innerHTML = '<div class="m-set-row"><div class="m-set-sub">No matching files</div></div>';
+            } else {
+              filtered.forEach(f => {
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.className = 'm-set-row';
+                row.innerHTML = `<span style="font-size:20px;width:28px;text-align:center;">${f.icon}</span><div class="m-set-label"><div>${f.name}</div><div class="m-set-sub">${f.meta}</div></div><span class="m-set-chev">›</span>`;
+                row.addEventListener('click', () => showToast('Opened ' + f.name, 'Files', '📁'));
+                grp.appendChild(row);
+              });
+            }
+            listSlot.appendChild(grp);
+            return;
+          }
+
+          // Browse root: Locations + Tags
+          const locSec = document.createElement('div');
+          locSec.innerHTML = `<div class="m-files-sec-head" id="fl-loc-tog"><span>Locations</span><span style="color:#8e8e93;font-size:14px;">${locOpen ? '⌄' : '›'}</span></div>`;
+          locSec.querySelector('#fl-loc-tog').addEventListener('click', () => { locOpen = !locOpen; renderFilesListOnly(); });
+          listSlot.appendChild(locSec);
+
+          if (locOpen) {
+            const locs = [
+              { key: 'iphone', label: 'On My iPhone', svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#007aff" stroke-width="1.8"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><line x1="10.5" y1="18.5" x2="13.5" y2="18.5" stroke-linecap="round"/></svg>' },
+              { key: 'icloud', label: 'iCloud Drive', svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linejoin="round"><path d="M6.5 18h11a4 4 0 0 0 .6-7.95A5.5 5.5 0 0 0 7.4 8.5 3.8 3.8 0 0 0 6.5 18z"/></svg>' },
+              { key: 'deleted', label: 'Recently Deleted', svg: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#007aff" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>' }
+            ].filter(l => !fileQuery || l.label.toLowerCase().includes(fileQuery));
+
+            const grp = document.createElement('div');
+            grp.className = 'm-set-group';
+            locs.forEach(l => {
+              const row = document.createElement('button');
+              row.type = 'button';
+              row.className = 'm-set-row';
+              row.innerHTML = `<span style="width:28px;display:grid;place-items:center;">${l.svg}</span><span class="m-set-label">${l.label}</span><span class="m-set-chev">›</span>`;
+              row.addEventListener('click', () => { currentLoc = l.key; renderFilesView(); });
+              grp.appendChild(row);
+            });
+            listSlot.appendChild(grp);
+          }
+
+          const tagSec = document.createElement('div');
+          tagSec.innerHTML = `<div class="m-files-sec-head" id="fl-tag-tog"><span>Tags</span><span style="color:#8e8e93;font-size:14px;">${tagsOpen ? '⌄' : '›'}</span></div>`;
+          tagSec.querySelector('#fl-tag-tog').addEventListener('click', () => { tagsOpen = !tagsOpen; renderFilesListOnly(); });
+          listSlot.appendChild(tagSec);
+
+          if (tagsOpen) {
+            const tGrp = document.createElement('div');
+            tGrp.className = 'm-set-group';
+            [['Red', '#ff3b30'], ['Orange', '#ff9500'], ['Yellow', '#ffcc00'], ['Green', '#34c759'], ['Blue', '#007aff'], ['Purple', '#af52de']].forEach(([tn, tc]) => {
+              const row = document.createElement('button');
+              row.type = 'button';
+              row.className = 'm-set-row';
+              row.innerHTML = `<span class="m-files-tag-dot" style="background:${tc};"></span><span class="m-set-label">${tn}</span><span class="m-set-chev">›</span>`;
+              row.addEventListener('click', () => showToast(`Tag: ${tn}`, 'Files', '🏷️'));
+              tGrp.appendChild(row);
+            });
+            listSlot.appendChild(tGrp);
+          }
+        }
+        renderFilesListOnly();
+      }
+      renderFilesView();
+
+      attachTabBar(tabSlot, [
+        { value: 'recents', label: 'Recents', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>' },
+        { value: 'shared', label: 'Shared', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="16.5" cy="9.5" r="2.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0M14.5 19a4 4 0 0 1 6 0"/></svg>' },
+        { value: 'browse', label: 'Browse', svg: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 6.8A2.3 2.3 0 0 1 5.3 4.5h3.7l2 2h7.7A2.3 2.3 0 0 1 21 8.8v8.4a2.3 2.3 0 0 1-2.3 2.3H5.3A2.3 2.3 0 0 1 3 17.2V6.8z"/></svg>' }
+      ], filesTab, (v) => {
+        filesTab = v;
+        currentLoc = null;
+        renderFilesView();
       });
     } else {
       body.innerHTML = `
@@ -1472,9 +1623,27 @@
     if (lock) lock.classList.remove('unlocked');
   });
 
-  if ($('#cc-air-btn')) $('#cc-air-btn').addEventListener('click', () => setConnectivity('air'));
-  if ($('#cc-wifi-btn')) $('#cc-wifi-btn').addEventListener('click', () => setConnectivity('wifi'));
-  if ($('#cc-airdrop-btn')) $('#cc-airdrop-btn').addEventListener('click', () => setConnectivity('airdrop'));
+  function triggerCcAnim(el, cls, ms = 580) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    clearTimeout(el._ccAnimT);
+    el._ccAnimT = setTimeout(() => el.classList.remove(cls), ms);
+  }
+
+  if ($('#cc-air-btn')) $('#cc-air-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-plane', 580);
+    setConnectivity('air');
+  });
+  if ($('#cc-wifi-btn')) $('#cc-wifi-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-wave', 500);
+    setConnectivity('wifi');
+  });
+  if ($('#cc-airdrop-btn')) $('#cc-airdrop-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-wave', 500);
+    setConnectivity('airdrop');
+  });
 
   if ($('#cc-quad-open')) $('#cc-quad-open').addEventListener('click', () => {
     syncAllConnectivity();
@@ -1491,9 +1660,17 @@
     if (k && k in connState) setConnectivity(k);
   }));
 
-  if ($('#cc-rot-btn')) $('#cc-rot-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-green'));
-  if ($('#cc-silent-btn')) $('#cc-silent-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-red'));
-  if ($('#cc-dark-btn')) $('#cc-dark-btn').addEventListener('click', () => {
+  if ($('#cc-rot-btn')) $('#cc-rot-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-rot', 540);
+    e.currentTarget.classList.toggle('active-green');
+  });
+  if ($('#cc-silent-btn')) $('#cc-silent-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-bell', 540);
+    const silent = e.currentTarget.classList.toggle('active-red');
+    showToast(silent ? 'Silent Mode On' : 'Ring Mode On', 'Sound', silent ? '🔕' : '🔔');
+  });
+  if ($('#cc-dark-btn')) $('#cc-dark-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-moon', 500);
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     const next = isDark ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
@@ -1502,15 +1679,18 @@
 
   // Media card controls
   if ($('#cc-play')) $('#cc-play').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-pop', 420);
     playing = !playing;
     e.currentTarget.textContent = playing ? '❚❚' : '▶';
     if (di) di.classList.toggle('paused', !playing);
   });
-  if ($('#cc-prev')) $('#cc-prev').addEventListener('click', () => {
+  if ($('#cc-prev')) $('#cc-prev').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-nudge-l', 340);
     trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length; progress = 0; renderTrack();
     if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
   });
-  if ($('#cc-next')) $('#cc-next').addEventListener('click', () => {
+  if ($('#cc-next')) $('#cc-next').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-nudge-r', 340);
     trackIdx = (trackIdx + 1) % TRACKS.length; progress = 0; renderTrack();
     if ($('#cc-media-title')) $('#cc-media-title').textContent = TRACKS[trackIdx].title;
   });
@@ -1535,10 +1715,22 @@
   bindVerticalSlider($('#cc-v-vol'));
 
   // Bottom Quick Actions
-  if ($('#cc-flash-btn')) $('#cc-flash-btn').addEventListener('click', (e) => e.currentTarget.classList.toggle('active-white'));
-  if ($('#cc-timer-btn')) $('#cc-timer-btn').addEventListener('click', () => { closeLayer($('#m-cc')); openApp('clock'); });
-  if ($('#cc-calc-btn')) $('#cc-calc-btn').addEventListener('click', () => { closeLayer($('#m-cc')); openApp('calc'); });
-  if ($('#cc-cam-btn')) $('#cc-cam-btn').addEventListener('click', () => { closeLayer($('#m-cc')); openApp('camera'); });
+  if ($('#cc-flash-btn')) $('#cc-flash-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-pop', 440);
+    e.currentTarget.classList.toggle('active-white');
+  });
+  if ($('#cc-timer-btn')) $('#cc-timer-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-pop', 440);
+    setTimeout(() => { closeLayer($('#m-cc')); openApp('clock'); }, 180);
+  });
+  if ($('#cc-calc-btn')) $('#cc-calc-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-pop', 440);
+    setTimeout(() => { closeLayer($('#m-cc')); openApp('calc'); }, 180);
+  });
+  if ($('#cc-cam-btn')) $('#cc-cam-btn').addEventListener('click', (e) => {
+    triggerCcAnim(e.currentTarget, 'cc-anim-pop', 440);
+    setTimeout(() => { closeLayer($('#m-cc')); openApp('camera'); }, 180);
+  });
 
   /* ---------- Full Notification Center (with swipe-to-dismiss) ---------- */
   function renderNotifs() {
@@ -1604,12 +1796,69 @@
 
   function openRecents() {
     const wrap = $('#m-recents-cards');
-    wrap.innerHTML = recents.length ? '' : '<div class="mp-hint" style="text-align:center;padding:24px;">No recent apps</div>';
-    recents.forEach(name => {
+    wrap.innerHTML = recents.length ? '' : '<div class="mp-hint" style="text-align:center;width:100%;padding:24px;">No Recent Apps</div>';
+    recents.forEach((name, idx) => {
+      const appObj = ALL_APPS.find(a => a.name.toLowerCase() === name.toLowerCase()) || { id: name.toLowerCase(), name, color: '#0a84ff', svg: '📱' };
       const card = document.createElement('div');
       card.className = 'm-recent-card';
-      card.innerHTML = `<span>${name}</span><button type="button" class="m-btn">Open</button>`;
-      card.querySelector('button').addEventListener('click', () => openApp(name.toLowerCase()));
+      card.innerHTML = `
+        <div class="m-recent-card-head">
+          <span class="m-recent-card-ico" style="--icon-bg:${appObj.color};">${appObj.svg}</span>
+          <span class="m-recent-card-name">${appObj.name}</span>
+        </div>
+        <div class="m-recent-card-preview" style="background:linear-gradient(160deg, rgba(255,255,255,0.12), rgba(20,24,38,0.72));">
+          <div style="display:flex;justify-content:space-between;align-items:center;opacity:0.75;font-size:12px;">
+            <span>9:41</span>
+            <span>${appObj.name}</span>
+          </div>
+          <div style="display:grid;place-items:center;flex:1;">
+            <span class="m-recent-card-ico" style="width:68px;height:68px;border-radius:20px;--icon-bg:${appObj.color};">${appObj.svg.replace(/viewBox=/, 'width="40" height="40" viewBox=')}</span>
+          </div>
+          <div style="height:5px;width:44%;margin:0 auto;border-radius:999px;background:rgba(255,255,255,0.35);"></div>
+        </div>
+      `;
+
+      // Swipe up on card to dismiss; tap to focus
+      let cSx = 0, cSy = 0, cDy = 0, cMode = '';
+      const onStart = (x, y) => { cSx = x; cSy = y; cDy = 0; cMode = 'pending'; };
+      const onMove = (x, y) => {
+        if (!cMode) return;
+        const dx = x - cSx, dy = y - cSy;
+        if (cMode === 'pending') {
+          if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { cMode = ''; return; }
+          if (dy < -10) { cMode = 'up'; card.classList.add('swiping'); }
+        }
+        if (cMode === 'up') {
+          cDy = Math.min(0, dy);
+          card.style.transform = `translate3d(0, ${cDy}px, 0) scale(${Math.max(0.84, 1 + cDy / 600)})`;
+          card.style.opacity = String(Math.max(0.15, 1 + cDy / 240));
+        }
+      };
+      const onEnd = () => {
+        if (cMode === 'up') {
+          card.classList.remove('swiping');
+          if (cDy < -75) {
+            card.style.transform = 'translate3d(0, -110%, 0) scale(0.82)';
+            card.style.opacity = '0';
+            setTimeout(() => { recents.splice(idx, 1); openRecents(); }, 220);
+          } else {
+            card.style.transform = '';
+            card.style.opacity = '';
+          }
+        } else if (cMode === 'pending') {
+          closeLayer($('#m-recents'));
+          openApp(appObj.id);
+        }
+        cMode = '';
+      };
+
+      card.addEventListener('touchstart', (e) => { if (e.touches.length === 1) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      card.addEventListener('touchmove', (e) => { if (e.touches.length === 1) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      card.addEventListener('touchend', onEnd, { passive: true });
+      card.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch') onStart(e.clientX, e.clientY); }, { passive: true });
+      card.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch' && cMode) onMove(e.clientX, e.clientY); }, { passive: true });
+      card.addEventListener('pointerup', (e) => { if (e.pointerType !== 'touch') onEnd(); }, { passive: true });
+
       wrap.appendChild(card);
     });
     openLayer($('#m-recents'));
@@ -1639,19 +1888,67 @@
   }
   if ($('#nav-recents')) $('#nav-recents').addEventListener('click', openRecents);
 
-  /* ---------- Global Touch & Mouse Gestures ---------- */
+  /* ---------- Global 60/120fps Touch & Mouse Gestures ---------- */
   const frame = $('#phone-frame');
   if (frame) {
-    let gSx = 0, gSy = 0, gRelX = 0, gWidth = 390, gActive = false, gZone = '', gLastTouch = 0;
+    let gSx = 0, gSy = 0, gRelX = 0, gWidth = 390, gHeight = 844;
+    let gActive = false, gZone = '', gLastTouch = 0, gStartT = 0;
+    let gTargetLayer = null, gHoldTimer = 0, gHoldFired = false, gLastY = 0;
+    const homeEl = $('#m-home');
+
+    function topOverlay() {
+      if (!$('#m-cc').classList.contains('hidden')) return $('#m-cc');
+      if (!$('#m-notifs').classList.contains('hidden')) return $('#m-notifs');
+      if (!$('#m-recents').classList.contains('hidden')) return $('#m-recents');
+      if (!$('#m-drawer').classList.contains('hidden')) return $('#m-drawer');
+      if (!$('#m-app-sheet').classList.contains('hidden')) return $('#m-app-sheet');
+      return null;
+    }
+
+    function resetLayerStyles(el) {
+      if (!el) return;
+      el.classList.remove('gesturing', 'spring-out');
+      el.style.transform = '';
+      el.style.borderRadius = '';
+      el.style.boxShadow = '';
+      el.style.opacity = '';
+      if (homeEl) {
+        homeEl.classList.remove('gesturing');
+        homeEl.style.transform = '';
+        homeEl.style.filter = '';
+      }
+    }
 
     function startGesture(clientX, clientY, target) {
       if (lock && !lock.classList.contains('unlocked')) return;
-      if (target && target.closest && target.closest('.cc-vslider, .m-slider, .di-scrub, input, textarea')) return;
+      if (target && target.closest && target.closest('.cc-vslider, .m-slider, .m-mus-slider, .di-scrub, input, textarea')) return;
       const r = frame.getBoundingClientRect();
       gRelX = clientX - r.left;
       const relY = clientY - r.top;
       gWidth = r.width || 390;
-      gSx = clientX; gSy = clientY; gActive = true;
+      gHeight = r.height || 844;
+      gSx = clientX; gSy = clientY; gLastY = clientY;
+      gStartT = performance.now();
+      gActive = true; gHoldFired = false;
+      clearTimeout(gHoldTimer);
+
+      const activeLayer = topOverlay();
+      gTargetLayer = activeLayer;
+
+      // 1. Bottom-edge Swipe Home / Swipe Up & Hold for App Switcher
+      if (relY > gHeight - 54 && activeLayer && (activeLayer.id === 'm-app-sheet' || activeLayer.id === 'm-drawer')) {
+        gZone = 'edge-bottom';
+        activeLayer.classList.add('gesturing');
+        return;
+      }
+
+      // 2. Left-edge Swipe Back (Left-to-Right)
+      if (gRelX < 34 && activeLayer) {
+        gZone = 'edge-left';
+        activeLayer.classList.add('gesturing');
+        if (homeEl) homeEl.classList.add('gesturing');
+        return;
+      }
 
       if (!$('#m-cc').classList.contains('hidden')) {
         gZone = 'cc-open';
@@ -1669,11 +1966,98 @@
       }
     }
 
+    function moveGesture(clientX, clientY) {
+      if (!gActive || !gTargetLayer) return;
+      const dx = clientX - gSx;
+      const dy = clientY - gSy;
+
+      if (gZone === 'edge-left') {
+        const x = Math.max(0, dx);
+        const pct = Math.min(1, x / gWidth);
+        gTargetLayer.style.transform = `translate3d(${x}px, 0, 0)`;
+        gTargetLayer.style.boxShadow = `-14px 0 38px rgba(0,0,0,${(0.45 * (1 - pct)).toFixed(2)})`;
+        if (homeEl) {
+          const sc = 0.94 + 0.06 * pct;
+          const br = 0.78 + 0.22 * pct;
+          homeEl.style.transform = `scale(${sc.toFixed(3)})`;
+          homeEl.style.filter = `brightness(${br.toFixed(2)})`;
+        }
+      } else if (gZone === 'edge-bottom') {
+        const up = Math.min(0, dy);
+        const pct = Math.min(1, -up / 260);
+        const sc = 1 - 0.42 * pct;
+        const rad = Math.round(44 * pct);
+        gTargetLayer.style.transform = `translate3d(${(dx * 0.35).toFixed(1)}px, ${(up * 0.65).toFixed(1)}px, 0) scale(${sc.toFixed(3)})`;
+        gTargetLayer.style.borderRadius = rad + 'px';
+
+        // Detect pause/hold after dragging up > 55px to open App Switcher
+        if (-up > 55 && Math.abs(clientY - gLastY) < 6 && !gHoldFired) {
+          if (!gHoldTimer) {
+            gHoldTimer = setTimeout(() => {
+              if (!gActive || gZone !== 'edge-bottom') return;
+              gHoldFired = true;
+              const layer = gTargetLayer;
+              resetLayerStyles(layer);
+              closeLayer(layer);
+              openRecents();
+              gActive = false;
+            }, 300);
+          }
+        } else if (Math.abs(clientY - gLastY) >= 6) {
+          clearTimeout(gHoldTimer);
+          gHoldTimer = 0;
+        }
+        gLastY = clientY;
+      }
+    }
+
     function endGesture(clientX, clientY) {
+      clearTimeout(gHoldTimer);
+      gHoldTimer = 0;
       if (!gActive || !gZone) { gActive = false; return; }
       gActive = false;
       const dy = clientY - gSy;
       const dx = clientX - gSx;
+      const dt = Math.max(16, performance.now() - gStartT);
+
+      if (gZone === 'edge-left' && gTargetLayer) {
+        const layer = gTargetLayer;
+        layer.classList.remove('gesturing');
+        layer.classList.add('spring-out');
+        if (homeEl) homeEl.classList.remove('gesturing');
+        const velX = dx / dt;
+        if (dx > gWidth * 0.35 || (velX > 0.45 && dx > 42)) {
+          layer.style.transform = 'translate3d(105%, 0, 0)';
+          layer.style.opacity = '0.6';
+          if (homeEl) { homeEl.style.transform = ''; homeEl.style.filter = ''; }
+          setTimeout(() => { closeLayer(layer); resetLayerStyles(layer); }, 300);
+        } else {
+          layer.style.transform = 'translate3d(0, 0, 0)';
+          layer.style.boxShadow = '';
+          if (homeEl) { homeEl.style.transform = ''; homeEl.style.filter = ''; }
+          setTimeout(() => resetLayerStyles(layer), 340);
+        }
+        return;
+      }
+
+      if (gZone === 'edge-bottom' && gTargetLayer) {
+        const layer = gTargetLayer;
+        layer.classList.remove('gesturing');
+        layer.classList.add('spring-out');
+        const velY = -dy / dt;
+        if (dy < -55 || (velY > 0.45 && dy < -28)) {
+          layer.style.transform = 'translate3d(0, -140px, 0) scale(0.42)';
+          layer.style.borderRadius = '48px';
+          layer.style.opacity = '0';
+          setTimeout(() => { closeLayer(layer); resetLayerStyles(layer); }, 280);
+        } else {
+          layer.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          layer.style.borderRadius = '';
+          setTimeout(() => resetLayerStyles(layer), 340);
+        }
+        return;
+      }
+
       if (Math.abs(dy) < 42 || Math.abs(dy) < Math.abs(dx)) return;
 
       if ((gZone === 'top-left' || (gZone === 'home' && gRelX < gWidth / 2)) && dy > 45) {
@@ -1699,6 +2083,11 @@
       startGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }, { passive: true });
 
+    frame.addEventListener('touchmove', (e) => {
+      if (e.touches.length !== 1 || !gActive) return;
+      moveGesture(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
     frame.addEventListener('touchend', (e) => {
       if (!e.changedTouches.length) return;
       gLastTouch = Date.now();
@@ -1708,6 +2097,11 @@
     frame.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'touch' || Date.now() - gLastTouch < 400) return;
       startGesture(e.clientX, e.clientY, e.target);
+    }, { passive: true });
+
+    frame.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'touch' || !gActive) return;
+      moveGesture(e.clientX, e.clientY);
     }, { passive: true });
 
     frame.addEventListener('pointerup', (e) => {
