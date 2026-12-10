@@ -4,12 +4,12 @@
   const APPS = [
     { id: 'photos', name: 'Photos', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><g opacity=".92"><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" fill="#ff3b30"/><ellipse cx="16.1" cy="7.9" rx="2.3" ry="3.8" transform="rotate(45 16.1 7.9)" fill="#ff9500"/><ellipse cx="17.8" cy="12" rx="3.8" ry="2.3" fill="#ffcc00"/><ellipse cx="16.1" cy="16.1" rx="2.3" ry="3.8" transform="rotate(-45 16.1 16.1)" fill="#30d158"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" fill="#32ade6"/><ellipse cx="7.9" cy="16.1" rx="2.3" ry="3.8" transform="rotate(45 7.9 16.1)" fill="#007aff"/><ellipse cx="6.2" cy="12" rx="3.8" ry="2.3" fill="#5856d6"/><ellipse cx="7.9" cy="7.9" rx="2.3" ry="3.8" transform="rotate(-45 7.9 7.9)" fill="#ff2d55"/></g></svg>' },
     { id: 'camera', name: 'Camera', color: 'linear-gradient(180deg,#e5e5ea,#8e8e93)', svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M4.2 8.2h3l1.6-2.2h6.4l1.6 2.2h3a1.8 1.8 0 0 1 1.8 1.8v7.8a1.8 1.8 0 0 1-1.8 1.8H4.2a1.8 1.8 0 0 1-1.8-1.8V10a1.8 1.8 0 0 1 1.8-1.8z" fill="#2c2c2e"/><circle cx="12" cy="13.8" r="3.9" stroke="#d1d1d6" stroke-width="1.3" fill="#1c1c1e"/><circle cx="12" cy="13.8" r="1.7" fill="#3a3a3c"/><circle cx="17.6" cy="10.4" r="0.8" fill="#ffcc00"/></svg>' },
-    { id: 'music', name: 'Music', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><defs><linearGradient id="musG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ff5e7e"/><stop offset="100%" stop-color="#fa233b"/></linearGradient></defs><path d="M9.5 17.5V6.6l9.8-2.2v10.6h-2V7.2l-5.8 1.3v9H9.5z" fill="url(#musG)"/><circle cx="7.5" cy="17.5" r="2.6" fill="url(#musG)"/><circle cx="17.3" cy="15" r="2.6" fill="url(#musG)"/></svg>' },
+    { id: 'music', name: 'Music', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><path d="M9.5 17.5V6.6l9.8-2.2v10.6h-2V7.2l-5.8 1.3v9H9.5z" fill="#fa233b"/><circle cx="7.5" cy="17.5" r="2.6" fill="#ff3b5c"/><circle cx="17.3" cy="15" r="2.6" fill="#fa233b"/></svg>' },
     { id: 'maps', name: 'Maps', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3.5" width="18" height="17" rx="4" fill="#d8f3dc"/><path d="M3 15.5l6.5-4.5 5 3.5L21 9" stroke="#ffd60a" stroke-width="3.2" stroke-linecap="round"/><path d="M9 3.5v17" stroke="#0a84ff" stroke-width="2.6"/><circle cx="14.5" cy="11" r="3.4" fill="#007aff" stroke="#fff" stroke-width="1.5"/></svg>' },
     { id: 'notes', name: 'Notes', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none"><rect x="3.5" y="3.5" width="17" height="17" rx="3.2" fill="#fff" stroke="#d1d1d6" stroke-width="1"/><path d="M3.5 6.7a3.2 3.2 0 0 1 3.2-3.2h10.6a3.2 3.2 0 0 1 3.2 3.2V8.5h-17V6.7z" fill="#ffcc00"/><path d="M6.2 12h11.6M6.2 15.2h11.6M6.2 18.2h8.2" stroke="#c7c7cc" stroke-width="1.3" stroke-linecap="round"/></svg>' },
     { id: 'clock', name: 'Clock', color: '#1c1c1e', svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.6" fill="#ffffff"/><path d="M12 6.2V12l3.8 2.2" stroke="#1c1c1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 12l-1.8 4.4" stroke="#ff9500" stroke-width="1.1" stroke-linecap="round"/><circle cx="12" cy="12" r="1.1" fill="#1c1c1e"/></svg>' },
     { id: 'calc', name: 'Calculator', color: 'linear-gradient(180deg,#e5e5ea,#c7c7cc)', svg: '<svg viewBox="0 0 24 24"><rect x="5.2" y="3" width="13.6" height="18" rx="3" fill="#2c2c2e"/><rect x="7" y="4.8" width="10" height="3.2" rx="1" fill="#8e8e93"/><circle cx="8.4" cy="10.8" r="1.15" fill="#fff"/><circle cx="12" cy="10.8" r="1.15" fill="#fff"/><circle cx="15.6" cy="10.8" r="1.15" fill="#ff9f0a"/><circle cx="8.4" cy="14.1" r="1.15" fill="#fff"/><circle cx="12" cy="14.1" r="1.15" fill="#fff"/><circle cx="15.6" cy="14.1" r="1.15" fill="#ff9f0a"/><circle cx="8.4" cy="17.4" r="1.15" fill="#fff"/><circle cx="12" cy="17.4" r="1.15" fill="#fff"/><rect x="14.4" y="16.2" width="2.4" height="2.4" rx="1.1" fill="#ff9f0a"/></svg>' },
-    { id: 'files', name: 'Files', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><defs><linearGradient id="filG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#5ac8fa"/><stop offset="100%" stop-color="#007aff"/></linearGradient></defs><path d="M3 6.8A2.3 2.3 0 0 1 5.3 4.5h3.7l2 2h7.7A2.3 2.3 0 0 1 21 8.8v8.4a2.3 2.3 0 0 1-2.3 2.3H5.3A2.3 2.3 0 0 1 3 17.2V6.8z" fill="url(#filG)"/><path d="M3 9.2h18" stroke="rgba(255,255,255,0.45)" stroke-width="1"/></svg>' }
+    { id: 'files', name: 'Files', color: '#ffffff', svg: '<svg viewBox="0 0 24 24"><path d="M3 6.8A2.3 2.3 0 0 1 5.3 4.5h3.7l2 2h7.7A2.3 2.3 0 0 1 21 8.8v8.4a2.3 2.3 0 0 1-2.3 2.3H5.3A2.3 2.3 0 0 1 3 17.2V6.8z" fill="#1890ff"/><path d="M3 9.2h18v8A2.3 2.3 0 0 1 18.7 19.5H5.3A2.3 2.3 0 0 1 3 17.2v-8z" fill="#007aff"/><path d="M3 9.2h18" stroke="rgba(255,255,255,0.45)" stroke-width="1"/></svg>' }
   ];
 
   const ALL_APPS = [
@@ -17,7 +17,7 @@
     { id: 'phone', name: 'Phone', color: 'linear-gradient(180deg,#5cf076,#24c44d)', svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.24c1.1.36 2.3.56 3.6.56a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.56 3.6a1 1 0 0 1-.25 1l-2.2 2.2z"/></svg>' },
     { id: 'safari', name: 'Safari', color: '#ffffff', svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.5" fill="#007aff"/><path d="M12 3.2v1.6M12 19.2v1.6M3.2 12h1.6M19.2 12h1.6M5.8 5.8l1.1 1.1M17.1 17.1l1.1 1.1M18.2 5.8l-1.1 1.1M6.9 17.1l-1.1 1.1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"/><polygon points="16.4 7.6 13.5 13.5 10.5 10.5" fill="#ff3b30"/><polygon points="7.6 16.4 10.5 10.5 13.5 13.5" fill="#ffffff"/></svg>' },
     { id: 'messages', name: 'Messages', color: 'linear-gradient(180deg,#5cf076,#24c44d)', svg: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3.5C6.8 3.5 2.5 7 2.5 11.4c0 2.4 1.2 4.5 3.2 6l-1.3 3.4 3.8-1.5c1.2.4 2.5.6 3.8.6 5.2 0 9.5-3.6 9.5-8.5S17.2 3.5 12 3.5z"/></svg>' },
-    { id: 'settings', name: 'Settings', color: 'linear-gradient(180deg,#d1d1d6,#8e8e93)', svg: '<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.2" stroke="#2c2c2e" stroke-width="2.1" stroke-dasharray="2.4 1.6"/><circle cx="12" cy="12" r="5.5" stroke="#3a3a3c" stroke-width="1.5"/><circle cx="12" cy="12" r="2.2" fill="#2c2c2e"/><path d="M12 6.5v3M12 14.5v3M6.5 12h3M14.5 12h3" stroke="#2c2c2e" stroke-width="1.5" stroke-linecap="round"/></svg>' }
+    { id: 'settings', name: 'Settings', color: 'linear-gradient(180deg,#d1d1d6,#8e8e93)', svg: '<svg viewBox="0 0 24 24" fill="none"><path d="M19.14 12.94a7.4 7.4 0 0 0 .05-.94 7.4 7.4 0 0 0-.05-.94l2.03-1.58a.48.48 0 0 0 .12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96a7.1 7.1 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54a7.2 7.2 0 0 0-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 8.87a.47.47 0 0 0 .12.61l2.03 1.58a7.4 7.4 0 0 0-.05.94 7.4 7.4 0 0 0 .05.94l-2.03 1.58a.48.48 0 0 0-.12.61l1.92 3.32a.49.49 0 0 0 .59.22l2.39-.96c.5.39 1.04.7 1.62.94l.36 2.54a.48.48 0 0 0 .48.41h3.84a.48.48 0 0 0 .48-.41l.36-2.54c.58-.24 1.12-.55 1.62-.94l2.39.96a.49.49 0 0 0 .59-.22l1.92-3.32a.47.47 0 0 0-.12-.61l-2.03-1.58z" fill="#3a3a3c"/><circle cx="12" cy="12" r="4.6" fill="#c7c7cc"/><circle cx="12" cy="12" r="2.2" fill="#2c2c2e"/></svg>' }
   ];
 
   const recents = ['Settings', 'Photos', 'Music'];
@@ -50,7 +50,7 @@
   let notifTimer = 0;
   function showDynamicNotif(title, body, icon = '🔔') {
     const island = $('#dynamic-island');
-    if (!island) return;
+    if (!island || faceAnimRunning || island.classList.contains('faceid-anim')) return;
     if ($('#di-notif-badge')) $('#di-notif-badge').textContent = icon;
     if ($('#di-notif-title')) $('#di-notif-title').textContent = title;
     if ($('#di-notif-body')) $('#di-notif-body').textContent = body;
@@ -85,14 +85,15 @@
   setInterval(() => {
     const lk = $('#m-lockscreen');
     if (lk && !lk.classList.contains('unlocked')) return;
+    if (faceAnimRunning) return;
     const island = $('#dynamic-island');
-    if (island && island.classList.contains('expanded')) return;
+    if (island && (island.classList.contains('expanded') || island.classList.contains('faceid-anim'))) return;
     const item = LOOP_NOTIFS[loopIdx % LOOP_NOTIFS.length];
     loopIdx += 1;
     notifications.unshift({ title: item.title, time: 'now', body: item.body });
     if (notifications.length > 8) notifications.pop();
     showDynamicNotif(item.title, item.body, item.icon);
-  }, 15000);
+  }, 35000);
 
   function showGlassAlert({ title, body, confirmLabel = 'Delete', onConfirm }) {
     const frame = $('#phone-frame');
@@ -508,16 +509,16 @@
     inp.style.setProperty('--range', pct.toFixed(1) + '%');
   }
   $$('.m-slider').forEach(syncSlider);
-  document.addEventListener('input', (e) => { if (e.target.matches('.m-slider')) syncSlider(e.target); });
+  document.addEventListener('input', (e) => { if (e.target.matches('.m-slider, .m-mus-slider')) syncSlider(e.target); });
 
   let slidingEl = null;
   document.addEventListener('pointerdown', (e) => {
-    if (e.target && e.target.matches && e.target.matches('.m-slider')) {
+    if (e.target && e.target.matches && e.target.matches('.m-slider, .m-mus-slider')) {
       slidingEl = e.target; slidingEl.classList.add('sliding');
     }
   }, { passive: true });
   document.addEventListener('touchstart', (e) => {
-    if (e.target && e.target.matches && e.target.matches('.m-slider')) {
+    if (e.target && e.target.matches && e.target.matches('.m-slider, .m-mus-slider')) {
       slidingEl = e.target; slidingEl.classList.add('sliding');
     }
   }, { passive: true });
@@ -576,6 +577,9 @@
     if (sheet) {
       sheet.classList.toggle('app-oled', id === 'calc' || id === 'clock' || id === 'camera');
       sheet.classList.toggle('app-notes-paper', id === 'notes');
+      sheet.classList.toggle('app-settings', id === 'settings');
+      sheet.classList.toggle('app-music-np', id === 'music');
+      if (id !== 'music') sheet.style.background = '';
     }
     body.innerHTML = '';
     tabSlot.innerHTML = '';
@@ -584,78 +588,137 @@
     if (id === 'settings') {
       const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
       const curStyle = $('#m-home') ? $('#m-home').getAttribute('data-icon-style') : 'default';
-      const card1 = document.createElement('div');
-      card1.className = 'm-glass-card m-playground-card';
-      card1.innerHTML = `<div class="mp-row"><strong>Vivek</strong><span class="mp-hint">Apple Account · iCloud+</span></div>`;
-      body.appendChild(card1);
+      $('#m-app-title').textContent = '';
 
-      const card2 = document.createElement('div');
-      card2.className = 'm-glass-card m-playground-card';
-      card2.innerHTML = `
-        <div class="mp-label">Connectivity</div>
-        <div class="mp-row"><span>Airplane Mode</span><label class="m-switch"><input type="checkbox" id="set-air" ${connState.air ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Wi-Fi</span><label class="m-switch"><input type="checkbox" id="set-wifi" ${connState.wifi ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Cellular Data</span><label class="m-switch"><input type="checkbox" id="set-cell" ${connState.cell ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Bluetooth</span><label class="m-switch"><input type="checkbox" id="set-bt" ${connState.bt ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Personal Hotspot</span><label class="m-switch"><input type="checkbox" id="set-hot" ${connState.hot ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
-      `;
-      body.appendChild(card2);
-      card2.querySelector('#set-air').addEventListener('change', (e) => setConnectivity('air', e.target.checked));
-      card2.querySelector('#set-wifi').addEventListener('change', (e) => setConnectivity('wifi', e.target.checked));
-      card2.querySelector('#set-cell').addEventListener('change', (e) => setConnectivity('cell', e.target.checked));
-      card2.querySelector('#set-bt').addEventListener('change', (e) => setConnectivity('bt', e.target.checked));
-      card2.querySelector('#set-hot').addEventListener('change', (e) => setConnectivity('hot', e.target.checked));
-
-      const card3 = document.createElement('div');
-      card3.className = 'm-glass-card m-playground-card';
-      card3.innerHTML = `
-        <div class="mp-label">Display &amp; Appearance</div>
-        <div class="mp-row"><span>Dark Appearance</span><label class="m-switch"><input type="checkbox" id="set-dark" ${isDark ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>True Tone</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Brightness</span><span id="set-br-val">85%</span></div>
-        <input type="range" class="m-slider" id="set-bright" min="30" max="100" value="85">
-        <div class="mp-label" style="margin-top:4px;">Icon Style</div>
-        <div id="set-icon-seg"></div>
-        <div class="mp-label" style="margin-top:4px;">Accent Color</div>
-        <div class="m-accent-dots">
-          <button type="button" class="m-dot active" data-accent="#0a84ff" style="--dot:#0a84ff"></button>
-          <button type="button" class="m-dot" data-accent="#30d158" style="--dot:#30d158"></button>
-          <button type="button" class="m-dot" data-accent="#bf5af2" style="--dot:#bf5af2"></button>
-          <button type="button" class="m-dot" data-accent="#ff9f0a" style="--dot:#ff9f0a"></button>
-          <button type="button" class="m-dot" data-accent="#ff375f" style="--dot:#ff375f"></button>
+      const wrap = document.createElement('div');
+      wrap.innerHTML = `
+        <div class="m-set-title">Settings</div>
+        <div class="m-set-search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8e8e93" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input type="text" id="set-search-inp" placeholder="Search">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#8e8e93" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        </div>
+        <div class="m-set-group">
+          <div class="m-set-row" data-key="daniel apple account icloud">
+            <div class="m-set-avatar">D</div>
+            <div class="m-set-label"><div style="font-size:18px;font-weight:600;">Daniel</div><div class="m-set-sub">Apple Account, iCloud+, and more</div></div>
+            <span class="m-set-chev">›</span>
+          </div>
+          <div class="m-set-row" data-key="family">
+            <div class="m-set-ico" style="background:linear-gradient(180deg,#ff9f0a,#ff375f);">👪</div>
+            <div class="m-set-label">Family</div>
+            <span class="m-set-chev">›</span>
+          </div>
+        </div>
+        <div class="m-set-group">
+          <div class="m-set-row" data-key="airplane mode">
+            <div class="m-set-ico" style="background:#ff9500;">✈</div>
+            <div class="m-set-label">Airplane Mode</div>
+            <label class="m-switch"><input type="checkbox" id="set-air" ${connState.air ? 'checked' : ''}><span class="m-switch-track"></span></label>
+          </div>
+          <div class="m-set-row" data-key="wifi wi-fi">
+            <div class="m-set-ico" style="background:#007aff;">📶</div>
+            <div class="m-set-label">Wi-Fi</div>
+            <span class="m-set-val" id="set-wifi-val">${connState.wifi ? 'The Hub' : 'Off'}</span>
+            <label class="m-switch"><input type="checkbox" id="set-wifi" ${connState.wifi ? 'checked' : ''}><span class="m-switch-track"></span></label>
+          </div>
+          <div class="m-set-row" data-key="bluetooth">
+            <div class="m-set-ico" style="background:#007aff;">ᛒ</div>
+            <div class="m-set-label">Bluetooth</div>
+            <span class="m-set-val" id="set-bt-val">${connState.bt ? 'On' : 'Off'}</span>
+            <label class="m-switch"><input type="checkbox" id="set-bt" ${connState.bt ? 'checked' : ''}><span class="m-switch-track"></span></label>
+          </div>
+          <div class="m-set-row" data-key="cellular mobile data">
+            <div class="m-set-ico" style="background:#34c759;">📡</div>
+            <div class="m-set-label">Cellular</div>
+            <span class="m-set-val">${connState.cell ? '5G' : 'Off'}</span>
+            <label class="m-switch"><input type="checkbox" id="set-cell" ${connState.cell ? 'checked' : ''}><span class="m-switch-track"></span></label>
+          </div>
+          <div class="m-set-row" data-key="personal hotspot">
+            <div class="m-set-ico" style="background:#34c759;">🔗</div>
+            <div class="m-set-label">Personal Hotspot</div>
+            <label class="m-switch"><input type="checkbox" id="set-hot" ${connState.hot ? 'checked' : ''}><span class="m-switch-track"></span></label>
+          </div>
+          <div class="m-set-row" data-key="battery">
+            <div class="m-set-ico" style="background:#34c759;">🔋</div>
+            <div class="m-set-label">Battery</div>
+            <span class="m-set-val">87%</span><span class="m-set-chev">›</span>
+          </div>
+        </div>
+        <div class="m-set-group">
+          <div class="m-set-row" data-key="general"><div class="m-set-ico" style="background:#8e8e93;">⚙</div><div class="m-set-label">General</div><span class="m-set-chev">›</span></div>
+          <div class="m-set-row" data-key="accessibility"><div class="m-set-ico" style="background:#007aff;">♿</div><div class="m-set-label">Accessibility</div><span class="m-set-chev">›</span></div>
+          <div class="m-set-row" data-key="action button"><div class="m-set-ico" style="background:#007aff;">🔘</div><div class="m-set-label">Action Button</div><span class="m-set-chev">›</span></div>
+          <div class="m-set-row" data-key="apple intelligence siri"><div class="m-set-ico" style="background:linear-gradient(135deg,#ff2d55,#af52de,#0a84ff,#5ac8fa);">✦</div><div class="m-set-label">Apple Intelligence &amp; Siri</div><span class="m-set-chev">›</span></div>
+          <div class="m-set-row" data-key="camera"><div class="m-set-ico" style="background:#8e8e93;">📷</div><div class="m-set-label">Camera</div><span class="m-set-chev">›</span></div>
+          <div class="m-set-row" data-key="control center"><div class="m-set-ico" style="background:#8e8e93;">🎛</div><div class="m-set-label">Control Center</div><span class="m-set-chev">›</span></div>
+          <button type="button" class="m-set-row" id="set-disp-btn" data-key="display brightness dark theme icons">
+            <div class="m-set-ico" style="background:#007aff;">☀</div>
+            <div class="m-set-label">Display &amp; Brightness</div>
+            <span class="m-set-val">${isDark ? 'Dark' : 'Light'}</span><span class="m-set-chev">›</span>
+          </button>
+          <div class="m-set-inline-panel" id="set-disp-panel">
+            <div class="mp-row"><span>Dark Appearance</span><label class="m-switch"><input type="checkbox" id="set-dark" ${isDark ? 'checked' : ''}><span class="m-switch-track"></span></label></div>
+            <div class="mp-row"><span>Brightness</span><span id="set-br-val">85%</span></div>
+            <input type="range" class="m-slider" id="set-bright" min="30" max="100" value="85">
+            <div class="mp-label" style="margin-top:2px;">Icon Style</div>
+            <div id="set-icon-seg"></div>
+            <div class="mp-label" style="margin-top:2px;">Accent Color</div>
+            <div class="m-accent-dots">
+              <button type="button" class="m-dot active" data-accent="#0a84ff" style="--dot:#0a84ff"></button>
+              <button type="button" class="m-dot" data-accent="#30d158" style="--dot:#30d158"></button>
+              <button type="button" class="m-dot" data-accent="#bf5af2" style="--dot:#bf5af2"></button>
+              <button type="button" class="m-dot" data-accent="#ff9f0a" style="--dot:#ff9f0a"></button>
+              <button type="button" class="m-dot" data-accent="#ff375f" style="--dot:#ff375f"></button>
+            </div>
+          </div>
         </div>
       `;
-      body.appendChild(card3);
-      card3.querySelector('#set-dark').addEventListener('change', (e) => {
+      body.appendChild(wrap);
+
+      wrap.querySelector('#set-air').addEventListener('change', (e) => setConnectivity('air', e.target.checked));
+      wrap.querySelector('#set-wifi').addEventListener('change', (e) => {
+        setConnectivity('wifi', e.target.checked);
+        wrap.querySelector('#set-wifi-val').textContent = connState.wifi ? 'The Hub' : 'Off';
+      });
+      wrap.querySelector('#set-bt').addEventListener('change', (e) => {
+        setConnectivity('bt', e.target.checked);
+        wrap.querySelector('#set-bt-val').textContent = connState.bt ? 'On' : 'Off';
+      });
+      wrap.querySelector('#set-cell').addEventListener('change', (e) => setConnectivity('cell', e.target.checked));
+      wrap.querySelector('#set-hot').addEventListener('change', (e) => setConnectivity('hot', e.target.checked));
+
+      wrap.querySelector('#set-search-inp').addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        wrap.querySelectorAll('.m-set-row[data-key]').forEach(r => {
+          r.style.display = !q || r.dataset.key.includes(q) ? '' : 'none';
+        });
+      });
+
+      const dispPanel = wrap.querySelector('#set-disp-panel');
+      wrap.querySelector('#set-disp-btn').addEventListener('click', () => dispPanel.classList.toggle('hidden'));
+      wrap.querySelector('#set-dark').addEventListener('change', (e) => {
         document.documentElement.setAttribute('data-theme', e.target.checked ? 'dark' : 'light');
         if ($('#cc-dark')) $('#cc-dark').checked = e.target.checked;
+        const dv = wrap.querySelector('#set-disp-btn .m-set-val');
+        if (dv) dv.textContent = e.target.checked ? 'Dark' : 'Light';
       });
-      attachSegmented(card3.querySelector('#set-icon-seg'), [
+      attachSegmented(wrap.querySelector('#set-icon-seg'), [
         { value: 'default', label: 'Default' },
         { value: 'dark', label: 'Dark' },
         { value: 'clear', label: 'Clear' },
         { value: 'tinted', label: 'Tinted' }
       ], curStyle, (v) => { if ($('#m-home')) $('#m-home').setAttribute('data-icon-style', v); });
-      const sb = card3.querySelector('#set-bright');
+      const sb = wrap.querySelector('#set-bright');
       syncSlider(sb);
       sb.addEventListener('input', (e) => {
-        card3.querySelector('#set-br-val').textContent = e.target.value + '%';
+        wrap.querySelector('#set-br-val').textContent = e.target.value + '%';
         document.documentElement.style.setProperty('--brightness', (e.target.value / 100).toFixed(2));
       });
-      card3.querySelectorAll('.m-dot').forEach(d => d.addEventListener('click', () => {
-        card3.querySelectorAll('.m-dot').forEach(x => x.classList.toggle('active', x === d));
+      wrap.querySelectorAll('.m-dot').forEach(d => d.addEventListener('click', () => {
+        wrap.querySelectorAll('.m-dot').forEach(x => x.classList.toggle('active', x === d));
         document.documentElement.style.setProperty('--accent', d.dataset.accent);
       }));
-
-      const card4 = document.createElement('div');
-      card4.className = 'm-glass-card m-playground-card';
-      card4.innerHTML = `
-        <div class="mp-label">Sound &amp; About</div>
-        <div class="mp-row"><span>System Haptics</span><label class="m-switch"><input type="checkbox" checked><span class="m-switch-track"></span></label></div>
-        <div class="mp-row"><span>Software</span><span class="mp-hint">VOS Mobile 2.0</span></div>
-        <div class="mp-row"><span>Battery Health</span><span class="mp-hint">100% · 87% Charged</span></div>
-      `;
-      body.appendChild(card4);
     } else if (id === 'photos') {
       const toolbar = document.createElement('div');
       toolbar.className = 'm-toolbar';
@@ -872,56 +935,111 @@
       }
       renderNotesApp();
     } else if (id === 'music') {
-      const card = document.createElement('div');
-      card.className = 'm-glass-card m-playground-card';
-      function renderMusicCard() {
+      const MUS_GRADIENTS = [
+        'linear-gradient(180deg, #5e0d18 0%, #2a060b 55%, #120305 100%)',
+        'linear-gradient(180deg, #1d2659 0%, #101538 55%, #080a1c 100%)',
+        'linear-gradient(180deg, #134048 0%, #0a2429 55%, #051114 100%)'
+      ];
+      const ART_GRADIENTS = [
+        'radial-gradient(circle at 30% 25%, #ff8da1, #8a1026 58%, #36040e)',
+        'radial-gradient(circle at 65% 30%, #7aa8ff, #2c3599 58%, #101342)',
+        'radial-gradient(circle at 40% 30%, #6ef2d6, #146e63 58%, #072926)'
+      ];
+      let musFav = false;
+      let musTab = 'playing';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'm-mus-wrap';
+      const lyricsWrap = document.createElement('div');
+      lyricsWrap.className = 'm-glass-card m-playground-card hidden';
+      lyricsWrap.style.cssText = 'flex:1;justify-content:center;gap:10px;padding:22px;';
+      const qWrap = document.createElement('div');
+      qWrap.className = 'hidden';
+      qWrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;flex:1;';
+
+      function renderMusicNP() {
         const tr = TRACKS[trackIdx];
-        card.innerHTML = `
-          <div style="display:flex;align-items:center;gap:12px;">
-            <div class="di-art-lg" style="width:56px;height:56px;border-radius:14px;"></div>
-            <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:15px;">${tr.title}</div><div class="mp-hint">${tr.artist}</div></div>
+        if (sheet) sheet.style.background = MUS_GRADIENTS[trackIdx % MUS_GRADIENTS.length];
+        wrap.innerHTML = `
+          <div class="m-mus-art-hero" style="flex:1;min-height:210px;background:${ART_GRADIENTS[trackIdx % ART_GRADIENTS.length]};">
+            <div style="position:relative;z-index:2;font-size:11px;font-weight:600;letter-spacing:0.08em;opacity:0.8;text-transform:uppercase;">Apple Music · Spatial</div>
           </div>
-          <input type="range" class="m-slider" id="mus-scrub" min="0" max="100" value="${Math.round(progress)}">
-          <div class="mp-row" style="font-size:11px;opacity:.7;"><span>${fmtSec((progress/100)*tr.dur)}</span><span>${fmtSec(tr.dur)}</span></div>
-          <div class="mp-btn-row" style="justify-content:center;gap:14px;">
-            <button type="button" class="m-btn" id="mus-prev">⏮</button>
-            <button type="button" class="m-btn m-btn-filled" id="mus-play">${playing ? 'Pause' : 'Play'}</button>
-            <button type="button" class="m-btn" id="mus-next">⏭</button>
+          <div class="m-mus-title-row">
+            <div style="flex:1;min-width:0;">
+              <div style="font-size:20px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${tr.title}</div>
+              <div style="font-size:15px;opacity:0.74;">${tr.artist}</div>
+            </div>
+            <div style="display:flex;gap:8px;">
+              <button type="button" class="m-mus-circle-btn ${musFav ? 'fav' : ''}" id="mus-fav" aria-label="Favorite">${musFav ? '★' : '☆'}</button>
+              <button type="button" class="m-mus-circle-btn" id="mus-more" aria-label="More">•••</button>
+            </div>
+          </div>
+          <div>
+            <input type="range" class="m-slider" id="mus-scrub" min="0" max="100" value="${Math.round(progress)}">
+            <div class="mp-row" style="font-size:11px;opacity:.68;margin-top:4px;">
+              <span>${fmtSec((progress / 100) * tr.dur)}</span>
+              <span style="font-weight:600;">Lossless</span>
+              <span>-${fmtSec(Math.max(0, tr.dur - (progress / 100) * tr.dur))}</span>
+            </div>
+          </div>
+          <div class="m-mus-transport" style="padding:10px 0 4px;">
+            <button type="button" class="m-mus-ctl" id="mus-prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M6 6h2.5v12H6zm3.5 6 8.5 6V6z"/></svg></button>
+            <button type="button" class="m-mus-ctl" id="mus-play" aria-label="Play or Pause">${playing ? '<svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor"><path d="M6.5 4.5h4v15h-4zm7 0h4v15h-4z"/></svg>' : '<svg viewBox="0 0 24 24" width="46" height="46" fill="currentColor"><path d="M7 4.5v15l12-7.5z"/></svg>'}</button>
+            <button type="button" class="m-mus-ctl" id="mus-next" aria-label="Next"><svg viewBox="0 0 24 24" width="34" height="34" fill="currentColor"><path d="M15.5 6H18v12h-2.5zM6 18l8.5-6L6 6z"/></svg></button>
           </div>
         `;
-        syncSlider(card.querySelector('#mus-scrub'));
-        card.querySelector('#mus-scrub').addEventListener('input', (e) => { progress = parseFloat(e.target.value); renderTrack(); });
-        card.querySelector('#mus-prev').addEventListener('click', () => { trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length; progress = 0; renderTrack(); renderMusicCard(); renderQueue(); });
-        card.querySelector('#mus-next').addEventListener('click', () => { trackIdx = (trackIdx + 1) % TRACKS.length; progress = 0; renderTrack(); renderMusicCard(); renderQueue(); });
-        card.querySelector('#mus-play').addEventListener('click', (e) => {
+        syncSlider(wrap.querySelector('#mus-scrub'));
+        wrap.querySelector('#mus-scrub').addEventListener('input', (e) => { progress = parseFloat(e.target.value); renderTrack(); });
+        wrap.querySelector('#mus-fav').addEventListener('click', () => { musFav = !musFav; renderMusicNP(); });
+        wrap.querySelector('#mus-more').addEventListener('click', () => showToast('Playing in Lossless Audio', 'Music', '🎵'));
+        wrap.querySelector('#mus-prev').addEventListener('click', () => { trackIdx = (trackIdx - 1 + TRACKS.length) % TRACKS.length; progress = 0; renderTrack(); renderMusicNP(); renderLyrics(); renderQueue(); });
+        wrap.querySelector('#mus-next').addEventListener('click', () => { trackIdx = (trackIdx + 1) % TRACKS.length; progress = 0; renderTrack(); renderMusicNP(); renderLyrics(); renderQueue(); });
+        wrap.querySelector('#mus-play').addEventListener('click', () => {
           playing = !playing;
-          e.target.textContent = playing ? 'Pause' : 'Play';
           if (di) di.classList.toggle('paused', !playing);
+          renderMusicNP();
         });
       }
-      body.appendChild(card);
-      renderMusicCard();
 
-      const qWrap = document.createElement('div');
-      qWrap.style.cssText = 'display:flex;flex-direction:column;gap:8px;';
+      function renderLyrics() {
+        const tr = TRACKS[trackIdx];
+        lyricsWrap.innerHTML = `
+          <div style="font-size:13px;font-weight:600;opacity:0.65;">${tr.title} · ${tr.artist}</div>
+          <div style="font-size:21px;font-weight:700;line-height:1.45;color:rgba(255,255,255,0.96);">
+            Reflections on the glass tonight<br>
+            <span style="opacity:0.55;">City lights blur into gold</span><br>
+            <span style="opacity:0.55;">Drifting through the quiet tide</span>
+          </div>
+        `;
+      }
+
       function renderQueue() {
-        qWrap.innerHTML = '<div class="mp-label" style="margin-top:4px;">Up Next</div>';
+        qWrap.innerHTML = '<div class="mp-label" style="color:rgba(255,255,255,0.65);">Up Next</div>';
         TRACKS.forEach((tr, idx) => {
           const row = document.createElement('div');
           row.className = 'm-track-row' + (idx === trackIdx ? ' active' : '');
           row.innerHTML = `<span class="di-art" style="width:32px;height:32px;border-radius:8px;"></span><div style="flex:1"><div style="font-weight:600;font-size:13px;">${tr.title}</div><div class="mp-hint">${tr.artist}</div></div><span class="mp-hint">${fmtSec(tr.dur)}</span>`;
-          row.addEventListener('click', () => { trackIdx = idx; progress = 0; playing = true; renderTrack(); renderMusicCard(); renderQueue(); });
+          row.addEventListener('click', () => { trackIdx = idx; progress = 0; playing = true; renderTrack(); renderMusicNP(); renderLyrics(); renderQueue(); });
           qWrap.appendChild(row);
         });
       }
-      renderQueue();
+      body.appendChild(wrap);
+      body.appendChild(lyricsWrap);
       body.appendChild(qWrap);
+      renderMusicNP();
+      renderLyrics();
+      renderQueue();
 
       attachTabBar(tabSlot, [
-        { value: 'home', label: 'Listen Now', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>' },
-        { value: 'browse', label: 'Browse', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>' },
-        { value: 'library', label: 'Library', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg>' }
-      ], 'home', (v) => showToast('Music: ' + v, 'Music', '🎵'));
+        { value: 'playing', label: 'Playing', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>' },
+        { value: 'lyrics', label: 'Lyrics', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' },
+        { value: 'queue', label: 'Up Next', svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>' }
+      ], musTab, (v) => {
+        musTab = v;
+        wrap.classList.toggle('hidden', v !== 'playing');
+        lyricsWrap.classList.toggle('hidden', v !== 'lyrics');
+        qWrap.classList.toggle('hidden', v !== 'queue');
+      });
     } else if (id === 'phone') {
       const topDisp = document.createElement('div');
       topDisp.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;';
@@ -1052,37 +1170,52 @@
     } else if (id === 'camera') {
       let flashOn = false, gridOn = true, frontCam = false;
       const wrap = document.createElement('div');
-      wrap.style.cssText = 'display:flex;flex-direction:column;gap:12px;flex:1;';
+      wrap.className = 'm-cam-shell';
       wrap.innerHTML = `
-        <div class="m-cam-top">
-          <span class="m-cam-heif">HEIF</span>
-          <div class="m-pill-group">
-            <button type="button" class="m-icon-pill" id="cam-flash" title="Flash">⚡</button>
-            <button type="button" class="m-icon-pill active" id="cam-grid-btn" title="Grid">⊞</button>
+        <div class="m-cam-topbar">
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="m-cam-ico-btn" id="cam-flash" title="Flash">⚡</button>
+            <button type="button" class="m-cam-ico-btn active" id="cam-grid-btn" title="Grid">◐</button>
           </div>
+          <button type="button" class="m-cam-ico-btn" title="Controls">⌃</button>
+          <button type="button" class="m-cam-ico-btn" id="cam-live" title="Live Photo">◎</button>
         </div>
-        <div class="m-cam-view" style="justify-content:flex-end;">
+        <div class="m-cam-view" style="justify-content:flex-end;background:linear-gradient(160deg,#c7b6a4 0%,#758594 42%,#24313d 100%);">
           <div class="m-cam-flash"></div>
           <div class="m-cam-grid-lines on"></div>
           <div class="m-cam-zoom-row" style="z-index:2;">
-            <button type="button" class="m-cam-z" data-z="0.5">.5</button>
-            <button type="button" class="m-cam-z active" data-z="1">1×</button>
+            <button type="button" class="m-cam-z" data-z="0.5">0.5</button>
+            <button type="button" class="m-cam-z active" data-z="1">1x</button>
             <button type="button" class="m-cam-z" data-z="2">2</button>
+            <button type="button" class="m-cam-z" data-z="3">3</button>
           </div>
         </div>
         <div class="m-cam-bottom">
-          <div class="m-cam-controls">
-            <div class="m-cam-thumb" id="cam-thumb" style="border-radius:50%;"></div>
-            <button type="button" class="m-shutter" aria-label="Shutter"><span></span></button>
-            <button type="button" class="m-btn" id="cam-flip" style="width:42px;height:42px;padding:0;display:grid;place-items:center;">↻</button>
+          <div class="m-cam-modes-viewport">
+            <div class="m-cam-modes-strip">
+              <button type="button" class="m-cam-mode-btn">CINEMATIC</button>
+              <button type="button" class="m-cam-mode-btn">VIDEO</button>
+              <button type="button" class="m-cam-mode-btn active">PHOTO</button>
+              <button type="button" class="m-cam-mode-btn">PORTRAIT</button>
+              <button type="button" class="m-cam-mode-btn">PANO</button>
+            </div>
           </div>
-          <div id="cam-mode-seg" style="width:180px;"></div>
+          <div class="m-cam-controls">
+            <div class="m-cam-thumb-sq" id="cam-thumb"></div>
+            <button type="button" class="m-shutter" aria-label="Shutter"><span></span></button>
+            <button type="button" class="m-cam-flip-btn" id="cam-flip" aria-label="Flip Camera">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/><path d="M21 21v-5h-5"/></svg>
+            </button>
+          </div>
         </div>
       `;
       body.appendChild(wrap);
       const view = wrap.querySelector('.m-cam-view');
       wrap.querySelector('#cam-flash').addEventListener('click', (e) => {
         flashOn = !flashOn; e.currentTarget.classList.toggle('active', flashOn);
+      });
+      wrap.querySelector('#cam-live').addEventListener('click', (e) => {
+        e.currentTarget.classList.toggle('active');
       });
       wrap.querySelector('#cam-grid-btn').addEventListener('click', (e) => {
         gridOn = !gridOn;
@@ -1091,23 +1224,31 @@
       });
       wrap.querySelectorAll('.m-cam-z').forEach(z => z.addEventListener('click', () => {
         wrap.querySelectorAll('.m-cam-z').forEach(x => x.classList.toggle('active', x === z));
-        view.style.transform = `scale(${z.dataset.z === '2' ? 1.06 : z.dataset.z === '0.5' ? 0.96 : 1})`;
+        view.style.transform = `scale(${z.dataset.z === '3' ? 1.1 : z.dataset.z === '2' ? 1.05 : z.dataset.z === '0.5' ? 0.96 : 1})`;
       }));
+      const camViewport = wrap.querySelector('.m-cam-modes-viewport');
+      const camStrip = wrap.querySelector('.m-cam-modes-strip');
+      function centerCamMode(btn) {
+        if (!camViewport || !camStrip || !btn) return;
+        const offset = (camViewport.clientWidth / 2) - (btn.offsetLeft + btn.offsetWidth / 2);
+        camStrip.style.transform = `translate3d(${offset}px, 0, 0)`;
+      }
+      wrap.querySelectorAll('.m-cam-mode-btn').forEach(m => m.addEventListener('click', () => {
+        wrap.querySelectorAll('.m-cam-mode-btn').forEach(x => x.classList.toggle('active', x === m));
+        centerCamMode(m);
+      }));
+      requestAnimationFrame(() => centerCamMode(wrap.querySelector('.m-cam-mode-btn.active')));
       wrap.querySelector('#cam-flip').addEventListener('click', () => {
         frontCam = !frontCam;
         view.style.background = frontCam
           ? 'radial-gradient(circle at 60% 30%, rgba(110,190,255,0.5), rgba(24,28,48,0.88))'
-          : 'radial-gradient(circle at 40% 35%, rgba(255,190,120,0.45), rgba(30,40,70,0.85))';
+          : 'linear-gradient(160deg,#c7b6a4 0%,#758594 42%,#24313d 100%)';
       });
-      attachSegmented(wrap.querySelector('#cam-mode-seg'), [
-        { value: 'video', label: 'VIDEO' },
-        { value: 'photo', label: 'PHOTO' }
-      ], 'photo');
       wrap.querySelector('.m-shutter').addEventListener('click', () => {
         const fl = view.querySelector('.m-cam-flash');
         fl.classList.add('on');
         setTimeout(() => fl.classList.remove('on'), 140);
-        wrap.querySelector('#cam-thumb').style.background = view.style.background || 'linear-gradient(135deg,#ff9f0a,#0a84ff)';
+        wrap.querySelector('#cam-thumb').style.background = view.style.background;
         showToast('Saved to Photos', 'Camera', '📷');
       });
     } else if (id === 'clock') {
